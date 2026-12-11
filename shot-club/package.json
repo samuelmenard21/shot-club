@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "node scripts/gen-trackers.mjs && node scripts/generate-sitemap.js && vite build && vite build --ssr src/entry-server.jsx --outDir dist-server && node scripts/prerender.js",
     "preview": "vite preview",
+    "indexnow": "node scripts/indexnow.mjs",
     "tiktok:produce": "node agents/tiktok-producer.mjs",
     "tiktok:analyze": "node agents/tiktok-analyst.mjs",
     "tiktok:setup": "chmod +x scripts/start-tiktok-agents.sh && ./scripts/start-tiktok-agents.sh"
