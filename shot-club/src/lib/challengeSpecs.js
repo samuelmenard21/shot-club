@@ -104,8 +104,8 @@ export function getSpec(id) {
 // away. Use it for in-app "get the printable" buttons. Plain links (and search
 // traffic, since these pages are in the sitemap) get a readable page with a
 // visible Print button instead.
-export function printableHref(id, { autoPrint = false } = {}) {
-  return `/printables/${id}/${autoPrint ? '?print=1' : ''}`
+export function printableHref(id, { autoPrint = false, src = 'landing' } = {}) {
+  return `/printables/${id}/?src=${src}${autoPrint ? '&print=1' : ''}`
 }
 
 // Weekly pace we advertise, derived rather than hand-typed.
