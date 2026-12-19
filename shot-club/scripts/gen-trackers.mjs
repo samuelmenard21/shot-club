@@ -130,7 +130,11 @@ function page(spec) {
   .btn--print { background: #000000; color: #ffffff; }
   .btn--live { background: #ffffff; color: #000000; border: 1.5px solid #000000; }
 
+  @page { size: letter portrait; margin: 0.4in; }
   @media print {
+    html, body { width: auto !important; height: auto !important; }
+    .sheet { padding: 0 !important; break-inside: avoid; page-break-inside: avoid; }
+    .grid-row, .qrband, .signoff, .banner { break-inside: avoid; page-break-inside: avoid; }
     .actions { display: none !important; }
     body { background: #ffffff !important; padding: 0 !important; }
     .sheet { box-shadow: none !important; border-radius: 0 !important; max-width: 100% !important; background: #ffffff !important; }
@@ -244,6 +248,10 @@ function page(spec) {
 
 for (const id of CHALLENGE_ORDER) {
   const spec = CHALLENGE_SPECS[id]
-  fs.writeFileSync(`public/${id}-tracker.html`, page(spec))
+  // Served at /printables/<id>/ (directory index). NOT /<id>-tracker.html:
+  // Pages redirects *.html -> /<id>-tracker, and _redirects 301s that to the
+  // challenge landing page, so the sheet was unreachable.
+  fs.mkdirSync(`public/printables/${id}`, { recursive: true })
+  fs.writeFileSync(`public/printables/${id}/index.html`, page(spec))
 }
-console.log(`✅ Wrote ${CHALLENGE_ORDER.map((id) => `public/${id}-tracker.html`).join(', ')}`)
+console.log(`✅ Wrote ${CHALLENGE_ORDER.map((id) => `public/printables/${id}/index.html`).join(', ')}`)

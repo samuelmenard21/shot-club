@@ -65,7 +65,7 @@ export async function onRequest(context) {
   const meta = CHALLENGE_META[challenge]
   if (!meta) return new Response('Not found', { status: 404 })
 
-  const response = await env.ASSETS.fetch(new URL(`/${challenge}-tracker.html`, request.url))
+  const response = await env.ASSETS.fetch(new URL(`/printables/${challenge}/`, request.url))
   const contentType = response.headers.get('content-type') || ''
   if (!response.ok || !contentType.includes('text/html')) return response
 
