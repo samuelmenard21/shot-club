@@ -25,6 +25,32 @@ function setLink(rel, href) {
   link.setAttribute('href', href)
 }
 
+// Prerendered pages are served (and declared canonical by scripts/prerender.js)
+// WITH a trailing slash, but screens pass slashless URLs. Without this the
+// client rewrites the canonical to the slashless form after load, and Google
+// (which renders JS) reports canonical_mismatch on every prerendered page.
+// Only paths that are really prerendered get the slash: /start, /coach/join,
+// /j/<code>, /clubs/<slug>, /card/* etc. are served by the SPA and stay as-is.
+// KEEP IN SYNC with PAGES in scripts/prerender.js.
+const PRERENDERED = new Set([
+  '/for-clubs', '/player', '/coach', '/challenges', '/association-partnership',
+  '/province-wide-challenge', '/blog', '/about', '/clubs', '/find-club', '/privacy',
+  '/printable-hockey-shot-tracker',
+  '/1000-shot-rookie-challenge', '/2500-shot-pro-challenge',
+  '/5000-shot-elite-challenge', '/10000-shot-hall-of-famer-challenge',
+])
+
+export function normalizeCanonical(u) {
+  try {
+    const x = new URL(u)
+    const p = x.pathname
+    if (!PRERENDERED.has(p) && !/^\/blog\/[^/]+$/.test(p)) return u
+    return `${x.origin}${p}/${x.search}${x.hash}`
+  } catch {
+    return u
+  }
+}
+
 export function setSEO({
   title,
   description,
@@ -36,7 +62,7 @@ export function setSEO({
   const fullTitle = title ? `${title} · Hockey Shot Challenge` : DEFAULT_TITLE
   const fullDesc = description || DEFAULT_DESCRIPTION
   const fullImage = image || DEFAULT_IMAGE
-  const fullUrl = url || `${CANONICAL_URL}${typeof window !== 'undefined' ? window.location.pathname : ''}`
+  const fullUrl = normalizeCanonical(url || `${CANONICAL_URL}${typeof window !== 'undefined' ? window.location.pathname : ''}`)
 
   document.title = fullTitle
 
