@@ -34,7 +34,7 @@
   .grid-row { display: flex; align-items: center; gap: 0.14in; }
   .row-target { width: 0.55in; font-size: 11px; text-align: right; opacity: .7; flex: none; }
   .row-boxes { display: grid; gap: 0.12in; flex: 1; }
-  .box { position: relative; height: 0.56in; border-radius: 8px; border: 1.5px solid #000000; display: flex; overflow: hidden; }
+  .box { position: relative; height: 0.7in; min-width: 0; border-radius: 8px; border: 1.5px solid #000000; display: flex; overflow: hidden; }
   .box--milestone { border-width: 2.5px !important; }
   .box-val { position: absolute; bottom: 3px; right: 5px; font-size: 10px; font-weight: 600; color: #000000; }
   .box-star { position: absolute; top: 2px; left: 3px; font-size: 12px; color: #000000; }
@@ -66,6 +66,27 @@
     padding: 12px 22px; cursor: pointer; text-decoration: none; display: inline-block; border: 1.5px solid #000000; }
   .btn--print { background: #000000; color: #ffffff; }
   .btn--live { background: #ffffff; color: #000000; border: 1.5px solid #000000; }
+
+  /* Phones / narrow windows: tighten everything so 10-column sheets (10k)
+     keep readable, unclipped box numbers instead of tall slivers. */
+  @media (max-width: 640px) {
+    body { padding: 8px; }
+    .sheet { padding: 14px; border-radius: 14px; }
+    .banner { flex-wrap: wrap; padding: 14px; }
+    .banner h1 { font-size: 28px; }
+    .who { gap: 12px; }
+    .grid { gap: 8px; }
+    .grid-row { gap: 6px; }
+    .row-target { width: 30px; font-size: 9px; }
+    .row-boxes { gap: 4px; }
+    .box { height: 0.5in; border-radius: 5px; border-width: 1px; }
+    .box--milestone { border-width: 2px !important; }
+    .box-val { font-size: 7px; right: 2px; bottom: 2px; letter-spacing: -0.02em; }
+    .box-star { font-size: 9px; top: 1px; left: 2px; }
+    .signoff { gap: 12px; }
+    .qrband { flex-wrap: wrap; padding: 14px; }
+    .benefits { grid-template-columns: 1fr; }
+  }
 
   @page { size: letter portrait; margin: 0.4in; }
   @media print {
