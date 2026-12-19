@@ -1,0 +1,39 @@
+# Hockey Shot Challenge
+
+> Free off-ice hockey shot tracking for players ages 6-18. Players log shots, work through four shot challenges (1,000 to 10,000 shots), earn ranks and join team and club leaderboards. Every challenge also has a free printable tracker sheet, and there is no app to install.
+
+## Challenges
+- [Rookie challenge: 1,000 shots](https://hockeyshotchallenge.com/1000-shot-rookie-challenge/): the first level; free printable tracker or online tracking.
+- [Pro challenge: 2,500 shots](https://hockeyshotchallenge.com/2500-shot-pro-challenge/): level 2.
+- [Elite challenge: 5,000 shots](https://hockeyshotchallenge.com/5000-shot-elite-challenge/): level 3.
+- [Hall of Famer challenge: 10,000 shots](https://hockeyshotchallenge.com/10000-shot-hall-of-famer-challenge/): level 4, the classic summer challenge.
+- [All challenges](https://hockeyshotchallenge.com/challenges/): compare the four levels.
+
+## Free printable shot trackers
+- [Rookie 1,000 shot tracker](https://hockeyshotchallenge.com/printables/1k/)
+- [Pro 2,500 shot tracker](https://hockeyshotchallenge.com/printables/2_5k/)
+- [Elite 5,000 shot tracker](https://hockeyshotchallenge.com/printables/5k/)
+- [Hall of Famer 10,000 shot tracker](https://hockeyshotchallenge.com/printables/10k/)
+
+## Guides
+- [Getting started](https://hockeyshotchallenge.com/blog/getting-started/)
+- [Parents' guide to youth hockey training](https://hockeyshotchallenge.com/blog/parents-guide-youth-hockey/)
+- [Building a practice routine](https://hockeyshotchallenge.com/blog/building-practice-routine/)
+- [Off-ice drills](https://hockeyshotchallenge.com/blog/off-ice-drills/)
+- [7 off-ice drills](https://hockeyshotchallenge.com/blog/7-off-ice-drills/)
+- [The 5-week progression](https://hockeyshotchallenge.com/blog/5-week-progression/)
+- [Hockey IQ vs skill](https://hockeyshotchallenge.com/blog/hockey-iq-vs-skill/)
+- [Burnout prevention](https://hockeyshotchallenge.com/blog/burnout-prevention/)
+- [The 80/20 rule for finishers](https://hockeyshotchallenge.com/blog/80-20-finishers/)
+- [How squad battles work](https://hockeyshotchallenge.com/blog/how-squad-battles-work/)
+- [All guides](https://hockeyshotchallenge.com/blog/)
+
+## For coaches, clubs and associations
+- [For coaches](https://hockeyshotchallenge.com/coach/)
+- [For clubs and leagues](https://hockeyshotchallenge.com/for-clubs/)
+- [Find your club](https://hockeyshotchallenge.com/find-club/)
+- [Association partnership](https://hockeyshotchallenge.com/association-partnership/)
+
+## About
+- [About](https://hockeyshotchallenge.com/about/)
+- [Privacy policy](https://hockeyshotchallenge.com/privacy/)
