@@ -585,7 +585,7 @@ function ClubChallenges({ club, slug }) {
             <div className="club-challenge-label" style={{ color: c.id === '10k' ? '#d4af6a' : c.badge }}>{c.label}</div>
             <div className="club-challenge-total">{c.total.toLocaleString()}</div>
             <div className="club-challenge-actions">
-              <a className="club-challenge-btn" href={`/clubs/${slug}/${c.id}-tracker`} target="_blank" rel="noopener noreferrer">
+              <a className="club-challenge-btn" href={`/clubs/${slug}/${c.id}-tracker?src=clubpage`} target="_blank" rel="noopener noreferrer">
                 Print for {club.name}
               </a>
               <Link className="club-challenge-btn club-challenge-btn--ghost" to={`/start?challenge=${c.id}&club=${slug}&src=clubpage`}>

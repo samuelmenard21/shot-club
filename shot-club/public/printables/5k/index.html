@@ -328,5 +328,32 @@
     // print dialog.
     if (new URLSearchParams(location.search).get('print') === '1') window.print();
   </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6NMNS8TQFK"></script>
+  <script>
+    // Analytics: GA4 + PostHog (public ingest key; sent by beacon so no SDK is
+    // needed). tracker_sheet_viewed on load, tracker_printed on every print
+    // (button, Ctrl/Cmd+P, or ?print=1). src comes from ?src= on the inbound
+    // link (landing/footer/blog/clubpage); club from /clubs/<slug>/ URLs.
+    (function () {
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-6NMNS8TQFK', { anonymize_ip: true });
+      var q = new URLSearchParams(location.search);
+      var m = location.pathname.match(/^\/clubs\/([^/]+)\//);
+      var props = { challenge_id: '5k', club: m ? m[1] : null, src: q.get('src') || 'direct' };
+      var did;
+      try { did = localStorage.getItem('sheet_did') || (Math.random().toString(36).slice(2) + Date.now().toString(36)); localStorage.setItem('sheet_did', did); } catch (e) { did = 'anon'; }
+      function track(name) {
+        try { gtag('event', name, props); } catch (e) {}
+        try {
+          var body = JSON.stringify({ api_key: 'phc_0s8eEfCPEjJEIHZkRGNwXzNNZGI1OWUzYjUzZjE0MzgzMzJhMWQ1YzJjYmU4YWZhOQ', event: name, distinct_id: did, properties: Object.assign({ $process_person_profile: false }, props) });
+          navigator.sendBeacon('https://us.i.posthog.com/capture/', new Blob([body], { type: 'text/plain' }));
+        } catch (e) {}
+      }
+      track('tracker_sheet_viewed');
+      window.addEventListener('beforeprint', function () { track('tracker_printed'); });
+    })();
+  </script>
 </body>
 </html>
