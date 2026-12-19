@@ -21,7 +21,7 @@ export const KNOWN_PATHS = new Set([
   '/blog/pro-challenge', '/blog/elite-challenge', '/blog/hall-of-famer-challenge',
   '/blog/getting-started', '/blog/how-squad-battles-work', '/blog/off-ice-drills',
   '/blog/building-practice-routine', '/blog/parents-guide-youth-hockey',
-  '/challenges', '/challenges/custom',
+  '/challenges', '/challenges/custom', '/printable-hockey-shot-tracker',
   '/1000-shot-rookie-challenge', '/2500-shot-pro-challenge',
   '/5000-shot-elite-challenge', '/10000-shot-hall-of-famer-challenge',
   '/association-partnership', '/province-wide-challenge',

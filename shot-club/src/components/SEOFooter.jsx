@@ -42,6 +42,7 @@ export default function SEOFooter() {
 
         <div className="seo-footer-section">
           <h3>Printable Trackers</h3>
+          <Link to="/printable-hockey-shot-tracker/">All Printable Trackers</Link>
           <a href="/printables/1k/">Rookie 1K Tracker</a>
           <a href="/printables/2_5k/">Pro 2.5K Tracker</a>
           <a href="/printables/5k/">Elite 5K Tracker</a>

@@ -9,7 +9,7 @@ export default function RookieChallengePost() {
 
   useEffect(() => {
     setSEO({
-      title: 'The Rookie Challenge (1,000 Shots): Building Unstoppable Hockey Habits',
+      title: 'Rookie Challenge (1,000 Shots): Build Hockey Habits',
       description: `Learn how 1,000 shots in 5-6 weeks builds real practice habits. What kids actually learn from the Rookie Challenge and when transformation happens.`,
       url: `${CANONICAL_URL}/blog/rookie-challenge`,
       type: 'article',
