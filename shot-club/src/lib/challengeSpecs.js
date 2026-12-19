@@ -105,7 +105,7 @@ export function getSpec(id) {
 // traffic, since these pages are in the sitemap) get a readable page with a
 // visible Print button instead.
 export function printableHref(id, { autoPrint = false } = {}) {
-  return `/${id}-tracker.html${autoPrint ? '?print=1' : ''}`
+  return `/printables/${id}/${autoPrint ? '?print=1' : ''}`
 }
 
 // Weekly pace we advertise, derived rather than hand-typed.
