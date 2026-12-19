@@ -97,7 +97,6 @@ export async function onRequest(context) {
       `Color a box every practice. Printed for ${clubName} — scan below to join their team online.`
     ))
     .on('.qrtxt h3', new TextRewriter(`Scan, sign in with Google, and join ${clubName} online`))
-    .on('.qrtxt .path', new TextRewriter(trackerUrl))
     .on('.qrbox', new HtmlRewriterEl(qr))
     .on('.footbar', new TextRewriter(
       `HockeyShotChallenge.com — free printable tracker for ${clubName}. Print it, stick it on the fridge, or track it live online.`

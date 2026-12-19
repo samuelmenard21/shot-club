@@ -41,7 +41,7 @@ function gridRowsHtml(spec) {
       const idx = r * cols + c
       const value = (idx + 1) * spec.step
       const isCheckpoint = c === cols - 1
-      const boxClass = isCheckpoint ? 'box box--milestone' : 'box'
+      const boxClass = (isCheckpoint ? 'box box--milestone' : 'box') + (cols > 5 ? ' box--dense' : '')
       cells += `<div class="${boxClass}">
         <span class="box-val">${value.toLocaleString()}</span>
         ${isCheckpoint ? '<span class="box-star">★</span>' : ''}
@@ -119,6 +119,8 @@ function page(spec) {
   .box { position: relative; height: 0.7in; min-width: 0; border-radius: 8px; border: 1.5px solid ${TOK.divider}; display: flex; overflow: hidden; }
   .box--milestone { border-width: 2.5px !important; }
   .box-val { position: absolute; bottom: 3px; right: 5px; font-size: 10px; font-weight: 600; color: ${TOK.text}; }
+  .box--dense .box-val { font-size: 8.5px; right: 4px; bottom: 4px; letter-spacing: -0.02em; }
+  .box--dense.box--milestone .box-val { right: 5px; bottom: 5px; }
   .box-star { position: absolute; top: 2px; left: 3px; font-size: 12px; color: ${TOK.text}; }
 
   .types { display: flex; align-items: center; gap: 0.12in; flex-wrap: wrap; font-size: 11.5px; margin-bottom: 20px; }
@@ -263,7 +265,6 @@ function page(spec) {
           <div>✓ Challenge other players</div><div>✓ Share your progress instantly</div>
         </div>
         <div class="brand">HockeyShotChallenge.com</div>
-        <div class="path">${trackerUrl}</div>
       </div>
     </div>
 
