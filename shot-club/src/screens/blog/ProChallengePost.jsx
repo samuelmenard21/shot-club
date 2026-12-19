@@ -99,6 +99,8 @@ export default function ProChallengePost() {
             {' '} The systems that carry you through weeks 4+.
           </p>
 
+          <p>Prefer paper? <a href="/printables/2_5k/">Print the free Pro tracker sheet →</a></p>
+
           <div className="post-cta-block">
             <p>Ready for the next level?</p>
             <button className="post-cta" onClick={() => nav('/challenges/2_5k')}>Start the Pro Challenge →</button>

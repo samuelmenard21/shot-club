@@ -104,6 +104,8 @@ export default function HallOfFamerChallengePost() {
             {' '} This is where you learn to build identity through consistency.
           </p>
 
+          <p>Prefer paper? <a href="/printables/10k/">Print the free Hall of Famer tracker sheet →</a></p>
+
           <div className="post-cta-block">
             <p>Ready to start the biggest challenge?</p>
             <button className="post-cta" onClick={() => nav('/challenges/10k')}>Start the Hall of Famer Challenge →</button>

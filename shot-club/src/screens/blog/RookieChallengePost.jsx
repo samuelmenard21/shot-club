@@ -95,6 +95,8 @@ export default function RookieChallengePost() {
             {' '} The habits that separate finishers from quitters.
           </p>
 
+          <p>Prefer paper? <a href="/printables/1k/">Print the free Rookie tracker sheet →</a></p>
+
           <div className="post-cta-block">
             <p>Ready to get your kid started?</p>
             <button className="post-cta" onClick={() => nav('/challenges/1k')}>Start the Rookie Challenge →</button>
