@@ -54,9 +54,9 @@ class HtmlRewriterEl {
   element(el) { el.setInnerContent(this.value, { html: true }) }
 }
 
-class HeadAppender {
-  constructor(html) { this.html = html }
-  element(el) { el.append(this.html, { html: true }) }
+class SetAttr {
+  constructor(attr, value) { this.attr = attr; this.value = value }
+  element(el) { el.setAttribute(this.attr, this.value) }
 }
 
 export async function onRequest(context) {
@@ -77,12 +77,19 @@ export async function onRequest(context) {
   const trackerUrl = `hockeyshotchallenge.com/start?challenge=${challenge}&club=${slug}&src=clubprint`
   const qr = qrSvg(`https://${trackerUrl}`)
 
+  // The static sheet already carries description / canonical / OG / Twitter
+  // tags (scripts/gen-trackers.mjs); override them in place so there is exactly
+  // one of each, self-canonical to this club's URL.
+  const ogTitle = `${clubName} — ${totalStr} Shot Challenge Printable Tracker`
   return new HTMLRewriter()
-    .on('head', new HeadAppender(
-      `<meta name="description" content="${description.replace(/"/g, '&quot;')}">` +
-      `<link rel="canonical" href="${canonical}">`
-    ))
-    .on('title', new TextRewriter(`${title}`))
+    .on('meta[name="description"]', new SetAttr('content', description))
+    .on('link[rel="canonical"]', new SetAttr('href', canonical))
+    .on('meta[property="og:title"]', new SetAttr('content', ogTitle))
+    .on('meta[property="og:description"]', new SetAttr('content', description))
+    .on('meta[property="og:url"]', new SetAttr('content', canonical))
+    .on('meta[name="twitter:title"]', new SetAttr('content', ogTitle))
+    .on('meta[name="twitter:description"]', new SetAttr('content', description))
+    .on('title', new TextRewriter(title))
     .on('.banner-sub', new TextRewriter(
       `Color a box every practice. Printed for ${clubName} — scan below to join their team online.`
     ))

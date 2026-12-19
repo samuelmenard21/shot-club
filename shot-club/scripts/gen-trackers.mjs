@@ -59,6 +59,8 @@ function page(spec) {
   const level = CHALLENGE_ORDER.indexOf(spec.id) + 1
   const trackerUrl = `hockeyshotchallenge.com/start?challenge=${spec.id}&src=print${spec.id}`
   const qr = qrSvg(`https://${trackerUrl}`)
+  const canonicalUrl = `https://hockeyshotchallenge.com/printables/${spec.id}/`
+  const description = `Free printable ${totalStr}-shot hockey ${spec.label} challenge tracker. Print the sheet, color a box every ${step >= 1000 ? `${Math.round(step / 100) / 10}k` : step} shots, and scan the QR code to track online.`
   const unitLabel = step >= 1000 ? `${Math.round(step / 100) / 10}k` : `${step}`
 
   return `<!DOCTYPE html>
@@ -67,6 +69,22 @@ function page(spec) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${spec.label} — ${totalStr} Shot Challenge — Printable Tracker</title>
+<meta name="description" content="${description}">
+<link rel="canonical" href="${canonicalUrl}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hockey Shot Challenge">
+<meta property="og:title" content="${spec.label} ${totalStr} Shot Challenge — Free Printable Hockey Shot Tracker">
+<meta property="og:description" content="${description}">
+<meta property="og:url" content="${canonicalUrl}">
+<meta property="og:image" content="https://hockeyshotchallenge.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${spec.label} ${totalStr} Shot Challenge — Free Printable Hockey Shot Tracker">
+<meta name="twitter:description" content="${description}">
+<meta name="twitter:image" content="https://hockeyshotchallenge.com/og-image.png">
+<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'WebPage', name: `${spec.label} ${totalStr} Shot Challenge — Printable Tracker`,
+  description, url: canonicalUrl, isPartOf: { '@type': 'WebSite', name: 'Hockey Shot Challenge', url: 'https://hockeyshotchallenge.com/' },
+})}</script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Caprasimo:wght@400&family=Figtree:wght@400;600;700&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; }
