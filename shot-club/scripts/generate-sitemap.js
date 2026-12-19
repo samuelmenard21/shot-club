@@ -69,6 +69,8 @@ const STATIC_PAGES = [
   // prerendered, so the SPA fallback serves the homepage's HTML at that URL —
   // Google would read it as a duplicate of '/'. It's a signup form with nothing
   // to rank, and every funnel already links to it directly.
+  { loc: '/printable-hockey-shot-tracker', priority: '0.8', changefreq: 'monthly' },
+
   // Prerendered with self-canonicals (scripts/prerender.js), so safe to list.
   { loc: '/about',                         priority: '0.4', changefreq: 'yearly'  },
   { loc: '/clubs',                         priority: '0.5', changefreq: 'weekly'  },

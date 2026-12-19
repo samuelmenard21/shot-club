@@ -267,6 +267,11 @@ export default function ChallengeLandingScreen({ challengeId }) {
           <div style={{ gridColumn: '1 / -1', fontSize: 13, color: 'var(--text-soft)', textAlign: 'center' }}>
             ✓ Free · ✓ Printable immediately · ✓ QR code to switch to live app anytime
           </div>
+          <div style={{ gridColumn: '1 / -1', fontSize: 14, textAlign: 'center' }}>
+            <a href={`/printables/${challengeId}/`} style={{ color: 'var(--accent)' }}>Open the {spec.label} printable sheet</a>
+            {' · '}
+            <a href="/printable-hockey-shot-tracker/" style={{ color: 'var(--accent)' }}>All printable trackers</a>
+          </div>
         </div>
       </section>
 

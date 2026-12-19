@@ -1,6 +1,7 @@
 # Disable Cloudflare Email Protection (prevents /cdn-cgi/l/email-protection in crawls)
 /*
   Disable-Email-Protection: on
+  Strict-Transport-Security: max-age=31536000
 
 # Cache control for Cloudflare Pages
 

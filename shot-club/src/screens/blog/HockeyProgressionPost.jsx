@@ -12,7 +12,7 @@ export default function HockeyProgressionPost() {
   useEffect(() => {
     trackBlogViewed('5-week-progression', '5-Week Progression: How Skill Actually Develops')
     setSEO({
-      title: 'The 5-Week Hockey Progression: What Players Learn Each Week (Week by Week)',
+      title: '5-Week Hockey Progression: What Players Learn Each Week',
       description: `Track your first 1,250 shots week-by-week. What happens week 1 vs week 5. How muscle memory builds. What to expect.`,
       url: `${CANONICAL_URL}/blog/5-week-progression`,
       type: 'article',

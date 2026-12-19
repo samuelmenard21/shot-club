@@ -9,7 +9,7 @@ export default function EliteChallengePost() {
 
   useEffect(() => {
     setSEO({
-      title: 'The Elite Challenge (5,000 Shots): What Actually Separates Elite Players',
+      title: 'Elite Challenge (5,000 Shots): What Makes Players Elite',
       description: `At 5,000 shots, most quit. The ones who push through build something rare: mental toughness and mastery. Here's what happens.`,
       url: `${CANONICAL_URL}/blog/elite-challenge`,
       type: 'article',

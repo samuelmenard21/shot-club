@@ -10,7 +10,7 @@ export default function ParentsGuidePost() {
   useEffect(() => {
     setSEO({
       title: 'Parent\'s Guide to Youth Hockey Training: What Coaches Actually Look For',
-      description: 'What skills do hockey coaches evaluate? How to help your kid stand out. Focus on the fundamentals that matter.',
+      description: 'What coaches look for in youth hockey players, and what age-appropriate off-ice training looks like from U7 to U18. A parent\'s guide to helping your kid improve.',
       url: `${CANONICAL_URL}/blog/parents-guide-youth-hockey`,
       type: 'article',
     })
@@ -101,6 +101,25 @@ export default function ParentsGuidePost() {
           <p><strong>3. Be the person who believes in them.</strong> Coaches will critique them (that's their job). You be the one who says "I see you improving."</p>
           <p><strong>4. Let them struggle.</strong> If you fix everything, they never learn resilience. Let them have bad games. Let them work through it.</p>
           <p><strong>5. Celebrate consistent effort, not just results.</strong> "You showed up and worked hard" beats "You scored." Both matter, but effort compounds over years.</p>
+
+          <h2>What Is Age-Appropriate Hockey Training?</h2>
+          <p><strong>Age-appropriate hockey training keeps sessions short, varied and fun for younger players, then adds structure and volume gradually as they get older.</strong> Younger kids mostly need playful repetition with a puck. Older players can handle more focused drills and a higher weekly shot count, as long as they get rest days and keep clean mechanics.</p>
+          <p>Here is how the four shot challenges map to age groups (these are the same ranges we use on each challenge page):</p>
+          <ul>
+            <li><strong>U7-U11:</strong> the <a href="/1000-shot-rookie-challenge/">1,000 shot Rookie Challenge</a>, about 50 shots a day. A good first run at off-ice training.</li>
+            <li><strong>U9-U13:</strong> the <a href="/2500-shot-pro-challenge/">2,500 shot Pro Challenge</a>, a step up once the Rookie habit is built.</li>
+            <li><strong>U11-U15:</strong> the <a href="/5000-shot-elite-challenge/">5,000 shot Elite Challenge</a>. Younger players usually start with the 1,000 or 2,500 shot challenge first.</li>
+            <li><strong>U13-U18:</strong> the <a href="/10000-shot-hall-of-famer-challenge/">10,000 shot Hall of Famer Challenge</a>, about 200 shots a day. Clean mechanics matter more than volume.</li>
+          </ul>
+          <p>This is general guidance, not medical advice. If a player has pain, let them rest and check with a coach or doctor. Every level has a <a href="/printable-hockey-shot-tracker/">free printable tracker</a> if you would rather use paper.</p>
+
+          <h2>Questions Parents Ask</h2>
+          <h3>What age should kids start off-ice hockey training?</h3>
+          <p>There is no fixed age. Many families start when a child begins organized hockey (around U7) with short, playful sessions, then move to a structured challenge like the Rookie Challenge once the child enjoys it.</p>
+          <h3>How many shots a day is the right amount?</h3>
+          <p>It depends on the player. The challenges here range from about 50 shots a day (Rookie) to about 200 a day (Hall of Famer), assuming around six practice days a week. Start lower than you think you need to, and stop if a player feels pain.</p>
+          <h3>Should young players focus on shot power or accuracy?</h3>
+          <p>Accuracy and a quick release. Coaches notice whether a player can hit a target from the slot far more than how hard they can shoot.</p>
 
           <h2>The Honest Truth</h2>
           <p>Most kids won't make the NHL. That's not defeatism — it's math. But almost every kid who works can improve dramatically from where they start.</p>

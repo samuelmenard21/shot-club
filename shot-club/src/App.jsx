@@ -41,6 +41,7 @@ import SquadBattlesPost from './screens/blog/SquadBattlesPost'
 import OffIceDrillsPost from './screens/blog/OffIceDrillsPost'
 import PracticeRoutinePost from './screens/blog/PracticeRoutinePost'
 import ParentsGuidePost from './screens/blog/ParentsGuidePost'
+import PrintableTrackersScreen from './screens/PrintableTrackersScreen'
 import RookieChallengePost from './screens/blog/RookieChallengePost'
 import ProChallengePost from './screens/blog/ProChallengePost'
 import EliteChallengePost from './screens/blog/EliteChallengePost'
@@ -240,6 +241,7 @@ function ShellWrapper() {
         <Route path="/blog/off-ice-drills" element={<OffIceDrillsPost />} />
         <Route path="/blog/building-practice-routine" element={<PracticeRoutinePost />} />
         <Route path="/blog/parents-guide-youth-hockey" element={<ParentsGuidePost />} />
+        <Route path="/printable-hockey-shot-tracker" element={<PrintableTrackersScreen />} />
         <Route path="/challenges" element={<ChallengeSelector />} />
         <Route path="/challenges/custom" element={<Protected><CustomChallengeScreen /></Protected>} />
         {/* One template, four tiers — old /5000-shot-challenge and
