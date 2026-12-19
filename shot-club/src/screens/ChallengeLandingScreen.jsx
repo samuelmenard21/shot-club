@@ -182,7 +182,7 @@ export default function ChallengeLandingScreen({ challengeId }) {
                 </div>
               </div>
             </div>
-            <div className="cl-choice-cta">Open printable PDF →</div>
+            <div className="cl-choice-cta">Open printable sheet →</div>
           </button>
 
           <button className="cl-choice-card cl-choice-card--digital" style={{ borderColor: spec.badge }} onClick={goDigital}>
@@ -256,13 +256,13 @@ export default function ChallengeLandingScreen({ challengeId }) {
 
       {/* DOWNLOADABLE PDF */}
       <section className="tenk-section" style={{ background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(255,255,255,0.05)', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-        <h2>Free Downloadable {spec.label} Tracker PDF</h2>
+        <h2>Free Printable {spec.label} Tracker</h2>
         <p style={{ color: 'var(--text-soft)', fontSize: 16, lineHeight: 1.6, maxWidth: 720, margin: '0 auto 24px', textAlign: 'center' }}>
-          Print-ready PDF with pure black/white design that prints perfectly on any printer. Track offline, scan the QR code to go digital anytime.
+          Print-ready sheet with pure black/white design that prints perfectly on any printer. Track offline, scan the QR code to go digital anytime.
         </p>
         <div style={{ maxWidth: 720, margin: '0 auto', display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))' }}>
           <button className="tenk-btn tenk-btn--primary" onClick={goPrint} style={{ gridColumn: '1 / -1' }}>
-            Download PDF Tracker
+            Print the Tracker
           </button>
           <div style={{ gridColumn: '1 / -1', fontSize: 13, color: 'var(--text-soft)', textAlign: 'center' }}>
             ✓ Free · ✓ Printable immediately · ✓ QR code to switch to live app anytime
@@ -371,7 +371,7 @@ export default function ChallengeLandingScreen({ challengeId }) {
           </details>
           <details className="tenk-faq-item">
             <summary>Can I print the {spec.label} tracker sheet for free?</summary>
-            <p>Yes. Download the free PDF printable tracker above — it's optimized for B&W and color printers. The sheet includes a QR code that lets you scan and switch to the live leaderboard app anytime, with all your logged shots preserved.</p>
+            <p>Yes. Use the free printable tracker above (Print, or Save as PDF from the print dialog) — it's optimized for B&W and color printers. The sheet includes a QR code that lets you scan and switch to the live leaderboard app anytime, with all your logged shots preserved.</p>
           </details>
           <details className="tenk-faq-item">
             <summary>What shot types count toward the challenge?</summary>

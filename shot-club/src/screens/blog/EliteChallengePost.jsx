@@ -100,6 +100,8 @@ export default function EliteChallengePost() {
             {' '} The systems that sustain long-term commitment.
           </p>
 
+          <p>Prefer paper? <a href="/printables/5k/">Print the free Elite tracker sheet →</a></p>
+
           <div className="post-cta-block">
             <p>Think your kid is ready for elite-level training?</p>
             <button className="post-cta" onClick={() => nav('/challenges/5k')}>Start the Elite Challenge →</button>
