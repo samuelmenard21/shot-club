@@ -111,6 +111,15 @@ const PAGES = [
   { route: '/blog/hall-of-famer-challenge', crumb: 'Hall of Famer Challenge', section: 'Blog', article: true,
     title: 'The Hall of Famer Challenge (10,000 Shots)',
     description: 'At 10,000 shots, mastery begins. Players become mentors. Habits become identity. Here\'s what happens when someone actually commits to elite-level training.' },
+  // These routes were missing here, so they shipped the app shell with the HOME
+  // canonical (Google read them as duplicates of the homepage). Keep title/description
+  // in line with each screen's own setSEO().
+  { route: '/about', crumb: 'About', title: 'About Sam Menard — Hockey Shot Challenge',
+    description: 'Learn about Sam Menard, founder of Hockey Shot Challenge. Building tools to keep young hockey players motivated and engaged.' },
+  { route: '/clubs', crumb: 'Clubs', title: 'Browse Hockey Associations & Clubs — Free Shot Challenge Tracker',
+    description: 'Find your hockey association or club on Hockey Shot Challenge. Browse printable trackers, join team leaderboards, and track off-ice training with your community. Free for OMHA, GTHL, USA Hockey, and all minor leagues.' },
+  { route: '/find-club', crumb: 'Find Your Club', title: 'Find Your Hockey Club',
+    description: 'Search for your hockey association or club on Hockey Shot Challenge. Get a shareable link to join your team.' },
   { route: '/privacy', crumb: 'Privacy', title: 'Privacy Policy — Hockey Shot Challenge',
     description: 'Our privacy policy: how Hockey Shot Challenge collects, uses, and protects player data, and your rights as a user of the app.' },
 ]
