@@ -70,6 +70,7 @@ function page(spec) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${spec.label} — ${totalStr} Shot Challenge — Printable Tracker</title>
 <meta name="description" content="${description}">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="${canonicalUrl}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hockey Shot Challenge">

@@ -81,7 +81,10 @@ export async function onRequest(context) {
   // tags (scripts/gen-trackers.mjs); override them in place so there is exactly
   // one of each, self-canonical to this club's URL.
   const ogTitle = `${clubName} — ${totalStr} Shot Challenge Printable Tracker`
-  return new HTMLRewriter()
+  const rewritten = new HTMLRewriter()
+    // ~3,000 clubs x 4 sheets differing only by club name = near-duplicate pages.
+    // Keep them usable but out of the index; /printables/<id>/ stays indexable.
+    .on('meta[name="robots"]', new SetAttr('content', 'noindex, follow'))
     .on('meta[name="description"]', new SetAttr('content', description))
     .on('link[rel="canonical"]', new SetAttr('href', canonical))
     .on('meta[property="og:title"]', new SetAttr('content', ogTitle))
@@ -100,4 +103,7 @@ export async function onRequest(context) {
       `HockeyShotChallenge.com — free printable tracker for ${clubName}. Print it, stick it on the fridge, or track it live online.`
     ))
     .transform(response)
+  const out = new Response(rewritten.body, rewritten)
+  out.headers.set('X-Robots-Tag', 'noindex, follow')
+  return out
 }
