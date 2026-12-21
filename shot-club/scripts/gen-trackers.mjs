@@ -150,6 +150,7 @@ function page(spec) {
     padding: 12px 22px; cursor: pointer; text-decoration: none; display: inline-block; border: 1.5px solid #000000; }
   .btn--print { background: #000000; color: #ffffff; }
   .btn--live { background: #ffffff; color: #000000; border: 1.5px solid #000000; }
+  .btn--share { background: #ffffff; color: #000000; border: 1.5px solid #000000; cursor: pointer; }
 
   /* Phones / narrow windows: tighten everything so 10-column sheets (10k)
      keep readable, unclipped box numbers instead of tall slivers. */
@@ -273,6 +274,7 @@ function page(spec) {
 
   <div class="actions">
     <button class="btn btn--print" onclick="window.print()">Print this sheet</button>
+    <button class="btn btn--share" id="share-sheet" type="button">Share this sheet</button>
     <a class="btn btn--live" href="https://${trackerUrl}">Track it live instead →</a>
   </div>
   <script>
@@ -307,6 +309,24 @@ function page(spec) {
       }
       track('tracker_sheet_viewed');
       window.addEventListener('beforeprint', function () { track('tracker_printed'); });
+      // Share: native share sheet on phones, copy-link elsewhere. The link is
+      // this exact page (so a club-branded sheet keeps its club name), with
+      // src=share so we can see how much traffic sharing brings back.
+      var shareBtn = document.getElementById('share-sheet');
+      if (shareBtn) shareBtn.addEventListener('click', function () {
+        var url = location.origin + location.pathname + '?src=share';
+        var label = shareBtn.textContent;
+        track('tracker_shared');
+        function done(msg) { shareBtn.textContent = msg; setTimeout(function () { shareBtn.textContent = label; }, 2200); }
+        function copy() {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(function () { done('Link copied'); }, function () { window.prompt('Copy this link:', url); });
+          } else { window.prompt('Copy this link:', url); }
+        }
+        if (navigator.share) {
+          navigator.share({ title: document.title, text: 'Free printable hockey shot tracker. Print it and color a box every practice, or track it online.', url: url }).catch(function (e) { if (e && e.name !== 'AbortError') copy(); });
+        } else { copy(); }
+      });
     })();
   </script>
 </body>
