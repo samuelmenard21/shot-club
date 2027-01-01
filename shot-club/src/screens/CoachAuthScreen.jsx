@@ -12,10 +12,12 @@ import {
   TIERS,
 } from '../lib/clubs'
 import { findOrCreateTeam } from '../lib/teams'
+import { usePostHog } from '../hooks/usePostHog'
 import { setSEO, CANONICAL_URL } from '../lib/seo'
 
 export default function CoachAuthScreen() {
   const nav = useNavigate()
+  const { trackSignup } = usePostHog()
   const [searchParams] = useSearchParams()
   const [mode, setMode] = useState('intro')
   const [step, setStep] = useState(1)
@@ -172,6 +174,7 @@ export default function CoachAuthScreen() {
         clubId: selectedClub.id,
         isDirector: false,
       })
+      trackSignup('coach')
 
       // 3) Read back the coach profile (with retry — sometimes session lags briefly)
       let me = await getMyCoachProfile()

@@ -9,10 +9,12 @@ import {
   AGE_DIVISIONS,
   TIERS,
 } from '../lib/teams'
+import { usePostHog } from '../hooks/usePostHog'
 import { setSEO, CANONICAL_URL } from '../lib/seo'
 
 export default function CoachJoinScreen() {
   const nav = useNavigate()
+  const { trackSignup } = usePostHog()
   const [params] = useSearchParams()
   const clubSlug = params.get('club')
 
@@ -81,6 +83,7 @@ export default function CoachJoinScreen() {
         clubId: club.id,
         isDirector: false,
       })
+      trackSignup('coach')
       // 3. Get the just-created coach id (auth user id == coach id by design)
       const profile = await getMyCoachProfile()
       // 4. Find or create team
