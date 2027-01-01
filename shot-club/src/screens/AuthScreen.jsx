@@ -1,10 +1,13 @@
-import { useState, useEffect } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useState, useEffect, useRef } from 'react'
+import { useNavigate, useSearchParams, Link } from 'react-router-dom'
 import { createPlayerWithGoogleAuth, signInWithGooglePlayer } from '../lib/auth'
 import { useAuth } from '../hooks/useAuth'
 import { usePostHog } from '../hooks/usePostHog'
 import { setSEO } from '../lib/seo'
 import { applyPendingChallenge, stashPendingChallenge } from '../lib/challenges'
+import { readGuest, guestTotal } from '../lib/guestCount'
+import { getSpec } from '../lib/challengeSpecs'
+import { track } from '../lib/analytics'
 
 const SIGN_IN_FAILED = "Google sign-in didn't finish. Please try again."
 
@@ -18,14 +21,24 @@ export default function AuthScreen() {
   const { player, loading: authLoading, refresh } = useAuth()
 
   const isOAuthReturn = searchParams.get('oauth') === '1'
+  const justCreated = useRef(false)
+  const [guestShots] = useState(() => guestTotal(readGuest()))
+  const challenge = getSpec(searchParams.get('challenge'))?.id || '1k'
 
   useEffect(() => {
-    stashPendingChallenge(searchParams.get('challenge'))
+    const guest = readGuest()
+    stashPendingChallenge(searchParams.get('challenge') || (guestTotal(guest) > 0 ? guest.challenge : null))
+    if (searchParams.get('error')) track('sign_in_failed', { location: 'google_return' })
+    // Sheets printed before January 2027 have a QR code that opens this page.
+    if (/print/.test(searchParams.get('src') || '')) {
+      track('sheet_scanned', { challenge_id: searchParams.get('challenge'), src: searchParams.get('src') })
+    }
   }, [searchParams])
 
   useEffect(() => {
     if (isOAuthReturn && !authLoading) {
       if (player) {
+        if (!justCreated.current) track('login', { method: 'Google' })
         applyPendingChallenge(player.id).finally(() => nav('/home', { replace: true }))
       }
     }
@@ -51,10 +64,12 @@ export default function AuthScreen() {
   const handleSignIn = async () => {
     setError('')
     setLoading(true)
+    track('sign_in_clicked', { location: 'start', shot_count: guestShots })
     try {
       await signInWithGooglePlayer()
     } catch (e) {
       console.error('Google sign-in failed:', e)
+      track('sign_in_failed', { location: 'start' })
       setError(SIGN_IN_FAILED)
       setLoading(false)
     }
@@ -71,12 +86,14 @@ export default function AuthScreen() {
           displayName: 'Player',
           position: 'F',
         })
+        justCreated.current = true
         trackSignup('player')
         await applyPendingChallenge(playerId)
         localStorage.removeItem('pendingProfile')
         await refresh()
         nav('/home', { replace: true })
       } catch (e) {
+        track('sign_up_failed')
         setError(e.message || 'Something went wrong.')
         setLoading(false)
       }
@@ -108,15 +125,19 @@ export default function AuthScreen() {
             <div className="brand-name">Hockey Shot<br/>Challenge</div>
           </div>
 
-          <h2 className="auth-title">Track every shot.</h2>
-          <p className="auth-sub" style={{ marginBottom: 24 }}>Pick a challenge and log your shots. Takes 30 seconds.</p>
+          <h1 className="auth-title">{guestShots > 0 ? `Save your ${guestShots.toLocaleString()} shots` : 'Sign in to save your shots'}</h1>
+          <p className="auth-sub" style={{ marginBottom: 20 }}>Keep your count, build a streak and open it on any device. A parent's Google account works too.</p>
 
-          <button className="google-btn" onClick={handleSignIn} disabled={loading} style={{ marginBottom: 24 }}>
+          <button className="google-btn" onClick={handleSignIn} disabled={loading} data-no-track style={{ marginBottom: 12 }}>
             <GoogleIcon />
             {loading ? 'Opening Google…' : 'Sign in with Google'}
           </button>
 
           {error && <div className="auth-error" role="alert">{error}</div>}
+
+          <Link className="auth-guest" to={`/hockey-shot-counter/?challenge=${challenge}&src=start${/print/.test(searchParams.get('src') || '') ? '&paper=1' : ''}`}>
+            {guestShots > 0 ? 'Keep counting without signing in' : 'Count without signing in'}
+          </Link>
 
           <button className="btn-text" onClick={() => nav('/')}>
             ← Back to home
@@ -188,8 +209,8 @@ const styles = `
   letter-spacing: 0.3px;
 }
 .auth-sub {
-  font-size: 13px;
-  color: var(--text-mute);
+  font-size: 15px;
+  color: var(--text-soft);
   margin: 0 0 18px;
 }
 .google-btn {
@@ -221,6 +242,8 @@ const styles = `
 .google-btn:active {
   transform: scale(0.98);
 }
+.auth-guest { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-bottom: 8px;
+  border: 1px solid var(--border); border-radius: var(--radius); color: var(--ice); font-weight: 600; font-size: 15px; text-decoration: none; }
 .auth-card-divider {
   height: 0.5px;
   background: var(--border-dim);

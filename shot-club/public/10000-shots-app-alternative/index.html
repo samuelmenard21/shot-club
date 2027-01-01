@@ -7,10 +7,10 @@
   <title>Free 10,000 Shots App Alternative — Team Tracking</title>
   <meta name="description" content="Looking for a 10,000 shot challenge app with team leaderboards and coach tools? Hockey Shot Challenge is a free alternative built around team competition, not just solo counting." />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://hockeyshotchallenge.com/10000-shots-app-alternative" />
+  <link rel="canonical" href="https://hockeyshotchallenge.com/10000-shots-app-alternative/" />
 
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://hockeyshotchallenge.com/10000-shots-app-alternative" />
+  <meta property="og:url" content="https://hockeyshotchallenge.com/10000-shots-app-alternative/" />
   <meta property="og:title" content="Free 10,000 Shots App Alternative — Team Tracking" />
   <meta property="og:description" content="A free 10,000 shot challenge tracker with team leaderboards, weekly 1v1 battles, and a coach dashboard." />
   <meta property="og:image" content="https://hockeyshotchallenge.com/og-image.png" />
@@ -26,10 +26,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Article","headline":"Free 10,000 Shots App Alternative — Team Tracking","description":"A free 10,000 shot challenge tracker with team leaderboards, weekly 1v1 battles, and a coach dashboard.","author":{"@type":"Person","name":"Sam Menard","url":"https://www.linkedin.com/in/sammenard/","sameAs":["https://www.linkedin.com/in/sammenard/"]},"publisher":{"@type":"Organization","name":"Hockey Shot Challenge","url":"https://hockeyshotchallenge.com","logo":{"@type":"ImageObject","url":"https://hockeyshotchallenge.com/apple-touch-icon.png"}},"mainEntityOfPage":"https://hockeyshotchallenge.com/10000-shots-app-alternative","inLanguage":"en"}
+  {"@context":"https://schema.org","@type":"Article","headline":"Free 10,000 Shots App Alternative — Team Tracking","description":"A free 10,000 shot challenge tracker with team leaderboards, weekly 1v1 battles, and a coach dashboard.","author":{"@type":"Person","name":"Sam Menard","url":"https://www.linkedin.com/in/sammenard/","sameAs":["https://www.linkedin.com/in/sammenard/"]},"publisher":{"@type":"Organization","name":"Hockey Shot Challenge","url":"https://hockeyshotchallenge.com","logo":{"@type":"ImageObject","url":"https://hockeyshotchallenge.com/apple-touch-icon.png"}},"mainEntityOfPage":"https://hockeyshotchallenge.com/10000-shots-app-alternative/","inLanguage":"en"}
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hockeyshotchallenge.com"},{"@type":"ListItem","position":2,"name":"10,000 Shots App Alternative","item":"https://hockeyshotchallenge.com/10000-shots-app-alternative"}]}
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hockeyshotchallenge.com"},{"@type":"ListItem","position":2,"name":"10,000 Shots App Alternative","item":"https://hockeyshotchallenge.com/10000-shots-app-alternative/"}]}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there a free 10,000 shot challenge app?","acceptedAnswer":{"@type":"Answer","text":"Yes. Hockey Shot Challenge is a free web app for tracking a 5,000 or 10,000 shot challenge. There are no paid tiers to log shots. It works on any phone browser with nothing to install."}},{"@type":"Question","name":"What makes it different from a basic shot counter?","acceptedAnswer":{"@type":"Answer","text":"Most shot trackers are single-player: you type a number into a box. Hockey Shot Challenge adds team leaderboards, weekly 1v1 squad battles between teammates and rival teams, and a coach dashboard so the whole team can see who is putting in work off-ice."}},{"@type":"Question","name":"Can a coach or association run it for a whole team?","acceptedAnswer":{"@type":"Answer","text":"Yes. A coach can set up a team in about two minutes and share a join link. Associations can run a branded league-wide challenge with a shared leaderboard, free."}}]}
@@ -61,6 +61,18 @@
     .footer { margin-top:56px; padding-top:24px; border-top:1px solid var(--border); color:var(--mute); font-size:14px; }
     .footer a { color:var(--ice); text-decoration:none; }
   </style>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6NMNS8TQFK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6NMNS8TQFK', { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest && e.target.closest('a, button');
+      if (el) gtag('event', 'button_click', { button_text: el.textContent.trim().slice(0, 60), button_url: el.getAttribute('href') || '', page: location.pathname.replace(/\/$/, '') });
+    }, true);
+  </script>
 </head>
 <body>
   <div class="wrap">

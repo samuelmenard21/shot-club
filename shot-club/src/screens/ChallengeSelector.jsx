@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 import { setSEO } from '../lib/seo'
-import { CHALLENGE_LIST, weeklyPace } from '../lib/challengeSpecs'
+import { CHALLENGE_LIST } from '../lib/challengeSpecs'
 import SEOFooter from '../components/SEOFooter'
 
 // #rrggbb -> rgba(), so one accent per challenge drives every tint on the card.
@@ -25,7 +25,7 @@ export default function ChallengeSelector() {
 
   useEffect(() => {
     setSEO({
-      title: 'Hockey Shot Challenges — Track Your Progress',
+      title: 'Hockey Shot Challenges: 1,000 to 10,000 Shots',
       description: 'Rookie, Pro, Elite, or Hall of Famer — pick your hockey shot challenge, track your progress, and join the leaderboard.',
       url: 'https://hockeyshotchallenge.com/challenges/',
     })
@@ -38,8 +38,9 @@ export default function ChallengeSelector() {
     shots: s.total,
     weeks: s.weeks,
     description: s.blurb,
-    pace: `${weeklyPace(s).toLocaleString()}/wk`,
+    pace: `${s.perDay} a day`,
     accent: s.badge,
+    label_color: { '1k': '#9db07a', '2_5k': '#e08a4f', '5k': '#d9784a', '10k': '#d4af6a' }[s.id],
     path: CHALLENGE_PATHS[s.id],
   }))
 
@@ -55,7 +56,7 @@ export default function ChallengeSelector() {
         </button>
         <button
           style={{ background: 'var(--accent)', color: 'white', padding: '10px 16px', borderRadius: 8, fontWeight: 700, fontSize: 14, cursor: 'pointer', border: 'none', whiteSpace: 'nowrap', flexShrink: 0 }}
-          onClick={() => nav('/start')}
+          onClick={() => nav('/hockey-shot-counter/?src=challenges')}
         >
           Start →
         </button>
@@ -77,9 +78,9 @@ export default function ChallengeSelector() {
       {/* CHALLENGE CARDS */}
       <section style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 16px 48px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: 16 }}>
         {challenges.map((c) => (
-          <button
+          <Link
             key={c.id}
-            onClick={() => nav(c.path)}
+            to={c.path}
             style={{
               background: `linear-gradient(135deg, ${rgba(c.accent, 0.1)} 0%, ${rgba(c.accent, 0.05)} 100%)`,
               border: `1.5px solid ${rgba(c.accent, 0.3)}`,
@@ -88,6 +89,7 @@ export default function ChallengeSelector() {
               cursor: 'pointer',
               transition: 'all 0.3s ease',
               textAlign: 'left',
+              textDecoration: 'none',
               color: 'white',
             }}
             onMouseEnter={(e) => {
@@ -99,7 +101,7 @@ export default function ChallengeSelector() {
               e.currentTarget.style.borderColor = `${rgba(c.accent, 0.3)}`
             }}
           >
-            <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: 1, color: c.accent, marginBottom: 8, textTransform: 'uppercase' }}>
+            <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: 1, color: c.label_color, marginBottom: 8, textTransform: 'uppercase' }}>
               {c.subtitle}
             </div>
             <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(20px, 5.5vw, 24px)', fontWeight: 800, marginBottom: 8 }}>
@@ -131,9 +133,9 @@ export default function ChallengeSelector() {
                 textAlign: 'center',
               }}
             >
-              Learn More →
+              See the challenge
             </div>
-          </button>
+          </Link>
         ))}
       </section>
 

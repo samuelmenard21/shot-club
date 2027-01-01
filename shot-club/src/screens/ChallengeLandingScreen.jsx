@@ -1,9 +1,7 @@
 import { useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 import { setSEO, CANONICAL_URL } from '../lib/seo'
-import { getSpec, weeklyPace, printableHref, CHALLENGE_ORDER, CHALLENGE_SPECS } from '../lib/challengeSpecs'
-import { stashPendingChallenge } from '../lib/challenges'
-import { signInWithGooglePlayer } from '../lib/auth'
+import { getSpec, weeklyPace, printableHref, counterHref, CHALLENGE_ORDER, CHALLENGE_SPECS } from '../lib/challengeSpecs'
 import { usePostHog } from '../hooks/usePostHog'
 import { useAuth } from '../hooks/useAuth'
 import SEOFooter from '../components/SEOFooter'
@@ -22,10 +20,8 @@ import SEOFooter from '../components/SEOFooter'
 
 const CONTENT = {
   '1k': {
-    eyebrow: 'ROOKIE · 1,000 SHOTS',
-    tagline: 'Your First Off-Ice Challenge',
-    sub: 'The perfect starter goal — finishable in about two weeks, so a young player gets the "I did it" feeling fast.',
-    about: `The 1,000 Shot Challenge is the on-ramp: a goal small enough to finish in a couple of
+    sub: 'The perfect starter goal. You can finish it in about three weeks, so a young player gets the "I did it" feeling fast.',
+    about: `The 1,000 Shot Challenge is the on-ramp: a goal small enough to finish in about three
       weeks, big enough to actually build a habit. It's the one we'd recommend to a 7-to-11-year-old
       taking their first real run at off-ice training, or anyone who's tried a bigger challenge before
       and never finished it. Every shot type counts — wrist, snap, slap, backhand.`,
@@ -35,12 +31,10 @@ const CONTENT = {
       ['Leave your stick and a few pucks by the door.', 'The easier it is to start, the more you actually will.'],
       ['Track every shot — don’t guess.', 'A real count is what makes finishing feel real.'],
       ['Mix in all four shot types.', 'Wrist, snap, slap, backhand — a complete player, not just one move.'],
-      ['Celebrate 250, 500, 750, and 1,000.', 'Four real milestones in a two-week goal — that’s often enough to build the habit.'],
+      ['Celebrate 250, 500, 750, and 1,000.', 'Four real milestones in a three-week goal — that’s often enough to build the habit.'],
     ],
   },
   '2_5k': {
-    eyebrow: 'PRO · 2,500 SHOTS',
-    tagline: 'Step Up From Rookie',
     sub: 'A 4-week challenge for a player who finished the 1,000 and wants a real next target — or anyone who wants a solid month of work without a full summer commitment.',
     about: `The 2,500 Shot Challenge sits between a quick starter goal and the full 10,000-shot summer
       grind. Most players spread it across 4 weeks at about 625 shots a week. It's popular with players
@@ -56,11 +50,9 @@ const CONTENT = {
     ],
   },
   '5k': {
-    eyebrow: 'ELITE · 5,000 SHOTS',
-    tagline: 'A Full Summer of Work',
     sub: 'The classic off-season goal for a player serious about their shot — free printable tracker plus a live app if you want the leaderboard.',
-    about: `The 5,000 Shot Challenge is a full-summer commitment: 8 weeks at about 625 shots a week,
-      or roughly 90 a day if you shoot most days. It's the challenge most youth players mean when they
+    about: `The 5,000 Shot Challenge is a full-summer commitment: 7 weeks at about 714 shots a week,
+      or about 100 a day. It's the challenge most youth players mean when they
       say they're "doing a shot challenge" this summer — enough volume to genuinely change your shot,
       not just fill a page.`,
     ageNote: "Popular with U11–U15. Younger players often start with the 1,000 or 2,500 Shot Challenge first and work up.",
@@ -73,13 +65,11 @@ const CONTENT = {
     ],
   },
   '10k': {
-    eyebrow: 'HALL OF FAMER · 10,000 SHOTS',
-    tagline: 'The Classic Summer Challenge',
     sub: 'The original off-season benchmark — free printable tracking sheet plus a live app for real-time competition.',
     about: `The 10,000 Shot Challenge is a simple off-season goal: take 10,000 shots away from the rink
       — driveway, garage, or basement — over a summer. It became a staple of youth hockey development
       because it turns "practice more" into one concrete, countable target. Most players spread it
-      across 8 weeks, about 1,250 shots a week, or roughly 180 a day if you shoot most days.`,
+      across 7 weeks, about 1,429 shots a week, or about 200 a day.`,
     ageNote: "It's popular with U13–U18 players. For U9–U11, the 5,000 Shot Elite Challenge is a better first target — clean mechanics matter more than volume.",
     tips: [
       ['Shoot every day, even 50.', 'Consistency beats one giant weekend session.'],
@@ -91,11 +81,20 @@ const CONTENT = {
   },
 }
 
-const WEEK_FOCUS_4 = ['Clean mechanics — weight transfer & follow-through', 'Quick release', 'Halfway 🥈 — change the angle', 'Finish 🏆 — put it all together']
-const WEEK_FOCUS_8 = [
-  'Clean mechanics — weight transfer & follow-through', 'Quick release', 'Change the shooting angle', 'Halfway 🥈 — snap shot power',
-  'Catch-and-release', 'Backhands', 'Off-balance & in-stride shots', 'Finish 🏆 — game-speed reps',
-]
+// One focus per week, so the schedule always has as many rows as the challenge has weeks.
+const WEEK_FOCUS = {
+  3: ['Clean form: weight transfer and follow-through', 'Quick release', 'Put it all together'],
+  4: ['Clean form: weight transfer and follow-through', 'Quick release', 'Change your shooting angle', 'Put it all together'],
+  7: ['Clean form: weight transfer and follow-through', 'Quick release', 'Change your shooting angle', 'Snap shot power',
+    'Backhands', 'Shots while moving', 'Game-speed shots'],
+}
+const AGES = { '1k': 'U7 to U11', '2_5k': 'U9 to U13', '5k': 'U11 to U15', '10k': 'U13 to U18' }
+const TITLES = {
+  '1k': '1,000 Shot Hockey Challenge: Free Tracker & Printable',
+  '2_5k': '2,500 Shot Hockey Challenge: Free Tracker & Printable',
+  '5k': '5,000 Shot Hockey Challenge: Free Tracker & Printable',
+  '10k': '10,000 Shot Hockey Challenge: Free Tracker & Printable',
+}
 
 export default function ChallengeLandingScreen({ challengeId }) {
   const nav = useNavigate()
@@ -105,45 +104,28 @@ export default function ChallengeLandingScreen({ challengeId }) {
   // to route them to "Sign in" instead of the full signup flow, without
   // waiting on a network round-trip to know they're a returning player.
   const isReturning = typeof localStorage !== 'undefined' && !!localStorage.getItem('activePlayerId')
-  const { trackTrackerDownloaded, trackTrackLiveClicked, trackChallengePicked } = usePostHog()
+  const { trackEvent, trackTrackerDownloaded, trackTrackLiveClicked } = usePostHog()
   const spec = getSpec(challengeId)
   const copy = CONTENT[challengeId]
   const pace = weeklyPace(spec)
-  const dailyPace = Math.round(pace / 6)
-  const weekFocus = spec.weeks === 8 ? WEEK_FOCUS_8 : WEEK_FOCUS_4
+  const weekFocus = WEEK_FOCUS[spec.weeks]
   const idx = CHALLENGE_ORDER.indexOf(challengeId)
   const nextTier = idx < CHALLENGE_ORDER.length - 1 ? CHALLENGE_SPECS[CHALLENGE_ORDER[idx + 1]] : null
   const prevTier = idx > 0 ? CHALLENGE_SPECS[CHALLENGE_ORDER[idx - 1]] : null
 
   useEffect(() => {
-    trackChallengePicked(challengeId, spec.label)
+    trackEvent('challenge_viewed', { challenge_id: challengeId })
     setSEO({
-      title: `${spec.total.toLocaleString()} Shot Challenge — ${spec.label} Tracker, Free Printable & Online`,
-      description: `Free ${spec.label} (${spec.total.toLocaleString()} shot) hockey challenge tracker. Print the sheet or track it live with leaderboards. ${copy.sub}`,
+      title: TITLES[challengeId],
+      description: `Take ${spec.total.toLocaleString()} hockey shots in ${spec.weeks} weeks, about ${spec.perDay} a day. Count online with no sign-up or print the free tracker sheet.`,
       url: `${CANONICAL_URL}${spec.landingPath}`,
     })
   }, [challengeId])
 
-  const goPrint = () => {
-    trackTrackerDownloaded(challengeId)
-    window.open(printableHref(challengeId, { autoPrint: true }), '_blank', 'noopener')
-  }
-  const goDigital = () => {
-    trackTrackLiveClicked(challengeId)
-    if (player) { nav('/home'); return }
-    if (isReturning) { stashPendingChallenge(challengeId); nav('/start?mode=signin'); return }
-    nav(`/start?challenge=${challengeId}&src=${challengeId}landing`)
-  }
-  // Skips the multi-step club/position form entirely — straight to Google,
-  // straight back to the dashboard (AuthScreen's quick-setup fallback screen
-  // still asks for name/position, but in one step instead of two).
-  const goDigitalFast = (e) => {
-    e.stopPropagation()
-    trackTrackLiveClicked(challengeId)
-    if (player) { nav('/home'); return }
-    stashPendingChallenge(challengeId)
-    signInWithGooglePlayer()
-  }
+  const printUrl = printableHref(challengeId, { autoPrint: true })
+  const countUrl = counterHref(challengeId, 'challenge')
+  const onPrint = () => trackTrackerDownloaded(challengeId)
+  const onCount = () => trackTrackLiveClicked(challengeId)
 
   return (
     <div className="tenk-wrap">
@@ -151,62 +133,31 @@ export default function ChallengeLandingScreen({ challengeId }) {
         <button className="tenk-logo" onClick={() => nav('/')}>🏒 Hockey Shot Challenge</button>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           <button className="tenk-nav-link" onClick={() => nav('/find-club')}>Find your club</button>
-          {player ? (
-            <button className="tenk-start" onClick={() => nav('/home')}>My Dashboard →</button>
-          ) : isReturning ? (
-            <button className="tenk-start" onClick={() => { stashPendingChallenge(challengeId); nav('/start?mode=signin') }}>Sign in →</button>
-          ) : (
-            <button className="tenk-start" onClick={() => nav(`/start?challenge=${challengeId}&src=${challengeId}landing`)}>Start tracking →</button>
-          )}
+          {player
+            ? <Link className="tenk-start" to="/home">My Dashboard</Link>
+            : isReturning
+              ? <Link className="tenk-start" to={`/start?challenge=${challengeId}`}>Sign in</Link>
+              : <Link className="tenk-start" to={countUrl} onClick={onCount}>Start counting</Link>}
         </div>
       </nav>
 
-      {/* HERO — paper and digital are equal, side by side, right up top */}
+      {/* HERO: start counting or print, both on the first screen of a phone */}
       <section className="tenk-hero">
-        <div className="tenk-eyebrow">{copy.eyebrow}</div>
-        <h1 className="tenk-title">{copy.tagline}</h1>
+        <h1 className="tenk-title">{spec.total.toLocaleString()} Shot Hockey Challenge</h1>
         <p className="tenk-sub">{copy.sub}</p>
 
-        <div className="cl-choice cl-choice--big">
-          <button className="cl-choice-card cl-choice-card--paper" onClick={goPrint}>
-            <div className="cl-choice-eyebrow">FREE PRINTABLE</div>
-            <div className="cl-choice-title">Print the Sheet</div>
-            <div className="cl-choice-body">Free printable tracker. Stick it on the fridge, color a box every practice.</div>
-            <div className="cl-mock cl-mock--paper">
-              <div className="cl-mock-paper-sheet">
-                <div className="cl-mock-paper-head">{spec.label.toUpperCase()} · {spec.total.toLocaleString()}</div>
-                <div className="cl-mock-paper-grid">
-                  {Array.from({ length: 15 }).map((_, i) => (
-                    <div key={i} className={`cl-mock-box${i < 6 ? ' cl-mock-box--filled' : ''}`} style={i < 6 ? { background: spec.badge } : undefined} />
-                  ))}
-                </div>
-              </div>
-            </div>
-            <div className="cl-choice-cta">Open printable sheet →</div>
-          </button>
-
-          <button className="cl-choice-card cl-choice-card--digital" style={{ borderColor: spec.badge }} onClick={goDigital}>
-            <div className="cl-choice-eyebrow" style={{ color: spec.badge }}>LIVE APP</div>
-            <div className="cl-choice-title">Track It Live</div>
-            <div className="cl-choice-body">Same {spec.total.toLocaleString()}-shot goal, upgraded: live leaderboards, streaks, and ranks.</div>
-            <div className="cl-mock cl-mock--digital">
-              <div className="cl-mock-digital-label" style={{ color: spec.badge }}>YOUR CHALLENGE</div>
-              <div className="cl-mock-digital-title">{spec.label} Shot Challenge</div>
-              <div className="cl-mock-digital-bar">
-                <div className="cl-mock-digital-bar-fill" style={{ width: '40%', background: spec.badge }} />
-              </div>
-              <div className="cl-mock-digital-stats">
-                <span>{Math.round(spec.total * 0.4).toLocaleString()} / {spec.total.toLocaleString()}</span>
-                <span>40%</span>
-              </div>
-            </div>
-            <div className="cl-choice-google" onClick={goDigitalFast} role="button" tabIndex={0}>
-              <GoogleIcon />
-              Sign in with Google
-            </div>
-          </button>
+        <div className="cl-go">
+          <Link className="cl-go-main" to={countUrl} onClick={onCount}>Start counting</Link>
+          <a className="cl-go-print" href={printUrl} target="_blank" rel="noopener" onClick={onPrint}>Print the sheet</a>
         </div>
-        <div className="cl-choice-note">Not sure? Print it now — every sheet has a QR code that switches you to digital any time, and nothing you've logged is lost.</div>
+        <p className="cl-go-note">Free, with no sign-up needed. Use your phone, paper or both.</p>
+
+        <dl className="cl-facts">
+          <div><dt>Level</dt><dd>{spec.label}</dd></div>
+          <div><dt>Pace</dt><dd>About {spec.perDay} a day</dd></div>
+          <div><dt>Time</dt><dd>{spec.weeks} weeks</dd></div>
+          <div><dt>Ages</dt><dd>{AGES[challengeId]}</dd></div>
+        </dl>
       </section>
 
       {/* GUIDE / ARTICLE */}
@@ -241,7 +192,7 @@ export default function ChallengeLandingScreen({ challengeId }) {
 
         <h3 style={{ textAlign: 'center', marginTop: 32 }}>How Many Shots a Day?</h3>
         <p style={{ color: 'var(--text-soft)', fontSize: 16, lineHeight: 1.6, maxWidth: 720, margin: '0 auto 14px', textAlign: 'center' }}>
-          About {dailyPace} a day across 6 days — or {pace.toLocaleString()} a week, however you split it.
+          About {spec.perDay} a day, or {pace.toLocaleString()} a week, however you split it.
           {nextTier && <> Finished this one? Step up to the <a href={nextTier.landingPath} style={{ color: 'var(--ice)', fontWeight: 700 }}>{nextTier.total.toLocaleString()} Shot {nextTier.label} Challenge</a>.</>}
           {prevTier && <> New to this? The <a href={prevTier.landingPath} style={{ color: 'var(--ice)', fontWeight: 700 }}>{prevTier.total.toLocaleString()} Shot {prevTier.label} Challenge</a> is a gentler first goal.</>}
         </p>
@@ -258,14 +209,14 @@ export default function ChallengeLandingScreen({ challengeId }) {
       <section className="tenk-section" style={{ background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(255,255,255,0.05)', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
         <h2>Free Printable {spec.label} Tracker</h2>
         <p style={{ color: 'var(--text-soft)', fontSize: 16, lineHeight: 1.6, maxWidth: 720, margin: '0 auto 24px', textAlign: 'center' }}>
-          Print-ready sheet with pure black/white design that prints perfectly on any printer. Track offline, scan the QR code to go digital anytime.
+          One page with a box for every {spec.step} shots. It prints clearly in color or black and white. Scan the QR code any time to keep counting on your phone.
         </p>
         <div style={{ maxWidth: 720, margin: '0 auto', display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))' }}>
-          <button className="tenk-btn tenk-btn--primary" onClick={goPrint} style={{ gridColumn: '1 / -1' }}>
-            Print the Tracker
-          </button>
+          <a className="tenk-btn tenk-btn--primary" href={printUrl} target="_blank" rel="noopener" onClick={onPrint} style={{ gridColumn: '1 / -1', textAlign: 'center' }}>
+            Print the {spec.total.toLocaleString()} shot sheet
+          </a>
           <div style={{ gridColumn: '1 / -1', fontSize: 13, color: 'var(--text-soft)', textAlign: 'center' }}>
-            ✓ Free · ✓ Printable immediately · ✓ QR code to switch to live app anytime
+            Free, fits one page, no sign-up
           </div>
           <div style={{ gridColumn: '1 / -1', fontSize: 14, textAlign: 'center' }}>
             <a href={`/printables/${challengeId}/`} style={{ color: 'var(--accent)' }}>Open the {spec.label} printable sheet</a>
@@ -334,9 +285,9 @@ export default function ChallengeLandingScreen({ challengeId }) {
 
       {/* HOW IT WORKS */}
       <section className="tenk-section tenk-section--how">
-        <h2>How It Works (2 Minutes to Set Up)</h2>
+        <h2>How It Works</h2>
         <div className="tenk-steps">
-          <div className="tenk-step"><div className="tenk-step-num">1</div><h3>Print or Sign In</h3><p>Grab the free sheet, or create your free account. No credit card, ever.</p></div>
+          <div className="tenk-step"><div className="tenk-step-num">1</div><h3>Print or Tap</h3><p>Print the free sheet or open the counter on your phone. No sign-up needed.</p></div>
           <div className="tenk-step"><div className="tenk-step-num">2</div><h3>Log Shots After Practice</h3><p>Color a box on paper, or tap the app — takes seconds either way.</p></div>
           <div className="tenk-step"><div className="tenk-step-num">3</div><h3>Scan to Go Digital Anytime</h3><p>Every sheet has a QR code straight into this exact challenge — no starting over.</p></div>
           <div className="tenk-step"><div className="tenk-step-num">4</div><h3>Hit {spec.total.toLocaleString()}</h3><p>Celebrate. Then pick your next challenge.</p></div>
@@ -364,7 +315,7 @@ export default function ChallengeLandingScreen({ challengeId }) {
         <div className="tenk-faq">
           <details className="tenk-faq-item">
             <summary>How long does the {spec.total.toLocaleString()} shot challenge take?</summary>
-            <p>Most youth hockey players finish the {spec.label} Challenge over approximately {spec.weeks} weeks. The typical pace is {pace.toLocaleString()} shots per week, or about {dailyPace} shots per day across 5–6 practice days. Players who shoot more frequently can finish sooner; those who shoot fewer days will take longer. The timeline is flexible based on your schedule and training intensity.</p>
+            <p>About {spec.weeks} weeks at {spec.perDay} shots a day, or {pace.toLocaleString()} a week. Shoot more each day and you finish sooner. Going slower is fine too.</p>
           </details>
           <details className="tenk-faq-item">
             <summary>What age group is the {spec.total.toLocaleString()} shot challenge designed for?</summary>
@@ -376,7 +327,7 @@ export default function ChallengeLandingScreen({ challengeId }) {
           </details>
           <details className="tenk-faq-item">
             <summary>Can I print the {spec.label} tracker sheet for free?</summary>
-            <p>Yes. Use the free printable tracker above (Print, or Save as PDF from the print dialog) — it's optimized for B&W and color printers. The sheet includes a QR code that lets you scan and switch to the live leaderboard app anytime, with all your logged shots preserved.</p>
+            <p>Yes. It fits on one page and prints clearly in color or black and white. The QR code on the sheet opens a counter where you can add the shots you already have.</p>
           </details>
           <details className="tenk-faq-item">
             <summary>What shot types count toward the challenge?</summary>
@@ -384,7 +335,7 @@ export default function ChallengeLandingScreen({ challengeId }) {
           </details>
           <details className="tenk-faq-item">
             <summary>Do kids need an app to track shots?</summary>
-            <p>No. You can print the free PDF sheet and track manually with a pen or marker — no technology required. Alternatively, the web app works on any device (phone, tablet, laptop) without downloading anything. Print or digital — it's your choice.</p>
+            <p>No. You can print the sheet and use a pen, or count in your phone's browser. There is nothing to download and no sign-up needed to start.</p>
           </details>
           <details className="tenk-faq-item">
             <summary>Can parents see their child's progress?</summary>
@@ -392,11 +343,11 @@ export default function ChallengeLandingScreen({ challengeId }) {
           </details>
           <details className="tenk-faq-item">
             <summary>Can I switch from paper to the live app without losing progress?</summary>
-            <p>Yes. Every free printable sheet has a QR code that links directly to the digital challenge. Scan the QR code on your paper sheet anytime, sign in, and track your total shots — nothing is lost in the transition.</p>
+            <p>Yes. Scan the QR code on your sheet, type in the shots you have so far, and the boxes fill in to match. Sign in with Google to save them to an account.</p>
           </details>
           <details className="tenk-faq-item">
             <summary>Is the {spec.total.toLocaleString()} shot challenge part of Hockey Canada's training framework?</summary>
-            <p>Hockey Shot Challenge aligns with Hockey Canada's Long-Term Player Development (LTPD) model, which emphasizes consistent off-ice skill development for youth players. The shot volume and weekly pacing are designed to build capacity progressively and safely without overuse injury.</p>
+            <p>No. Hockey Shot Challenge is independent and is not run by Hockey Canada.</p>
           </details>
         </div>
       </section>
@@ -523,8 +474,8 @@ export default function ChallengeLandingScreen({ challengeId }) {
         <h2>Start Your {spec.label} Challenge Today</h2>
         <p className="tenk-final-sub">Free. Takes 2 minutes to set up. No credit card required.</p>
         <div className="tenk-final-btns">
-          <button className="tenk-btn tenk-btn--primary" onClick={goDigital}>Track It Live →</button>
-          <button className="tenk-btn tenk-btn--outline" onClick={goPrint}>Print the Sheet Instead</button>
+          <Link className="tenk-btn tenk-btn--primary" to={countUrl} onClick={onCount}>Start counting</Link>
+          <a className="tenk-btn tenk-btn--outline" href={printUrl} target="_blank" rel="noopener" onClick={onPrint}>Print the sheet</a>
         </div>
       </section>
 
@@ -559,17 +510,6 @@ export default function ChallengeLandingScreen({ challengeId }) {
   )
 }
 
-function GoogleIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 18 18" style={{ flexShrink: 0 }}>
-      <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/>
-      <path d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z" fill="#34A853"/>
-      <path d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.175 0 7.55 0 9s.348 2.825.957 4.039l3.007-2.332z" fill="#FBBC05"/>
-      <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z" fill="#EA4335"/>
-    </svg>
-  )
-}
-
 const styles = `
 .tenk-wrap { min-height: 100dvh; background: var(--bg); color: var(--text); font-family: var(--font-body); }
 body:has(.tenk-wrap) { background: var(--bg) !important; }
@@ -579,43 +519,30 @@ body:has(.tenk-wrap) { background: var(--bg) !important; }
 .tenk-nav-link { background: transparent; color: var(--text-soft); font-size: 14px; cursor: pointer; border: none; }
 .tenk-nav-link:hover { color: var(--ice); }
 @media (max-width: 560px) { .tenk-nav-link { display: none; } }
-.tenk-start { background: var(--accent); color: white; padding: 10px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+.tenk-start { white-space: nowrap; text-decoration: none; background: var(--accent); color: white; padding: 10px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; }
 
-.tenk-hero { max-width: 1000px; margin: 0 auto; padding: 60px 20px 40px; text-align: center; }
+.tenk-hero { max-width: 1000px; margin: 0 auto; padding: 36px 20px 24px; text-align: center; }
 .tenk-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: var(--accent); margin-bottom: 16px; }
 .tenk-title { font-family: var(--font-display); font-size: clamp(32px, 8vw, 56px); font-weight: 800; color: white; line-height: 1.1; margin-bottom: 16px; }
-.tenk-sub { font-size: 18px; color: var(--text-soft); margin-bottom: 32px; max-width: 640px; margin-left: auto; margin-right: auto; }
+.tenk-sub { font-size: 18px; color: var(--text-soft); margin-bottom: 24px; max-width: 640px; margin-left: auto; margin-right: auto; }
 
-.cl-choice { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; max-width: 620px; margin: 0 auto; }
-.cl-choice--big { max-width: 760px; gap: 22px; }
-.cl-choice-card { border: 2px solid var(--border-dim); border-radius: 14px; padding: 22px; cursor: pointer; text-align: left;
-  background: rgba(255,255,255,0.02); transition: transform 0.2s, box-shadow 0.2s; }
-.cl-choice--big .cl-choice-card { padding: 26px; border-radius: 18px; }
-.cl-choice-card:hover { transform: translateY(-3px); }
-.cl-choice-card--digital:hover { box-shadow: 0 10px 24px rgba(0,0,0,0.25); }
-.cl-choice-icon { font-size: 28px; margin-bottom: 8px; }
-.cl-choice-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: var(--text-mute); margin-bottom: 8px; }
-.cl-choice-title { font-family: var(--font-display); font-weight: 700; font-size: 18px; color: white; margin-bottom: 6px; }
-.cl-choice--big .cl-choice-title { font-size: 22px; }
-.cl-choice-body { font-size: 13px; color: var(--text-soft); line-height: 1.5; }
-.cl-choice-cta { font-size: 13px; font-weight: 700; color: var(--text-soft); margin-top: 16px; }
-.cl-choice-google { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--text-soft);
-  margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-dim); cursor: pointer; }
-.cl-choice-note { font-size: 13px; color: var(--text-mute); max-width: 480px; margin: 18px auto 0; }
-
-/* Mini "what it looks like" previews inside each choice card */
-.cl-mock { margin-top: 16px; border-radius: 10px; overflow: hidden; }
-.cl-mock-paper-sheet { background: #f4f1ea; border-radius: 10px; padding: 14px; }
-.cl-mock-paper-head { font-family: var(--font-display); font-size: 10px; font-weight: 800; letter-spacing: 1px; color: #45403a; margin-bottom: 8px; }
-.cl-mock-paper-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-.cl-mock-box { aspect-ratio: 1; border-radius: 3px; border: 1.5px solid #c9c2b4; background: transparent; }
-.cl-mock-box--filled { border-color: transparent; }
-.cl-mock-digital { border-radius: 10px; padding: 14px; background: var(--surface-raised); border: 0.5px solid var(--border-dim); }
-.cl-mock-digital-label { font-size: 10px; font-weight: 800; letter-spacing: 1.5px; }
-.cl-mock-digital-title { font-family: var(--font-display); font-size: 15px; font-weight: 800; margin-top: 2px; color: white; }
-.cl-mock-digital-bar { height: 8px; border-radius: 999px; background: var(--bg); margin-top: 10px; overflow: hidden; }
-.cl-mock-digital-bar-fill { height: 100%; border-radius: 999px; }
-.cl-mock-digital-stats { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--text-soft); margin-top: 6px; }
+.cl-go { display: flex; gap: 12px; justify-content: center; }
+.cl-go a { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border-radius: 14px;
+  font-family: var(--font-display); font-weight: 700; font-size: 20px; text-decoration: none; }
+.cl-go-main { background: #1f66e5; color: white; }
+.cl-go-main:hover { background: #2a74f5; }
+.cl-go-print { border: 2px solid var(--border); color: white; }
+.cl-go-print:hover { border-color: var(--ice); }
+.cl-go-note { color: var(--text-soft); font-size: 15px; margin: 12px 0 0; }
+.cl-facts { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 640px; margin: 32px auto 0; border: 1px solid var(--border-dim); border-radius: 14px; background: var(--surface); }
+.cl-facts div { padding: 14px 8px; }
+.cl-facts dt { font-size: 14px; color: var(--text-soft); }
+.cl-facts dd { margin: 2px 0 0; font-weight: 700; font-size: 17px; color: white; }
+@media (max-width: 560px) {
+  .cl-go { gap: 10px; }
+  .cl-go a { flex: 1; padding: 0 8px; }
+  .cl-facts { grid-template-columns: 1fr 1fr; }
+}
 
 .tenk-section { max-width: 1000px; margin: 0 auto; padding: 60px 20px; }
 .tenk-section h2 { font-family: var(--font-display); font-size: clamp(28px, 6vw, 42px); font-weight: 800; color: white; margin-bottom: 40px; text-align: center; }
@@ -647,7 +574,7 @@ body:has(.tenk-wrap) { background: var(--bg) !important; }
 .tenk-section--final { text-align: center; background: rgba(61, 214, 140, 0.05); border-radius: 16px; }
 .tenk-final-sub { font-size: 16px; color: var(--text-soft); margin-bottom: 24px; }
 .tenk-final-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.tenk-btn { border: none; border-radius: 10px; padding: 14px 28px; font-weight: 700; font-family: var(--font-display); font-size: 16px; cursor: pointer; transition: all 0.2s; }
+.tenk-btn { display: inline-block; text-decoration: none; border: none; border-radius: 10px; padding: 14px 28px; font-weight: 700; font-family: var(--font-display); font-size: 16px; cursor: pointer; transition: all 0.2s; }
 .tenk-btn--primary { background: var(--accent); color: white; }
 .tenk-btn--primary:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(41, 121, 255, 0.3); }
 .tenk-btn--secondary { background: transparent; color: white; border: 2px solid var(--accent); }

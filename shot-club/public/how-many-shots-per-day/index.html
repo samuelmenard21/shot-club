@@ -7,10 +7,10 @@
   <title>How Many Shots Should a Hockey Player Take Per Day? (By Age)</title>
   <meta name="description" content="A simple daily shot target by age for youth hockey players — U9 to U18. How many pucks to shoot per day, weekly layout, and what to focus on at each age. Free tracker included." />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://hockeyshotchallenge.com/how-many-shots-per-day" />
+  <link rel="canonical" href="https://hockeyshotchallenge.com/how-many-shots-per-day/" />
 
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://hockeyshotchallenge.com/how-many-shots-per-day" />
+  <meta property="og:url" content="https://hockeyshotchallenge.com/how-many-shots-per-day/" />
   <meta property="og:title" content="How Many Shots Should a Hockey Player Take Per Day? (By Age)" />
   <meta property="og:description" content="Daily shot targets by age for youth hockey — U9 to U18 — plus a weekly layout and focus areas. Free tracker." />
   <meta property="og:image" content="https://hockeyshotchallenge.com/og-image.png" />
@@ -37,11 +37,11 @@
       "name": "Hockey Shot Challenge",
       "url": "https://hockeyshotchallenge.com"
     },
-    "mainEntityOfPage": "https://hockeyshotchallenge.com/how-many-shots-per-day"
+    "mainEntityOfPage": "https://hockeyshotchallenge.com/how-many-shots-per-day/"
   }
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hockeyshotchallenge.com"},{"@type":"ListItem","position":2,"name":"How Many Shots Per Day","item":"https://hockeyshotchallenge.com/how-many-shots-per-day"}]}
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://hockeyshotchallenge.com"},{"@type":"ListItem","position":2,"name":"How Many Shots Per Day","item":"https://hockeyshotchallenge.com/how-many-shots-per-day/"}]}
   </script>
   <script type="application/ld+json">
   {
@@ -61,7 +61,7 @@
         "name": "Is the 10,000 shot challenge realistic for a summer?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Roughly 1,250 shots per week over an 8-week summer reaches 10,000 shots, which works out to about 180 shots a day across 6 days. Younger players often aim for the 5,000 shot version at about 625 shots per week."
+          "text": "Yes. At about 200 shots a day, 10,000 shots takes around 7 weeks. Younger players often aim for the 5,000 shot version, at about 100 a day for 7 weeks."
         }
       },
       {
@@ -106,12 +106,24 @@
     .footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--mute); font-size: 14px; }
     .footer a { color: var(--ice); text-decoration: none; }
   </style>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6NMNS8TQFK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6NMNS8TQFK', { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest && e.target.closest('a, button');
+      if (el) gtag('event', 'button_click', { button_text: el.textContent.trim().slice(0, 60), button_url: el.getAttribute('href') || '', page: location.pathname.replace(/\/$/, '') });
+    }, true);
+  </script>
 </head>
 <body>
   <div class="wrap">
     <nav class="nav">
       <a class="brand" href="/">🏒 Hockey Shot Challenge</a>
-      <a class="nav-cta" href="/challenges/">Start the challenge →</a>
+      <a class="nav-cta" href="/hockey-shot-counter/?src=shots-per-day">Start counting</a>
     </nav>
 
     <div class="eyebrow">Off-Ice Training Guide</div>
@@ -139,10 +151,10 @@
     <p class="muted">These are guidance ranges for off-ice driveway/basement practice, not medical or governing-body standards. Build volume gradually and take rest days to avoid overuse strain.</p>
 
     <h2>What about the 5,000 and 10,000 shot challenges?</h2>
-    <p>The classic summer challenges are just these daily targets stacked over 8 weeks:</p>
+    <p>The classic summer challenges are just a daily target kept up for 7 weeks:</p>
     <ul>
-      <li><strong>5,000 shots</strong> ≈ 625 shots/week ≈ ~90 a day over 7 days. Great for U9–U11 or a first summer.</li>
-      <li><strong>10,000 shots</strong> ≈ 1,250 shots/week ≈ ~180 a day over 7 days. The classic goal for dedicated U13+ players.</li>
+      <li><strong>5,000 shots</strong> is about 100 a day, or 714 a week. It suits U11 to U15 players.</li>
+      <li><strong>10,000 shots</strong> is about 200 a day, or 1,429 a week. It suits committed U13 to U18 players.</li>
     </ul>
     <p>You don't need to hit the number every day — you need to <em>not skip</em>. Tracking is what keeps kids honest and motivated, which is exactly why a shared leaderboard works better than a paper sheet taped to the garage wall.</p>
 
@@ -153,8 +165,8 @@
       <li><strong>Momentum is motivational.</strong> A visible streak and a rising rank keep a 10-year-old going back to the driveway far more than a target number does.</li>
     </ul>
 
-    <a class="cta" href="/challenges/">Pick your challenge &amp; start tracking free →</a>
-    <p class="cta-sub">Free forever. Log shots in seconds, keep a streak, and climb your team leaderboard.</p>
+    <a class="cta" href="/hockey-shot-counter/?src=shots-per-day">Start counting your shots</a>
+    <p class="cta-sub">Free, no sign-up needed. Or <a href="/printable-hockey-shot-tracker/" style="color:var(--ice)">print a tracker sheet</a>.</p>
 
     <div style="display:flex;gap:14px;align-items:flex-start;border:1px solid var(--border);background:rgba(255,255,255,0.02);border-radius:12px;padding:16px;margin:40px 0 8px;">
       <div style="flex-shrink:0;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#2979ff,#7fb2ff);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;">SM</div>

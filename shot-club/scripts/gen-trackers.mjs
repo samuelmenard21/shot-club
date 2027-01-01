@@ -1,22 +1,16 @@
 // Generates the four printable shot-challenge sheets as self-contained static
 // HTML (QR embedded inline — no external requests, prints cleanly, and
 // Save-as-PDF works offline). Run: node scripts/gen-trackers.mjs
-// Visual language matches the "Organic" design handoff (cream/terracotta/sage,
-// Caprasimo + Figtree) so the printed sheet and the in-app dashboard read as
-// the same product. Geometry (box count, shots/box, medal placement) comes
+// Uses the site's own fonts (Barlow Condensed + Barlow) and rink red and blue,
+// with every mark dark enough to read on a black and white printer. Geometry (box count, shots/box, medal placement) comes
 // from lib/challengeSpecs.js — the single source of truth shared with the
 // in-app TrackerGrid — so the two can never drift apart.
 import fs from 'node:fs'
 import qrcode from 'qrcode-generator'
-import { CHALLENGE_SPECS, CHALLENGE_ORDER, milestonesFor, boxCount } from '../src/lib/challengeSpecs.js'
+import { CHALLENGE_SPECS, CHALLENGE_ORDER, milestonesFor, boxCount, weeklyPace } from '../src/lib/challengeSpecs.js'
 
-const TOK = {
-  bg: '#ffffff', surface: '#ffffff', text: '#000000', divider: '#000000',
-  accent: '#000000', accent2: '#000000',
-  accent2100: '#f8f8f8', accent2400: '#000000',
-  neutral500: '#000000',
-  headingFont: "'Caprasimo', Georgia, serif", bodyFont: "'Figtree', system-ui, sans-serif",
-}
+const RED = '#c8102e'
+const BLUE = '#14499c'
 
 function qrSvg(url) {
   const qr = qrcode(0, 'M')
@@ -25,43 +19,45 @@ function qrSvg(url) {
   return qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true })
 }
 
-// Every tracker sheet is exactly 5 rows regardless of tier, so the printed
-// page height never changes — Rookie's 20 boxes just run 5 rows x 4 cols
-// instead of 5 x 10. The last column of every row is the milestone "checkpoint",
-// with thicker border and star marker for visual emphasis on print.
-function gridRowsHtml(spec) {
-  const total = boxCount(spec)
-  const rowCount = 5
-  const cols = total / rowCount
+// Every sheet is 5 rows whatever the level, so all four share one layout: Rookie is
+// 5 rows of 4 boxes, the others 5 rows of 10. Medals sit on the same boxes as in the
+// app (milestonesFor), so paper and phone always agree.
+const ROWS = 5
+function gridHtml(spec) {
+  const cols = boxCount(spec) / ROWS
+  const medals = milestonesFor(spec)
   let out = ''
-  for (let r = 0; r < rowCount; r++) {
-    const target = Math.round((spec.total * (r + 1)) / rowCount)
-    let cells = ''
-    for (let c = 0; c < cols; c++) {
-      const idx = r * cols + c
-      const value = (idx + 1) * spec.step
-      const isCheckpoint = c === cols - 1
-      const boxClass = (isCheckpoint ? 'box box--milestone' : 'box') + (cols > 5 ? ' box--dense' : '')
-      cells += `<div class="${boxClass}">
-        <span class="box-val">${value.toLocaleString()}</span>
-        ${isCheckpoint ? '<span class="box-star">★</span>' : ''}
-      </div>`
-    }
-    out += `<div class="grid-row"><div class="row-target">${target.toLocaleString()}</div><div class="row-boxes" style="grid-template-columns:repeat(${cols},1fr);">${cells}</div></div>`
+  for (let n = 1; n <= cols * ROWS; n++) {
+    const medal = medals.find((m) => m.box === n)
+    const name = medal && (medal.at === spec.total ? 'Finish' : medal.name)
+    out += `<div class="box${medal ? ' box--medal' : ''}">${medal ? `<span class="tag">★ ${name}</span>` : ''}<span class="num">${(n * spec.step).toLocaleString()}</span></div>`
   }
-  return out
+  return `<div class="grid${cols > 5 ? ' grid--dense' : ''}" style="grid-template-columns:repeat(${cols},1fr)">${out}</div>`
 }
+
+const weeksHtml = (spec) => Array.from({ length: spec.weeks }, (_, i) => `<div><span>Week ${i + 1}</span></div>`).join('')
+
+// A net with a puck on the way in. Line art, so it costs almost no ink.
+const NET = `<svg class="net" viewBox="0 0 190 120" aria-hidden="true">
+  <defs><pattern id="mesh" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H10M0 0V10" stroke="#8a93a0" stroke-width="1.1" fill="none"/></pattern></defs>
+  <path d="M34 108V18q0-6 6-6h128q6 0 6 6v90z" fill="url(#mesh)"/>
+  <path d="M31 110V18q0-9 9-9h128q9 0 9 9v92" fill="none" stroke="${RED}" stroke-width="7" stroke-linecap="round"/>
+  <path d="M4 112H188" stroke="${BLUE}" stroke-width="3" stroke-linecap="round"/>
+  <path d="M6 88L62 62M10 100L66 74" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="14 7"/>
+  <g transform="rotate(-24 92 54)"><path d="M72 50v10c0 5 9 9 20 9s20-4 20-9V50z" fill="#111"/><ellipse cx="92" cy="50" rx="20" ry="9" fill="#fff" stroke="#111" stroke-width="3"/></g>
+</svg>`
 
 function page(spec) {
   const total = spec.total
   const totalStr = total.toLocaleString()
   const step = spec.step
   const level = CHALLENGE_ORDER.indexOf(spec.id) + 1
-  const trackerUrl = `hockeyshotchallenge.com/start?challenge=${spec.id}&src=print${spec.id}`
+  // Opens the counter, which works without signing in. Sheets printed before
+  // January 2027 open /start instead, so that page must keep handling these too.
+  const trackerUrl = `hockeyshotchallenge.com/hockey-shot-counter/?challenge=${spec.id}&src=print${spec.id}`
   const qr = qrSvg(`https://${trackerUrl}`)
   const canonicalUrl = `https://hockeyshotchallenge.com/printables/${spec.id}/`
-  const description = `Free printable ${totalStr}-shot hockey ${spec.label} challenge tracker. Print the sheet, color a box every ${step >= 1000 ? `${Math.round(step / 100) / 10}k` : step} shots, and scan the QR code to track online.`
-  const unitLabel = step >= 1000 ? `${Math.round(step / 100) / 10}k` : `${step}`
+  const description = `Free printable ${totalStr}-shot hockey ${spec.label} challenge tracker. Print the sheet, color a box every ${step} shots, and scan the QR code to keep counting on your phone. Fits one page.`
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -86,203 +82,130 @@ function page(spec) {
   '@context': 'https://schema.org', '@type': 'WebPage', name: `${spec.label} ${totalStr} Shot Challenge — Printable Tracker`,
   description, url: canonicalUrl, isPartOf: { '@type': 'WebSite', name: 'Hockey Shot Challenge', url: 'https://hockeyshotchallenge.com/' },
 })}</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Caprasimo:wght@400&family=Figtree:wght@400;600;700&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: ${TOK.bodyFont}; background: #f5f5f5; color: ${TOK.text}; padding: 16px; }
-  h1 { font-family: ${TOK.headingFont}; font-weight: 400; }
-  .sheet { max-width: 780px; margin: 0 auto; background: #ffffff; border-radius: 20px; overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08); padding: 0.42in; }
+  body { font-family: 'Barlow', Arial, sans-serif; background: #e9edf2; color: #111; line-height: 1.3; }
 
-  .banner { background: #ffffff; color: ${TOK.text}; border: 2px solid #000000; border-radius: 12px; padding: 20px 22px;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
-  .banner-kicker { font-family: ${TOK.headingFont}; font-weight: 400; font-size: 14px; letter-spacing: 0.03em; color: #000000; }
-  .banner h1 { font-size: 34px; line-height: 1; margin: 6px 0; }
-  .banner h1 .sub { font-size: 17px; font-weight: 400; font-family: ${TOK.bodyFont}; }
-  .banner-sub { font-size: 12.5px; opacity: .85; max-width: 4.4in; }
-  .badge { text-align: center; flex: none; background: #f0f0f0; color: #000000;
-    border: 1.5px solid #000000; border-radius: 8px; padding: 12px 16px; white-space: nowrap; }
-  .badge-name { font-family: ${TOK.headingFont}; font-weight: 400; font-size: 14px; }
-  .badge-level { font-size: 10px; opacity: .85; }
+  .actions { position: sticky; top: 0; z-index: 2; background: #0a0e1a; padding: 12px 16px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .btn { font: 700 16px 'Barlow', Arial, sans-serif; min-height: 48px; padding: 0 20px; border-radius: 10px; border: 2px solid #55688c; background: transparent; color: #fff; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+  .btn--print { background: #1f66e5; border-color: #1f66e5; }
+  .btn:focus-visible { outline: 3px solid #a8d4f5; outline-offset: 2px; }
 
-  .who { display: flex; gap: 0.4in; margin-bottom: 14px; }
-  .who .fld { flex: 1; }
-  .who label { display: block; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; opacity: .55; margin-bottom: 6px; }
-  .who .line { border-bottom: 1.5px solid ${TOK.divider}; height: 4px; }
+  /* The sheet is one letter page on screen too, so what you see is what prints. */
+  .sheet { width: 7.7in; max-width: 100%; height: 10.1in; margin: 24px auto; background: #fff; box-sizing: content-box; padding: .4in; display: flex; flex-direction: column; gap: .15in; box-shadow: 0 6px 24px rgba(10,14,26,.16); }
 
-  .how { font-size: 12px; opacity: .75; margin-bottom: 14px; }
+  .banner { display: flex; align-items: flex-end; justify-content: space-between; gap: .2in; }
+  .banner h1 { font-family: 'Barlow Condensed', Impact, sans-serif; font-weight: 800; font-size: 1.28in; line-height: .78; letter-spacing: -.02em; padding-top: .04in; }
+  .banner h1 .sub { display: block; font-size: .38in; line-height: 1; letter-spacing: 0; margin-top: .17in; color: ${RED}; }
+  .banner-sub { font-size: 12.5pt; margin-top: .05in; max-width: 4.9in; }
+  .side { flex: none; text-align: center; }
+  .net { display: block; width: 1.95in; height: auto; }
+  .level { font-family: 'Barlow Condensed', Impact, sans-serif; font-weight: 700; font-size: 14pt; margin-top: .03in; white-space: nowrap; }
 
-  .grid { display: flex; flex-direction: column; gap: 0.14in; margin-bottom: 16px; }
-  .grid-row { display: flex; align-items: center; gap: 0.14in; }
-  .row-target { width: 0.55in; font-size: 11px; text-align: right; opacity: .7; flex: none; }
-  .row-boxes { display: grid; gap: 0.12in; flex: 1; }
-  .box { position: relative; height: 0.7in; min-width: 0; border-radius: 8px; border: 1.5px solid ${TOK.divider}; display: flex; overflow: hidden; }
-  .box--milestone { border-width: 2.5px !important; }
-  .box-val { position: absolute; bottom: 3px; right: 5px; font-size: 10px; font-weight: 600; color: ${TOK.text}; }
-  .box--dense .box-val { font-size: 8.5px; right: 4px; bottom: 4px; letter-spacing: -0.02em; }
-  .box--dense.box--milestone .box-val { right: 5px; bottom: 5px; }
-  .box-star { position: absolute; top: 2px; left: 3px; font-size: 12px; color: ${TOK.text}; }
+  .who { display: grid; grid-template-columns: 2.2fr .8fr 1.8fr 1.2fr; gap: .2in; }
+  .who div { border-bottom: 1.5px solid #111; height: .36in; font-size: 9.5pt; font-weight: 600; }
 
-  .types { display: flex; align-items: center; gap: 0.12in; flex-wrap: wrap; font-size: 11.5px; margin-bottom: 20px; }
-  .types .lbl { opacity: .65; }
-  .pill { border: 1.5px solid ${TOK.divider}; border-radius: 999px; padding: 4px 12px; }
+  .grid { flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(5, 1fr); gap: .07in; padding: .13in; border: 3px solid ${BLUE}; border-radius: .34in; }
+  .box { position: relative; min-width: 0; border: 1.5px solid #111; border-radius: .09in; display: flex; align-items: center; justify-content: center; background: #fff; }
+  .grid > :nth-child(1) { border-top-left-radius: .22in; }
+  .grid > :last-child { border-bottom-right-radius: .22in; }
+  .num { font-family: 'Barlow Condensed', Impact, sans-serif; font-weight: 600; font-size: 30pt; color: #767e8a; }
+  .grid--dense .num { font-size: 15pt; }
+  .box--medal { border: 3px solid ${RED}; }
+  .box--medal .num { color: #111; font-weight: 800; }
+  .tag { position: absolute; top: .05in; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 11pt; color: ${RED}; white-space: nowrap; }
+  .grid--dense .tag { font-size: 7.5pt; top: .07in; }
 
-  .signoff { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.3in; margin-bottom: 20px; }
-  .signoff-fld { }
-  .signoff-label { display: block; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; opacity: .55; margin-bottom: 8px; }
-  .signoff-line { border-bottom: 1px solid ${TOK.divider}; height: 0.2in; }
+  .types { font-size: 11pt; }
+  .types b { font-weight: 700; }
+  .weeks { display: flex; gap: .08in; align-items: stretch; }
+  .weeks p { flex: none; width: 1.35in; font-size: 10.5pt; }
+  .weeks p b { display: block; }
+  .weeks div { flex: 1; height: .5in; border: 1.25px solid #111; border-radius: .07in; padding: .03in .06in; font-size: 8.5pt; font-weight: 600; }
 
-  .qrband { display: flex; align-items: center; gap: 20px; background: #ffffff; color: #000000;
-    border: 1.5px solid #000000; border-radius: 12px; padding: 18px 22px; margin-bottom: 12px; }
-  .qrbox { width: 0.95in; height: 0.95in; flex: none; background: #ffffff; border: 1px solid #000000; border-radius: 8px; padding: 6px; }
+  .foot { display: flex; align-items: center; gap: .18in; border-top: 3px solid ${BLUE}; padding-top: .13in; }
+  .qrbox { width: .98in; height: .98in; flex: none; }
   .qrbox svg { width: 100%; height: 100%; display: block; }
-  .qrtxt h3 { font-family: ${TOK.bodyFont}; font-weight: 700; font-size: 13px; margin-bottom: 6px; color: #000000; }
-  .benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 0.2in; font-size: 10px; opacity: 1; margin-bottom: 6px; color: #000000; }
-  .qrtxt .brand { font-family: ${TOK.headingFont}; font-weight: 600; font-size: 16px; color: #000000; }
-  .qrtxt .path { font-size: 9px; opacity: 0.8; color: #000000; }
+  .qrtxt { flex: 1; min-width: 0; }
+  .qrtxt h3 { font-family: 'Barlow Condensed', Impact, sans-serif; font-weight: 700; font-size: 17pt; line-height: 1.05; }
+  .qrtxt p { font-size: 10pt; margin-top: .03in; }
+  .qrtxt .footbar { font-weight: 700; }
+  .signoff { flex: none; width: 2.75in; }
+  .signoff b { font-family: 'Barlow Condensed', Impact, sans-serif; font-weight: 700; font-size: 17pt; line-height: 1; }
+  .signoff div { border-bottom: 1.5px solid #111; height: .33in; font-size: 9pt; font-weight: 600; display: flex; align-items: flex-end; padding-bottom: 2px; }
 
-  .footbar { text-align: center; background: #f5f5f5; color: #000000; border: 1px solid #cccccc; border-radius: 8px;
-    padding: 12px 0; font-size: 11px; font-weight: 600; }
-
-  .actions { max-width: 780px; margin: 14px auto 30px; display: flex; gap: 10px;
-    justify-content: center; flex-wrap: wrap; }
-  .btn { font-family: ${TOK.bodyFont}; font-weight: 600; font-size: 14px; border-radius: 8px;
-    padding: 12px 22px; cursor: pointer; text-decoration: none; display: inline-block; border: 1.5px solid #000000; }
-  .btn--print { background: #000000; color: #ffffff; }
-  .btn--live { background: #ffffff; color: #000000; border: 1.5px solid #000000; }
-  .btn--share { background: #ffffff; color: #000000; border: 1.5px solid #000000; cursor: pointer; }
-
-  /* Phones / narrow windows: tighten everything so 10-column sheets (10k)
-     keep readable, unclipped box numbers instead of tall slivers. */
-  @media (max-width: 640px) {
-    body { padding: 8px; }
-    .sheet { padding: 14px; border-radius: 14px; }
-    .banner { flex-wrap: wrap; padding: 14px; }
-    .banner h1 { font-size: 28px; }
-    .who { gap: 12px; }
-    .grid { gap: 8px; }
-    .grid-row { gap: 6px; }
-    .row-target { width: 30px; font-size: 9px; }
-    .row-boxes { gap: 4px; }
-    .box { height: 0.5in; border-radius: 5px; border-width: 1px; }
-    .box--milestone { border-width: 2px !important; }
-    .box-val { font-size: 7px; right: 2px; bottom: 2px; letter-spacing: -0.02em; }
-    .box-star { font-size: 9px; top: 1px; left: 2px; }
-    .signoff { gap: 12px; }
-    .qrband { flex-wrap: wrap; padding: 14px; }
-    .benefits { grid-template-columns: 1fr; }
+  /* Phones: show the real page, scaled to fit, instead of a squashed copy. */
+  @media screen and (max-width: 850px) {
+    .sheet { zoom: var(--fit, .45); max-width: none; margin: 24px auto; }
+    .btn { flex: 1; padding: 0 12px; font-size: 15px; white-space: nowrap; }
+    .btn--print { flex: 1 0 100%; }
   }
 
-  @page { size: letter portrait; margin: 0.4in; }
+  /* No fixed paper size, so it fits US Letter and A4. */
+  @page { size: portrait; margin: .4in; }
   @media print {
-    html, body { width: auto !important; height: auto !important; }
-    .sheet { padding: 0 !important; break-inside: avoid; page-break-inside: avoid; }
-    .grid-row, .qrband, .signoff, .banner { break-inside: avoid; page-break-inside: avoid; }
-    .actions { display: none !important; }
-    body { background: #ffffff !important; padding: 0 !important; }
-    .sheet { box-shadow: none !important; border-radius: 0 !important; max-width: 100% !important; background: #ffffff !important; }
-    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-    .box { border: 1.5px solid #000000 !important; border-color: #000000 !important; background: #ffffff !important; }
-    .box--milestone { border-width: 2.5px !important; border-color: #000000 !important; }
-    .box-val { color: #000000 !important; font-weight: 700 !important; }
-    .box-star { color: #000000 !important; }
-    .row-target { opacity: 1 !important; color: #000000 !important; font-weight: 600 !important; }
-    .row-boxes { background: #ffffff !important; }
-    .banner { background: #ffffff !important; color: #000000 !important; border: 1.5px solid #000000 !important; }
-    .banner h1 { color: #000000 !important; }
-    .banner-sub { opacity: 1 !important; color: #000000 !important; }
-    .badge { background: #ffffff !important; color: #000000 !important; border: 1.5px solid #000000 !important; }
-    .who { color: #000000 !important; }
-    .who label { opacity: 1 !important; color: #000000 !important; }
-    .who .line { border-color: #000000 !important; }
-    .how { opacity: 1 !important; color: #000000 !important; }
-    .pill { border-color: #000000 !important; color: #000000 !important; }
-    .signoff { color: #000000 !important; }
-    .signoff-label { opacity: 1 !important; color: #000000 !important; }
-    .signoff-line { border-color: #000000 !important; }
-    .types { color: #000000 !important; }
-    .types .lbl { opacity: 1 !important; color: #000000 !important; }
-    .qrband { background: #ffffff !important; border: 1.5px solid #000000 !important; color: #000000 !important; }
-    .qrbox { background: #ffffff !important; border: 1px solid #000000 !important; }
-    .qrtxt h3 { color: #000000 !important; }
-    .benefits { color: #000000 !important; }
-    .qrtxt .brand { color: #000000 !important; }
-    .qrtxt .path { opacity: 1 !important; color: #000000 !important; }
-    .footbar { background: #ffffff !important; color: #000000 !important; border: 1px solid #000000 !important; }
+    body { background: #fff; }
+    .actions { display: none; }
+    .sheet { zoom: 1; width: 100%; max-width: 100%; margin: 0; padding: 0 .04in; box-sizing: border-box; box-shadow: none; break-inside: avoid; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
 </style>
 </head>
 <body>
-  <div class="sheet">
+  <div class="actions">
+    <button class="btn btn--print" type="button" onclick="window.print()">Print this sheet</button>
+    <button class="btn" id="share-sheet" type="button">Share</button>
+    <a class="btn" id="count-online" href="/hockey-shot-counter/?challenge=${spec.id}&amp;src=sheet">Count online</a>
+  </div>
+
+  <main class="sheet">
     <div class="banner">
       <div>
-        <div class="banner-kicker">HockeyShotChallenge<span style="opacity:.75">.com</span></div>
-        <h1>${totalStr} <span class="sub">Shot Challenge</span></h1>
-        <div class="banner-sub">Color a box every ${unitLabel} shots. Fill the whole sheet to become ${spec.label.match(/^[aeiou]/i) ? 'an' : 'a'} ${spec.label}.</div>
+        <h1>${totalStr} <span class="sub">Shot Hockey Challenge</span></h1>
+        <p class="banner-sub">Color in one box for every ${step} shots. Fill them all to finish.</p>
       </div>
-      <div class="badge">
-        <div class="badge-name">${spec.label}</div>
-        <div class="badge-level">Level ${level} of 4</div>
-      </div>
+      <div class="side">${NET}<div class="level">${spec.label}, level ${level} of 4</div></div>
     </div>
 
-    <div class="who">
-      <div class="fld"><label>Name</label><div class="line"></div></div>
-      <div class="fld"><label>Number</label><div class="line"></div></div>
-      <div class="fld"><label>Team</label><div class="line"></div></div>
-    </div>
+    <div class="who"><div>Name</div><div>Number</div><div>Team</div><div>Start date</div></div>
 
-    <div class="how">Every practice, count your shots. Each box = ${unitLabel} shots — watch the ${totalStr} fill up.</div>
+    ${gridHtml(spec)}
 
-    <div class="grid">${gridRowsHtml(spec)}</div>
+    <p class="types"><b>Mix your shots:</b> wrist, snap, slap and backhand. Aim for about ${spec.perDay} shots a day.</p>
 
-    <div class="types">
-      <span class="lbl">Mix in all four shot types:</span>
-      <span class="pill">Wrist</span><span class="pill">Snap</span><span class="pill">Slap</span><span class="pill">Backhand</span>
-    </div>
+    <div class="weeks"><p><b>Shots each week</b>Goal: ${weeklyPace(spec).toLocaleString()}</p>${weeksHtml(spec)}</div>
 
-    <div class="signoff">
-      <div class="signoff-fld">
-        <span class="signoff-label">Coach/Parent Signature</span>
-        <div class="signoff-line"></div>
-      </div>
-      <div class="signoff-fld">
-        <span class="signoff-label">Date Completed</span>
-        <div class="signoff-line"></div>
-      </div>
-      <div class="signoff-fld">
-        <span class="signoff-label">Notes</span>
-        <div class="signoff-line"></div>
-      </div>
-    </div>
-
-    <div class="qrband">
+    <div class="foot">
       <div class="qrbox">${qr}</div>
       <div class="qrtxt">
-        <h3>Scan, sign in with Google, and keep going online — free, no app to install</h3>
-        <div class="benefits">
-          <div>✓ Track every shot type</div><div>✓ Run multiple challenges</div>
-          <div>✓ Keep your streak alive</div><div>✓ Team &amp; association leaderboards</div>
-          <div>✓ Challenge other players</div><div>✓ Share your progress instantly</div>
-        </div>
-        <div class="brand">HockeyShotChallenge.com</div>
+        <h3>Scan to count on your phone</h3>
+        <p>Free. No app and no sign-up to start.</p>
+        <p class="footbar">HockeyShotChallenge.com</p>
       </div>
+      <div class="signoff"><b>I finished!</b><div>Date</div><div>Coach or parent</div></div>
     </div>
-
-    <div class="footbar">HockeyShotChallenge.com — free printable shot tracker. Print it, stick it on the fridge, or track it live online.</div>
-  </div>
-
-  <div class="actions">
-    <button class="btn btn--print" onclick="window.print()">Print this sheet</button>
-    <button class="btn btn--share" id="share-sheet" type="button">Share this sheet</button>
-    <a class="btn btn--live" href="https://${trackerUrl}">Track it live instead →</a>
-  </div>
+  </main>
+  <script>
+    // Fit the page to narrow screens.
+    (function () {
+      function fit() { document.documentElement.style.setProperty('--fit', Math.min(1, (document.documentElement.clientWidth - 20) / 816).toFixed(4)); }
+      fit(); window.addEventListener('resize', fit);
+    })();
+  </script>
   <script>
     // Auto-print only when explicitly asked (?print=1), which is what the app's
     // own "get the printable" links pass. These pages are in the sitemap, so a
     // visitor arriving from search must get a readable page — not an immediate
     // print dialog.
-    if (new URLSearchParams(location.search).get('print') === '1') window.print();
+    // Wait for the fonts first (3 seconds at most), or the sheet prints in a fallback font.
+    if (new URLSearchParams(location.search).get('print') === '1') window.addEventListener('load', function () {
+      var ready = document.fonts ? document.fonts.ready : Promise.resolve();
+      Promise.race([ready, new Promise(function (r) { setTimeout(r, 3000); })]).then(function () { window.print(); });
+    });
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-6NMNS8TQFK"></script>
   <script>
@@ -294,7 +217,7 @@ function page(spec) {
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
       gtag('js', new Date());
-      gtag('config', 'G-6NMNS8TQFK', { anonymize_ip: true });
+      gtag('config', 'G-6NMNS8TQFK', { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
       var q = new URLSearchParams(location.search);
       var m = location.pathname.match(/^\\/clubs\\/([^/]+)\\//);
       var props = { challenge_id: '${spec.id}', club: m ? m[1] : null, src: q.get('src') || 'direct' };
@@ -303,12 +226,14 @@ function page(spec) {
       function track(name) {
         try { gtag('event', name, props); } catch (e) {}
         try {
-          var body = JSON.stringify({ api_key: 'phc_0s8eEfCPEjJEIHZkRGNwXzNNZGI1OWUzYjUzZjE0MzgzMzJhMWQ1YzJjYmU4YWZhOQ', event: name, distinct_id: did, properties: Object.assign({ $process_person_profile: false }, props) });
+          var body = JSON.stringify({ api_key: 'phc_zSRXrRyFXThYjywd3zTY4V9mHYvfH5SVG7FnrZvW3FqP', event: name, distinct_id: did, properties: Object.assign({ $process_person_profile: false }, props) });
           navigator.sendBeacon('https://us.i.posthog.com/capture/', new Blob([body], { type: 'text/plain' }));
         } catch (e) {}
       }
       track('tracker_sheet_viewed');
       window.addEventListener('beforeprint', function () { track('tracker_printed'); });
+      var online = document.getElementById('count-online');
+      if (online) online.addEventListener('click', function () { track('track_live_clicked'); });
       // Share: native share sheet on phones, copy-link elsewhere. The link is
       // this exact page (so a club-branded sheet keeps its club name), with
       // src=share so we can see how much traffic sharing brings back.

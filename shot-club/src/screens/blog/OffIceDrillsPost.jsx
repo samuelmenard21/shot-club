@@ -1,27 +1,74 @@
 import { useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 import { setSEO, addStructuredData, CANONICAL_URL } from '../../lib/seo'
 import AuthorBio from '../../components/AuthorBio'
 import SEOFooter from '../../components/SEOFooter'
+
+const GROUPS = [
+  { id: 'shoot', title: 'Shooting drills' },
+  { id: 'hands', title: 'Stickhandling and passing drills' },
+  { id: 'feet', title: 'Footwork and strength drills' },
+  { id: 'fun', title: 'Fun hockey games for kids' },
+]
+
+const DRILLS = [
+  { group: 'shoot', name: 'Four corners', builds: 'Accuracy', time: '10 minutes', need: 'Net or wall, tape',
+    how: 'Tape a target in each corner of the net. Take 10 wrist shots at each one from about 10 feet and count your hits. Write the score down so you can try to beat it next time.',
+    harder: 'step back 5 feet, or move to the next corner only after two hits in a row.' },
+  { group: 'shoot', name: 'Quick release', builds: 'Fast shots', time: '5 minutes', need: '10 pucks',
+    how: 'Line up 10 pucks. Shoot them one after another without stopping to settle each one. Rest for a minute and go again, three times in all.',
+    harder: 'pull the puck in toward your feet before each shot to change the angle.' },
+  { group: 'shoot', name: 'Backhand set', builds: 'Backhand', time: '5 minutes', need: 'Net or wall',
+    how: 'Take 25 backhand shots from close in. Start low and slow, and follow through toward the target.',
+    harder: 'aim above a strip of tape one foot off the ground.' },
+  { group: 'hands', name: 'Figure eight', builds: 'Soft hands', time: '5 minutes', need: 'Ball, 2 objects',
+    how: 'Put two gloves or cups about two feet apart. Move the ball around them in a figure eight for 30 seconds, rest for 30, and repeat five times.',
+    harder: 'keep your eyes up and read a sign across the room.' },
+  { group: 'hands', name: 'Obstacle stickhandling', builds: 'Puck control', time: '5 minutes', need: 'Ball, 6 objects',
+    how: 'Scatter six objects on the floor and move the ball through them any way you like. Change direction often and use both sides of the blade.',
+    harder: 'use only your top hand for 20 seconds at a time.' },
+  { group: 'hands', name: 'Wall passing', builds: 'Passing and catching', time: '5 minutes', need: 'Solid wall, ball',
+    how: 'Stand 6 feet from the wall. Pass, catch the rebound softly, and pass again. Do 20 on your forehand and 20 on your backhand.',
+    harder: 'pass it back in one touch without stopping the ball.' },
+  { group: 'feet', name: 'Quick feet', builds: 'Foot speed', time: '5 minutes', need: 'Tape or chalk',
+    how: 'Mark a line on the ground. Hop or step over it and back as fast as you can for 20 seconds, then rest for 40. Do five rounds.',
+    harder: 'go side to side on one foot.' },
+  { group: 'feet', name: 'Skater jumps', builds: 'Leg power and balance', time: '5 minutes', need: 'Flat, dry ground',
+    how: 'Push off one foot and land softly on the other, like a skating stride. Hold each landing for one second. Do 10 on each side, three times.',
+    harder: 'jump wider, but only if you can still hold the landing.' },
+  { group: 'fun', name: 'Knockout', builds: 'Accuracy under pressure', time: '10 minutes', need: 'Plastic bottles',
+    how: 'Stand six empty plastic bottles in the net. Take turns shooting, and the player who knocks down the most wins.',
+    harder: 'call which bottle you are aiming at before you shoot.' },
+  { group: 'fun', name: 'Beat the clock', builds: 'Speed and hands', time: '10 minutes', need: 'Timer, 3 objects',
+    how: 'Stickhandle around three objects, then shoot. Time each run and try to beat your best.',
+    harder: 'a missed shot adds five seconds.' },
+]
+
+// Same questions as the FAQ schema in scripts/prerender.js. Keep the two the same.
+const FAQ = [
+  { q: 'Can you practice hockey without ice?', a: 'Yes. Shooting, stickhandling, passing and footwork can all be practiced at home. Skating is the main thing you still need ice for.' },
+  { q: 'How long should an off-ice hockey session be?', a: '20 to 30 minutes is plenty for most kids. Three or four short sessions a week are easier to keep up than one long one.' },
+  { q: 'What do you need for off-ice hockey drills?', a: 'A stick, a ball or a few pucks, and something safe to shoot at. A smooth board or shooting pad helps pucks slide, but it is not required. A ball works on rough ground.' },
+]
 
 export default function OffIceDrillsPost() {
   const nav = useNavigate()
 
   useEffect(() => {
     setSEO({
-      title: 'Top 5 Off-Ice Hockey Drills Your Kid Can Practice at Home',
-      description: 'Five off-ice hockey drills that build shooting accuracy, stickhandling, and strength. No ice required. Perfect for home practice.',
+      title: 'Off-Ice Hockey Drills: 10 You Can Do at Home',
+      description: 'Ten off-ice hockey drills for a driveway, garage or basement. Shooting, stickhandling, passing and footwork, with times, gear and a simple weekly plan.',
       url: `${CANONICAL_URL}/blog/off-ice-drills`,
       type: 'article',
     })
     addStructuredData({
       '@context': 'https://schema.org',
       '@type': 'Article',
-      headline: 'Top 5 Off-Ice Hockey Drills Your Kid Can Practice at Home',
-      description: 'Five off-ice hockey drills that build shooting accuracy, stickhandling, and strength. No ice required.',
+      headline: 'Off-Ice Hockey Drills: 10 You Can Do at Home',
+      description: 'Ten off-ice hockey drills for a driveway, garage or basement, with times, gear and a weekly plan.',
       datePublished: '2026-08-01',
-      dateModified: '2026-08-01',
-      author: { '@type': 'Organization', name: 'Hockey Shot Challenge' },
+      dateModified: '2027-01-01',
+      author: { '@type': 'Person', name: 'Sam Menard', url: 'https://www.linkedin.com/in/sammenard/' },
       publisher: { '@type': 'Organization', name: 'Hockey Shot Challenge', url: 'https://hockeyshotchallenge.com' },
       keywords: 'hockey drills, off-ice hockey training, stickhandling drills, hockey practice at home, youth hockey training',
     })
@@ -31,56 +78,61 @@ export default function OffIceDrillsPost() {
     <div className="post-wrap">
       <nav className="post-nav">
         <button className="post-back" onClick={() => nav('/blog')}>← All guides</button>
-        <button className="post-nav-cta" onClick={() => nav('/start')}>Start free →</button>
+        <button className="post-nav-cta" onClick={() => nav('/hockey-shot-counter/?src=blog')}>Start free →</button>
       </nav>
 
       <article className="post-article">
         <header className="post-header">
-          <div className="post-eyebrow">HOCKEY DRILLS · FOR COACHES & PARENTS</div>
-          <h1 className="post-title">Top 5 Off-Ice Hockey Drills Your Kid Can Practice at Home</h1>
-          <p className="post-subtitle">No ice rink required. 30 minutes. Builds shooting, stickhandling, and strength.</p>
-          <p className="post-date">August 2026</p>
+          <div className="post-eyebrow">HOCKEY DRILLS</div>
+          <h1 className="post-title">Off-Ice Hockey Drills You Can Do at Home</h1>
+          <p className="post-subtitle">Ten drills for a driveway, garage or basement</p>
+          <p className="post-date">Updated January 2027</p>
         </header>
 
         <div className="post-body">
-          <p>The difference between good hockey players and great ones isn't always made on the ice.</p>
-          <p>It's made at home. On the driveway. In the basement. In the backyard. The kids who put in extra work away from team practice are the ones who stand out.</p>
-          <p>If your player wants to level up their game, here are five off-ice drills that actually work. All of them take under 30 minutes, require minimal equipment, and target the skills coaches are looking for.</p>
+          <p><strong>The most useful off-ice hockey drills at home are target shooting, stickhandling around objects, wall passing, and short footwork and strength work.</strong> A good session takes 20 to 30 minutes. You need a stick, a ball or a few pucks, and something safe to shoot at.</p>
 
-          <h2>1. Wrist Shot Accuracy Ladder (10 minutes)</h2>
-          <p><strong>What it builds:</strong> Shooting accuracy and consistency.</p>
-          <p>Set up a target (bucket, small cone, or taped circle on the wall) at knee height, about 10 feet away. Have your player shoot 10 wrist shots from different distances — 5 feet, 10 feet, 15 feet. Count how many hit the target.</p>
-          <p>The goal: Hit 8+ from each distance. Repeat 3 sets.</p>
-          <p><strong>Why it matters:</strong> Coaches notice players who can find the top corner. Accuracy wins games.</p>
+          <h2>All ten drills at a glance</h2>
+          <div className="drill-table">
+            <table>
+              <thead><tr><th>Drill</th><th>Builds</th><th>Time</th><th>You need</th></tr></thead>
+              <tbody>
+                {DRILLS.map((d, i) => (
+                  <tr key={d.name}><td><a href={`#drill-${i + 1}`}>{d.name}</a></td><td>{d.builds}</td><td>{d.time}</td><td>{d.need}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
-          <h2>2. Stickhandling Ladder Drill (8 minutes)</h2>
-          <p><strong>What it builds:</strong> Hand-eye coordination and puck control.</p>
-          <p>Lay out a ladder (or use tape to mark a ladder pattern on pavement). Stickhandle through the ladder forward, backward, and sideways. Do three passes through, increasing speed each time.</p>
-          <p><strong>Why it matters:</strong> Players with tight stickhandling can escape pressure. It's a fundamental that never goes away.</p>
+          {GROUPS.map((g) => (
+            <section key={g.title}>
+              <h2>{g.title}</h2>
+              {DRILLS.map((d, i) => d.group === g.id && (
+                <div key={d.name} id={`drill-${i + 1}`}>
+                  <h3>{i + 1}. {d.name}</h3>
+                  <p>{d.how}</p>
+                  <p><strong>Make it harder:</strong> {d.harder}</p>
+                </div>
+              ))}
+            </section>
+          ))}
 
-          <h2>3. One-Touch Passing Wall (7 minutes)</h2>
-          <p><strong>What it builds:</strong> Passing accuracy and quick release.</p>
-          <p>Stand 6 feet from a wall. Pass the puck or ball to the wall with one touch, receive it, pass it back. Do 20 consecutive passes without stopping. Rest. Repeat 3 times.</p>
-          <p><strong>Why it matters:</strong> Good passes move the puck faster than skating it. Quick-passing teams score more.</p>
+          <h2>A simple week of off-ice practice</h2>
+          <ul>
+            <li><strong>Monday:</strong> 50 shots at a target, then 5 minutes of stickhandling.</li>
+            <li><strong>Wednesday:</strong> wall passing, then quick feet.</li>
+            <li><strong>Friday:</strong> 50 shots, half of them backhands.</li>
+            <li><strong>Weekend:</strong> play shootout or knockout with a friend.</li>
+          </ul>
+          <p>Rest on the other days, or any day something hurts. Not sure how many shots is right? See <a href="/how-many-shots-per-day/">how many shots a day to take at each age</a>.</p>
 
-          <h2>4. Agility Cone Weave (5 minutes)</h2>
-          <p><strong>What it builds:</strong> Lateral movement, footwork, and change of direction.</p>
-          <p>Set up 5 cones in a line, 3 feet apart. Skate or sprint (with the stick) through the cones in a weave pattern. Do three passes as fast as possible.</p>
-          <p><strong>Why it matters:</strong> Hockey is about making sharp cuts, not just going straight. This builds the agility scouts see.</p>
+          <h2>Keep count of your shots</h2>
+          <p>Counting gives each session a goal. Use the free <Link to="/hockey-shot-counter/?src=drills">hockey shot counter</Link> on your phone, with no sign-up, or <Link to="/printable-hockey-shot-tracker/">print a tracker sheet</Link> and color in a box for every 50 shots. A first goal many players pick is the <Link to="/1000-shot-rookie-challenge/">1,000 shot challenge</Link>, which takes about three weeks at 50 shots a day.</p>
 
-          <h2>5. Push-Up + Box Hop Circuit (5 minutes)</h2>
-          <p><strong>What it builds:</strong> Upper body and leg strength.</p>
-          <p>Do 10 push-ups, then 10 box jumps or step-ups, then 10 more push-ups. One round = 2 minutes. Do 2-3 rounds.</p>
-          <p><strong>Why it matters:</strong> Stronger players take harder shots and crash the net harder. Strength is half the game.</p>
+          <h2>Questions</h2>
+          {FAQ.map((f) => (<div key={f.q}><h3>{f.q}</h3><p>{f.a}</p></div>))}
 
-          <h2>Making It Stick: The Consistency Hack</h2>
-          <p>Here's the thing: one session doesn't make a player. The difference is doing this 3-4 times per week, every week, for months.</p>
-          <p>The best way to build that habit? Track it. Log your drills the same way you'd log game stats. When your player can see their practice reps add up over time, they'll want to keep going.</p>
-          <p>That's exactly what Hockey Shot Challenge does — it gamifies practice so kids actually want to show up.</p>
-
-          <h2>The Bottom Line</h2>
-          <p>You don't need an ice rink to get better at hockey. You need 30 minutes, some space, and a willingness to grind. These five drills hit every skill that matters, and they work anywhere.</p>
-          <p>Start with two drills this week. Add one more next week. By September, your player will feel a real difference.</p>
+          <p>For shooting only, read <Link to="/blog/7-off-ice-drills/">7 drills for shot accuracy</Link>.</p>
         </div>
 
         <AuthorBio />
@@ -90,7 +142,7 @@ export default function OffIceDrillsPost() {
 
         <div className="post-footer">
           <button className="post-foot-link" onClick={() => nav('/blog')}>← All guides</button>
-          <button className="post-foot-cta" onClick={() => nav('/start')}>Start tracking drills →</button>
+          <button className="post-foot-cta" onClick={() => nav('/hockey-shot-counter/?src=blog')}>Start counting shots →</button>
         </div>
       </article>
 
@@ -115,6 +167,13 @@ body:has(.post-wrap) { background: var(--bg) !important; }
 .post-body { font-size: 16px; line-height: 1.7; color: #d0dce8; }
 .post-body p { margin-bottom: 18px; }
 .post-body h2 { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: white; margin: 28px 0 16px; }
+.post-body h3 { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: white; margin: 22px 0 6px; scroll-margin-top: 16px; }
+.post-body a { color: #7fb2ff; }
+.post-body ul { margin: 0 0 18px 20px; }
+.drill-table { overflow-x: auto; border: 1px solid var(--border-dim); border-radius: 12px; margin-bottom: 24px; }
+.drill-table table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 15px; }
+.drill-table th, .drill-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border-dim); }
+.drill-table tr:last-child td { border-bottom: none; }
 .post-body strong { font-weight: 600; color: white; }
 .post-footer { border-top: 1px solid #1a2035; padding: 24px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
 .post-foot-link { color: #4a6080; font-size: 14px; background: transparent; cursor: pointer; }

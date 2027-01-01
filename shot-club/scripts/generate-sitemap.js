@@ -27,12 +27,15 @@ const SITE_URL = 'https://hockeyshotchallenge.com'
 // file in public/. App.jsx ends with a catch-all that redirects unknown paths
 // to '/', so a stale entry doesn't 404 — it silently becomes a duplicate of the
 // homepage, which is worse: Google logs it as a soft-404 / duplicate and it
-// drags on crawl trust. Two such entries (/how-many-shots-per-day and
-// /10000-shots-app-alternative) were listed here without ever being built.
+// drags on crawl trust. (/how-many-shots-per-day and
+// /10000-shots-app-alternative are static pages in public/.)
 //
 // Keep in sync with the PAGES array in scripts/prerender.js.
 const STATIC_PAGES = [
   { loc: '/',                              priority: '1.0', changefreq: 'weekly'  },
+  { loc: '/hockey-shot-counter',           priority: '0.9', changefreq: 'monthly' },
+  { loc: '/how-many-shots-per-day',        priority: '0.8', changefreq: 'monthly' },
+  { loc: '/10000-shots-app-alternative',   priority: '0.5', changefreq: 'monthly' },
   { loc: '/challenges',                    priority: '0.9', changefreq: 'monthly' },
   { loc: '/for-clubs',                     priority: '0.9', changefreq: 'monthly' },
   { loc: '/player',                        priority: '0.8', changefreq: 'monthly' },

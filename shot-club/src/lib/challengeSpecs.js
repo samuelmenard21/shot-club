@@ -23,7 +23,7 @@ export const CHALLENGE_SPECS = {
     tint: '#f0fae1', badge: '#728157', badgeFg: '#f5ead8', accentText: '#56633f',
     label: 'Rookie',
     shortLabel: 'Rookie · 1,000 shots',
-    weeks: 3,
+    weeks: 3, perDay: 50,
     blurb: 'Finish in 3 weeks at 50 shots a day and get hooked',
     landingPath: '/1000-shot-rookie-challenge/',
   },
@@ -35,7 +35,7 @@ export const CHALLENGE_SPECS = {
     tint: '#fff2eb', badge: '#b2622d', badgeFg: '#f5ead8', accentText: '#8c491a',
     label: 'Pro',
     shortLabel: 'Pro · 2,500 shots',
-    weeks: 4,
+    weeks: 4, perDay: 90,
     blurb: 'Step up after Rookie, or a quick 4-week sprint',
     landingPath: '/2500-shot-pro-challenge/',
   },
@@ -47,7 +47,7 @@ export const CHALLENGE_SPECS = {
     tint: '#ffe1d0', badge: '#643312', badgeFg: '#f5ead8', accentText: '#643312',
     label: 'Elite',
     shortLabel: 'Elite · 5,000 shots',
-    weeks: 7,
+    weeks: 7, perDay: 100,
     blurb: 'A solid summer of work at 100 shots a day',
     landingPath: '/5000-shot-elite-challenge/',
   },
@@ -59,7 +59,7 @@ export const CHALLENGE_SPECS = {
     tint: '#eee7db', badge: '#2e2b25', badgeFg: '#ffc6a5', accentText: '#474238',
     label: 'Hall of Famer',
     shortLabel: 'Hall of Famer · 10,000 shots',
-    weeks: 7,
+    weeks: 7, perDay: 200,
     blurb: 'The classic summer challenge at 200 shots a day',
     landingPath: '/10000-shot-hall-of-famer-challenge/',
   },
@@ -108,7 +108,13 @@ export function printableHref(id, { autoPrint = false, src = 'landing' } = {}) {
   return `/printables/${id}/?src=${src}${autoPrint ? '&print=1' : ''}`
 }
 
-// Weekly pace we advertise, derived rather than hand-typed.
+// Weekly pace we advertise, derived rather than hand-typed. `perDay` on each spec
+// is the matching daily pace (shooting every day, rounded) and is the only daily
+// number the site should quote.
 export function weeklyPace(spec) {
   return Math.round(spec.total / spec.weeks)
+}
+
+export function counterHref(id, src) {
+  return `/hockey-shot-counter/?challenge=${id}${src ? `&src=${src}` : ''}`
 }

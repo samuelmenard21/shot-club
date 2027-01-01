@@ -48,7 +48,7 @@ export default function OffIceDrillsAdvancedPost() {
     <div className="post-wrap">
       <nav className="post-nav">
         <button className="post-back" onClick={() => nav('/blog')}>← All guides</button>
-        <button className="post-nav-cta" onClick={() => nav('/challenges/1k')}>Start tracking →</button>
+        <button className="post-nav-cta" onClick={() => nav('/hockey-shot-counter/?challenge=1k&src=blog')}>Start tracking →</button>
       </nav>
 
       <article className="post-article">
@@ -153,7 +153,7 @@ export default function OffIceDrillsAdvancedPost() {
 
           <div className="post-cta-block">
             <p>Ready to start training seriously?</p>
-            <button className="post-cta" onClick={() => nav('/challenges/1k')}>Start tracking your shots →</button>
+            <button className="post-cta" onClick={() => nav('/hockey-shot-counter/?challenge=1k&src=blog')}>Start tracking your shots →</button>
             <p className="post-cta-hint">Log every drill and watch your consistency improve week to week.</p>
           </div>
         </div>

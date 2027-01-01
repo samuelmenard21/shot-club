@@ -18,6 +18,8 @@
   Cache-Control: public, max-age=3600, s-maxage=86400
 /blog/*
   Cache-Control: public, max-age=3600, s-maxage=86400
+/hockey-shot-counter/
+  Cache-Control: public, max-age=3600, s-maxage=86400
 /challenges/
   Cache-Control: public, max-age=3600, s-maxage=86400
 /1000-shot-rookie-challenge/

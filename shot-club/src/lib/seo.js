@@ -35,7 +35,7 @@ function setLink(rel, href) {
 const PRERENDERED = new Set([
   '/for-clubs', '/player', '/coach', '/challenges', '/association-partnership',
   '/province-wide-challenge', '/blog', '/about', '/clubs', '/find-club', '/privacy',
-  '/printable-hockey-shot-tracker',
+  '/printable-hockey-shot-tracker', '/hockey-shot-counter',
   '/1000-shot-rookie-challenge', '/2500-shot-pro-challenge',
   '/5000-shot-elite-challenge', '/10000-shot-hall-of-famer-challenge',
 ])
@@ -59,7 +59,10 @@ export function setSEO({
   type = 'website',
   noindex = false,
 } = {}) {
-  const fullTitle = title ? `${title} · Hockey Shot Challenge` : DEFAULT_TITLE
+  // Don't say the name twice, or push a full-length title past what Google shows.
+  const fullTitle = !title ? DEFAULT_TITLE
+    : title.includes('Hockey Shot Challenge') || title.length > 45 ? title
+    : `${title} · Hockey Shot Challenge`
   const fullDesc = description || DEFAULT_DESCRIPTION
   const fullImage = image || DEFAULT_IMAGE
   const fullUrl = normalizeCanonical(url || `${CANONICAL_URL}${typeof window !== 'undefined' ? window.location.pathname : ''}`)

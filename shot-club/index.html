@@ -72,64 +72,6 @@
     }
     </script>
 
-    <!-- Structured data: FAQ Schema -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Is Hockey Shot Challenge really free?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, it's completely free. No hidden fees, no premium tiers. Players can sign up with Google and start tracking shots immediately."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do kids need an email or password?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Players sign in with a Google account — their own or a parent's. No passwords and no screen names to remember, no complex setup."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What can players track?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Players track wrist shots, snap shots, slap shots, backhand shots, and stickhandling minutes. The app calculates streaks, ranks, and progress toward personal goals."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I join a team?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Ask your coach for a 6-letter team code, then enter it in the app. You'll automatically appear on your team's leaderboard."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can coaches see what players are tracking?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Coaches get a dashboard showing who logged shots this week, shot counts by type, and 1v1 battle results."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do 1v1 battles work?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Every Monday, players are matched with one player from another team. Whoever logs the most shots by Sunday wins. Rankings reset weekly."
-          }
-        }
-      ]
-    }
-    </script>
-
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-6NMNS8TQFK"></script>
     <script>
@@ -137,7 +79,10 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-6NMNS8TQFK', {
-        'anonymize_ip': true
+        'anonymize_ip': true,
+        // Many players are children: no ad profiles, no cross-device matching.
+        'allow_google_signals': false,
+        'allow_ad_personalization_signals': false
       });
     </script>
   </head>

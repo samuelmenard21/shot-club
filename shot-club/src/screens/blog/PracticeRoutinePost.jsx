@@ -31,7 +31,7 @@ export default function PracticeRoutinePost() {
     <div className="post-wrap">
       <nav className="post-nav">
         <button className="post-back" onClick={() => nav('/blog')}>← All guides</button>
-        <button className="post-nav-cta" onClick={() => nav('/start')}>Start free →</button>
+        <button className="post-nav-cta" onClick={() => nav('/hockey-shot-counter/?src=blog')}>Start free →</button>
       </nav>
 
       <article className="post-article">
@@ -121,7 +121,7 @@ export default function PracticeRoutinePost() {
 
         <div className="post-footer">
           <button className="post-foot-link" onClick={() => nav('/blog')}>← All guides</button>
-          <button className="post-foot-cta" onClick={() => nav('/start')}>Track practice sessions →</button>
+          <button className="post-foot-cta" onClick={() => nav('/hockey-shot-counter/?src=blog')}>Track practice sessions →</button>
         </div>
       </article>
 

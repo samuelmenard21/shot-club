@@ -59,7 +59,7 @@ export default function GettingStartedPost() {
     <div className="post-wrap">
       <nav className="post-nav">
         <button className="post-back" onClick={() => nav('/blog')}>← All guides</button>
-        <button className="post-nav-cta" onClick={() => nav('/start')}>Start free →</button>
+        <button className="post-nav-cta" onClick={() => nav('/hockey-shot-counter/?src=blog')}>Start free →</button>
       </nav>
 
       <article className="post-article">

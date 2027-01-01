@@ -88,7 +88,7 @@ export default function PlayerLandingScreen() {
     <div className="pl-wrap">
       <nav className="pl-nav">
         <button className="pl-back" onClick={() => nav('/')}>← Back</button>
-        <button className="pl-nav-cta" onClick={() => nav('/start')}>Start free →</button>
+        <button className="pl-nav-cta" onClick={() => nav('/hockey-shot-counter/?src=player')}>Start free →</button>
       </nav>
 
       <section className="pl-hero">
@@ -227,7 +227,7 @@ export default function PlayerLandingScreen() {
             <li>You can see your kid's shot count and rank any time</li>
             <li>Free. No subscription. No hidden fees.</li>
           </ul>
-          <button className="pl-cta" onClick={() => nav('/start')}>
+          <button className="pl-cta" onClick={() => nav('/hockey-shot-counter/?src=player')}>
             Sign up for my player →
           </button>
           <p className="pl-cta-hint" style={{ marginTop: 20 }}>

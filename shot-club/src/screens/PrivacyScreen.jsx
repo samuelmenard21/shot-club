@@ -18,7 +18,7 @@ export default function PrivacyScreen() {
       <div className="privacy-inner">
         <button className="privacy-back" onClick={() => nav(-1)}>← Back</button>
         <h1 className="privacy-title">Privacy Policy</h1>
-        <p className="privacy-meta">Hockey Shot Challenge · Last updated June 27, 2026</p>
+        <p className="privacy-meta">Hockey Shot Challenge · Last updated January 1, 2027</p>
 
         <p>Hockey Shot Challenge ("we", "our", or "the app") is a shot-tracking app for hockey players. This policy explains what data we collect, how we use it, and your rights.</p>
 
@@ -27,7 +27,9 @@ export default function PrivacyScreen() {
           <li><strong>Account info:</strong> When you sign up with Google, we receive your Google account name and email address. We use your name to set your in-app display name. Your email is stored by our auth provider (Supabase) and is never shown publicly or shared.</li>
           <li><strong>Player profile:</strong> Your display name, first name, position (forward / defense / goalie), team, and age group.</li>
           <li><strong>Shot and drill logs:</strong> The number and type of shots or reps you log each day. Logs include a timestamp and count — no location or video is recorded.</li>
-          <li><strong>Usage data:</strong> Supabase and Netlify may collect standard server logs (IP address, request timestamps) as part of hosting the service.</li>
+          <li><strong>Shots counted without an account:</strong> If you use the shot counter without signing in, your count is stored only in your browser. It moves to your account if you sign in, and you can erase it with "Start over".</li>
+          <li><strong>Site analytics:</strong> We use Google Analytics and PostHog, which store cookies or similar data in your browser, to count page visits, button taps, sheets printed and numbers of shots logged. We don't send them names or emails. Google's ad features and PostHog's screen recording are turned off.</li>
+          <li><strong>Server logs:</strong> Supabase and Cloudflare may collect standard server logs (IP address, request timestamps) as part of hosting the service.</li>
         </ul>
 
         <h2>How we use your data</h2>
@@ -36,7 +38,7 @@ export default function PrivacyScreen() {
           <li>To show your stats to your coach (if you joined a team)</li>
           <li>To generate your public player card (accessible via your username link)</li>
         </ul>
-        <p>We do not sell your data. We do not use it for advertising. We do not share it with third parties beyond the infrastructure providers needed to run the app (Supabase for the database and auth, Netlify for hosting).</p>
+        <p>We do not sell your data. We do not use it for advertising. We do not share it with third parties beyond the infrastructure providers needed to run the app (Supabase for the database and auth, Cloudflare for hosting) and the analytics services listed below.</p>
 
         <h2>Children</h2>
         <p>Hockey Shot Challenge is used by players of all ages, including children under 13. We collect only the minimum data needed to run the app. Parents who sign up on behalf of their child control the account and can delete it at any time from Settings → Delete account.</p>
@@ -54,7 +56,9 @@ export default function PrivacyScreen() {
         <h2>Third-party services</h2>
         <ul>
           <li><strong>Supabase</strong> — database, authentication, and file storage. <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Privacy policy ↗</a></li>
-          <li><strong>Netlify</strong> — web hosting. <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener noreferrer">Privacy policy ↗</a></li>
+          <li><strong>Cloudflare</strong> — web hosting. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Privacy policy ↗</a></li>
+          <li><strong>Google Analytics</strong> — site statistics. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data ↗</a></li>
+          <li><strong>PostHog</strong> — site statistics. <a href="https://posthog.com/privacy" target="_blank" rel="noopener noreferrer">Privacy policy ↗</a></li>
           <li><strong>Google Sign-In</strong> — authentication only. We request your name and email address. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy policy ↗</a></li>
         </ul>
 

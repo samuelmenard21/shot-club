@@ -1,4 +1,5 @@
 import { Component } from 'react'
+import { track } from '../lib/analytics'
 
 export class ErrorBoundary extends Component {
   constructor(props) {
@@ -12,6 +13,7 @@ export class ErrorBoundary extends Component {
 
   componentDidCatch(error, errorInfo) {
     console.error('ErrorBoundary caught:', error, errorInfo)
+    track('app_error', { error_name: error?.name })
   }
 
   render() {

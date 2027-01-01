@@ -45,7 +45,7 @@ export default function HallOfFamerChallengePost() {
     <div className="post-wrap">
       <nav className="post-nav">
         <button className="post-back" onClick={() => nav('/blog')}>← All guides</button>
-        <button className="post-nav-cta" onClick={() => nav('/challenges/10k')}>Try Hall of Famer →</button>
+        <button className="post-nav-cta" onClick={() => nav('/hockey-shot-counter/?challenge=10k&src=blog')}>Try Hall of Famer →</button>
       </nav>
 
       <article className="post-article">
@@ -61,7 +61,7 @@ export default function HallOfFamerChallengePost() {
           <p>Because by the time they hit 10,000, they've figured something out: there's no finish line. There's just getting better, always.</p>
 
           <h2>What 10,000 Actually Means</h2>
-          <p>10,000 shots is a lot. Like, think about it—that's probably 9-12 months of consistent, deliberate practice. Maybe longer. And by the end, your kid isn't doing it because it's a challenge anymore. They're doing it because it's who they are.</p>
+          <p>10,000 shots is a lot. Like, think about it—that's about 200 shots a day for 7 weeks. At 50 a day, it's closer to 7 months. And by the end, your kid isn't doing it because it's a challenge anymore. They're doing it because it's who they are.</p>
           <p>I know that sounds dramatic, but I've watched it happen. A kid will talk about themselves differently. "I'm the kind of person who shoots every day" or "I actually take my training serious." It's not arrogance—it's just how they see themselves now.</p>
           <p>And that's the thing: mastery isn't an achievement. It's an identity.</p>
 
@@ -88,7 +88,7 @@ export default function HallOfFamerChallengePost() {
 
           <h2>The Real Thing</h2>
           <p>The kids who finish this don't just become better hockey players. They become the kind of people who finish things they start.</p>
-          <p>That's a quality that carries into school, work, relationships, everything. When you've done something hard for months and months, other things stop seeming impossible.</p>
+          <p>That's a quality that carries into school, work, relationships, everything. When you've stuck with something hard, other things stop seeming impossible.</p>
 
           <h2>Learn More</h2>
           <p style={{ fontSize: 15, color: 'var(--text-soft)', marginBottom: 20 }}>
@@ -108,8 +108,8 @@ export default function HallOfFamerChallengePost() {
 
           <div className="post-cta-block">
             <p>Ready to start the biggest challenge?</p>
-            <button className="post-cta" onClick={() => nav('/challenges/10k')}>Start the Hall of Famer Challenge →</button>
-            <p className="post-cta-hint">9-12 months of focused work. This is where mastery begins.</p>
+            <button className="post-cta" onClick={() => nav('/hockey-shot-counter/?challenge=10k&src=blog')}>Start the Hall of Famer Challenge →</button>
+            <p className="post-cta-hint">About 7 weeks at 200 shots a day, or go at your own pace.</p>
           </div>
         </div>
       </article>

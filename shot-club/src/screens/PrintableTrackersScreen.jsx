@@ -10,9 +10,9 @@ const AGES = { '1k': 'U7-U11', '2_5k': 'U9-U13', '5k': 'U11-U15', '10k': 'U13-U1
 
 export const PRINTABLE_FAQ = [
   { q: 'Is the printable hockey shot tracker free?', a: 'Yes. All four sheets are free to print, and the online tracker they link to is free too.' },
-  { q: 'How do I print the tracker?', a: 'Open the sheet for your level and press Print this sheet. It is laid out for one US Letter page, and it prints cleanly in black and white.' },
+  { q: 'How do I print the tracker?', a: 'Open the sheet for your level and press Print this sheet. It fits on one page, US Letter or A4, and prints clearly in color or black and white.' },
   { q: 'Which printable tracker should my player start with?', a: 'Most first-timers start with the 1,000 shot Rookie sheet (built for U7-U11). Older or more experienced players can start higher: Pro for U9-U13, Elite for U11-U15, Hall of Famer for U13-U18.' },
-  { q: 'Can I track online instead of on paper?', a: 'Yes. Every sheet has a QR code that opens that exact challenge online, where you can keep a streak, log shot types and join team leaderboards.' },
+  { q: 'Can I track online instead of on paper?', a: 'Yes. Every sheet has a QR code that opens that exact challenge online, where you can count by shot type without signing up. Sign in with Google to save your shots and keep a streak.' },
 ]
 
 export default function PrintableTrackersScreen() {
@@ -31,7 +31,7 @@ export default function PrintableTrackersScreen() {
     <div className="post-wrap">
       <nav className="post-nav">
         <button className="post-back" onClick={() => nav('/challenges')}>← All challenges</button>
-        <button className="post-nav-cta" onClick={() => nav('/start')}>Track online →</button>
+        <button className="post-nav-cta" onClick={() => nav('/hockey-shot-counter/?src=printables')}>Track online →</button>
       </nav>
 
       <article className="post-article">
@@ -63,16 +63,17 @@ export default function PrintableTrackersScreen() {
 
           <h2>What is on each sheet</h2>
           <ul>
-            <li>Name, number and team lines.</li>
-            <li>A grid of boxes to color in. The last box in each row is a checkpoint, marked with a star.</li>
+            <li>Lines for name, number, team and start date.</li>
+            <li>A grid of boxes to color in. Stars mark the bronze, silver, gold and finish boxes.</li>
+            <li>A space to write how many shots you took each week.</li>
             <li>The four shot types to mix in: wrist, snap, slap and backhand.</li>
-            <li>Lines for a coach or parent signature, the date completed and notes.</li>
+            <li>A finish line with the date and a coach or parent signature.</li>
             <li>A QR code that opens the same challenge online.</li>
           </ul>
 
           <h2>How to use it</h2>
           <ol>
-            <li>Print the sheet for your level (US Letter, one page).</li>
+            <li>Print the sheet for your level (one page, US Letter or A4).</li>
             <li>After each practice, count your shots and color in a box for every full set.</li>
             <li>Mix all four shot types, and aim at a target, not just the net.</li>
             <li>When the last box is colored, get a coach or parent to sign it.</li>
@@ -92,7 +93,7 @@ export default function PrintableTrackersScreen() {
 
         <div className="post-footer">
           <button className="post-foot-link" onClick={() => nav('/challenges')}>← All challenges</button>
-          <button className="post-foot-cta" onClick={() => nav('/start')}>Start tracking free →</button>
+          <button className="post-foot-cta" onClick={() => nav('/hockey-shot-counter/?src=printables')}>Start tracking free →</button>
         </div>
       </article>
 

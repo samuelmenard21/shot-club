@@ -7,6 +7,7 @@ export default function SEOFooter() {
         <div className="seo-footer-section">
           <h3>Quick Links</h3>
           <Link to="/">Home</Link>
+          <Link to="/hockey-shot-counter/">Hockey Shot Counter</Link>
           <Link to="/start/">Sign In</Link>
           <Link to="/player/">For Players</Link>
           <Link to="/coach/">For Coaches</Link>
@@ -21,6 +22,7 @@ export default function SEOFooter() {
           <Link to="/blog/getting-started/">Getting Started</Link>
           <Link to="/blog/parents-guide-youth-hockey/">Parents' Guide</Link>
           <Link to="/blog/building-practice-routine/">Practice Routine</Link>
+          <a href="/how-many-shots-per-day/">How Many Shots a Day</a>
           <Link to="/blog/off-ice-drills/">Off-Ice Drills</Link>
           <Link to="/blog/7-off-ice-drills/">7 Off-Ice Drills</Link>
           <Link to="/blog/hockey-iq-vs-skill/">Hockey IQ vs Skill</Link>
@@ -28,6 +30,7 @@ export default function SEOFooter() {
           <Link to="/blog/burnout-prevention/">Burnout Prevention</Link>
           <Link to="/blog/80-20-finishers/">The 80/20 Rule</Link>
           <Link to="/blog/how-squad-battles-work/">Squad Battles</Link>
+          <a href="/10000-shots-app-alternative/">10,000 Shots App Alternative</a>
         </div>
 
         <div className="seo-footer-section">
