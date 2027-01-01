@@ -46,11 +46,14 @@ export function AuthProvider({ children }) {
       if (!settled && mounted) setLoading(false)
     }, 7000)
 
-    const { data: sub } = supabase.auth.onAuthStateChange(async (event) => {
+    const { data: sub } = supabase.auth.onAuthStateChange((event) => {
       if (event === 'SIGNED_OUT') {
         setPlayer(null)
       } else if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
-        await refresh()
+        // Must not await Supabase in here: it waits for this callback while
+        // holding its auth lock, so refresh() would deadlock and a signed-in
+        // player reloading the page would be sent back to /start.
+        setTimeout(() => { if (mounted) refresh().catch(() => {}) }, 0)
       }
     })
 
