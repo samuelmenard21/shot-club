@@ -244,9 +244,10 @@ export default function MoreScreen() {
             <div className="delete-modal-icon">👋</div>
             <h2 className="delete-modal-title">Sign out?</h2>
             <p className="delete-modal-body">
-              {player.username
-                ? <>Your username is <strong style={{ color: 'white' }}>@{player.username}</strong> — save it so you can sign back in.</>
-                : 'You can sign back in with Google any time.'}
+              {/* Older username-only players have no Google account, and username sign-in no longer exists. */}
+              {player.account_id
+                ? 'You can sign back in with Google any time.'
+                : "This player isn't linked to a Google account, so you won't be able to sign back in."}
             </p>
             <button className="signout-confirm-btn" onClick={doSignOut}>
               Sign out
