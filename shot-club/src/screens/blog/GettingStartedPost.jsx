@@ -38,7 +38,7 @@ export default function GettingStartedPost() {
         step: [
           { '@type': 'HowToStep', name: 'Go to hockeyshotchallenge.com', text: 'Open the site in any browser on your phone. No app to download.' },
           { '@type': 'HowToStep', name: 'Sign in with your Google account', text: 'Use your Gmail to sign in. You are the account holder — kids never need passwords.' },
-          { '@type': 'HowToStep', name: 'Set up your player\'s profile', text: 'Pick a username, enter your child\'s age group. Takes about two minutes.' },
+          { '@type': 'HowToStep', name: 'Set up your player\'s profile', text: 'Add your player\'s name in account settings. Takes about two minutes.' },
           { '@type': 'HowToStep', name: 'Find their team', text: 'Search for their club and join. Your kid appears on the team leaderboard right away.' },
           { '@type': 'HowToStep', name: 'Log the first session', text: 'After practice, open the app, tap Log shots, pick a shot type, enter the count, and save.' },
         ],
@@ -83,7 +83,7 @@ export default function GettingStartedPost() {
           <p>You use your Gmail to sign in — not your kid's. You're the account holder, and you can add all your kids under one login. No passwords for kids to remember.</p>
 
           <h2>Step 3: Set up your player's profile</h2>
-          <p>Pick a username, enter your child's age group, and you're in. Takes about two minutes. The username shows up on leaderboards, so let your kid choose it.</p>
+          <p>Add your player's name in account settings. Takes about two minutes. The name shows up on leaderboards, so let your kid help choose it.</p>
 
           <h2>Step 4: Find their team (if their coach is on here)</h2>
           <p>If their coach has already set up a team, search for it and join. Your kid will show up on the team leaderboard right away. Not sure if their coach is on it? Ask — or have your coach visit <button className="post-inline-link" onClick={() => nav('/coach')}>the coach page</button> to get set up for free.</p>
