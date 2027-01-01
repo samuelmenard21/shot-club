@@ -1,5 +1,6 @@
 import { useCallback } from 'react'
 import posthog from 'posthog-js'
+import ReactGA from 'react-ga4'
 
 export function usePostHog() {
   const trackEvent = useCallback((eventName, properties = {}) => {
@@ -60,6 +61,10 @@ export function usePostHog() {
       challenge_id: challenge,
       club_id: club,
     })
+    // Also sent to GA4, so new accounts can be counted next to page traffic.
+    if (typeof window !== 'undefined') {
+      ReactGA.event('user_signup', { user_type: userType })
+    }
   }, [trackEvent])
 
   const trackShotsLogged = useCallback((count, shotType, challenge) => {

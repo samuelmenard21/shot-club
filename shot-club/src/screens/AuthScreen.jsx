@@ -1,15 +1,20 @@
 import { useState, useEffect } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { createPlayerWithGoogleAuth } from '../lib/auth'
+import { createPlayerWithGoogleAuth, signInWithGooglePlayer } from '../lib/auth'
 import { useAuth } from '../hooks/useAuth'
+import { usePostHog } from '../hooks/usePostHog'
 import { setSEO } from '../lib/seo'
 import { applyPendingChallenge, stashPendingChallenge } from '../lib/challenges'
 
+const SIGN_IN_FAILED = "Google sign-in didn't finish. Please try again."
+
 export default function AuthScreen() {
   const [loading, setLoading] = useState(false)
-  const [error, setError] = useState('')
   const nav = useNavigate()
   const [searchParams] = useSearchParams()
+  // Google/Supabase send people back with ?error=... when they cancel or are refused.
+  const [error, setError] = useState(searchParams.get('error') ? SIGN_IN_FAILED : '')
+  const { trackSignup } = usePostHog()
   const { player, loading: authLoading, refresh } = useAuth()
 
   const isOAuthReturn = searchParams.get('oauth') === '1'
@@ -34,8 +39,30 @@ export default function AuthScreen() {
     })
   }, [])
 
-  // Google OAuth return - auto-create minimal profile
-  if (isOAuthReturn && !authLoading && !player) {
+  // Pressing Back from Google can restore this page from memory with the button
+  // still disabled, so re-enable it.
+  useEffect(() => {
+    const onPageShow = (e) => { if (e.persisted) setLoading(false) }
+    window.addEventListener('pageshow', onPageShow)
+    return () => window.removeEventListener('pageshow', onPageShow)
+  }, [])
+
+  // Opens Google. The profile is created when Google sends them back (below).
+  const handleSignIn = async () => {
+    setError('')
+    setLoading(true)
+    try {
+      await signInWithGooglePlayer()
+    } catch (e) {
+      console.error('Google sign-in failed:', e)
+      setError(SIGN_IN_FAILED)
+      setLoading(false)
+    }
+  }
+
+  // Google OAuth return - auto-create minimal profile.
+  // On error, fall through to the login card so the message is visible.
+  if (isOAuthReturn && !authLoading && !player && !error) {
     const autoCreate = async () => {
       setLoading(true)
       try {
@@ -44,6 +71,7 @@ export default function AuthScreen() {
           displayName: 'Player',
           position: 'F',
         })
+        trackSignup('player')
         await applyPendingChallenge(playerId)
         localStorage.removeItem('pendingProfile')
         await refresh()
@@ -54,7 +82,7 @@ export default function AuthScreen() {
       }
     }
 
-    if (!loading && !error) {
+    if (!loading) {
       autoCreate()
     }
 
@@ -83,10 +111,12 @@ export default function AuthScreen() {
           <h2 className="auth-title">Track every shot.</h2>
           <p className="auth-sub" style={{ marginBottom: 24 }}>Pick a challenge and log your shots. Takes 30 seconds.</p>
 
-          <button className="google-btn" onClick={() => createPlayerWithGoogleAuth()} style={{ marginBottom: 24 }}>
+          <button className="google-btn" onClick={handleSignIn} disabled={loading} style={{ marginBottom: 24 }}>
             <GoogleIcon />
-            Sign in with Google
+            {loading ? 'Opening Google…' : 'Sign in with Google'}
           </button>
+
+          {error && <div className="auth-error" role="alert">{error}</div>}
 
           <button className="btn-text" onClick={() => nav('/')}>
             ← Back to home
@@ -181,6 +211,12 @@ const styles = `
 .google-btn:hover {
   background: #f8f8f8;
   border-color: #d0d0d0;
+}
+.google-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.auth-error {
+  font-size: 13px;
+  color: var(--danger);
+  margin-bottom: 12px;
 }
 .google-btn:active {
   transform: scale(0.98);
