@@ -7,17 +7,17 @@
 // built asset, rewrite it with HTMLRewriter before it leaves the edge.
 //
 // The QR code is regenerated (not just relinked) so a scan carries the club
-// slug straight into signup (?club=<slug>), which AuthScreen already uses to
-// pre-fill and group the player under that club/association.
+// slug (?club=<slug>). The counter doesn't use it yet: players pick their club
+// from the dashboard after signing in.
 import qrcode from 'qrcode-generator'
 
 const SITE = 'https://hockeyshotchallenge.com'
 
 const CHALLENGE_META = {
-  '1k': { label: 'Rookie', total: 1000 },
-  '2_5k': { label: 'Pro', total: 2500 },
-  '5k': { label: 'Elite', total: 5000 },
-  '10k': { label: 'Hall of Famer', total: 10000 },
+  '1k': { label: 'Rookie', total: 1000, step: 50 },
+  '2_5k': { label: 'Pro', total: 2500, step: 50 },
+  '5k': { label: 'Elite', total: 5000, step: 100 },
+  '10k': { label: 'Hall of Famer', total: 10000, step: 200 },
 }
 
 // Same heuristic as functions/clubs/[slug].js — keep the two in sync, this is
@@ -73,8 +73,8 @@ export async function onRequest(context) {
   const totalStr = meta.total.toLocaleString()
   const canonical = `${SITE}/clubs/${slug}/${challenge}-tracker`
   const title = `${clubName} — ${totalStr} Shot Challenge Printable Tracker`
-  const description = `Free printable ${totalStr}-shot (${meta.label}) tracker for ${clubName} players. Print it, color a box every practice, or scan the QR to track online as part of ${clubName}.`
-  const trackerUrl = `hockeyshotchallenge.com/start?challenge=${challenge}&club=${slug}&src=clubprint`
+  const description = `Free printable ${totalStr}-shot (${meta.label}) tracker for ${clubName} players. Print it, color a box every practice, or scan the QR code to keep counting on your phone.`
+  const trackerUrl = `hockeyshotchallenge.com/hockey-shot-counter/?challenge=${challenge}&club=${slug}&src=clubprint`
   const qr = qrSvg(`https://${trackerUrl}`)
 
   // The static sheet already carries description / canonical / OG / Twitter
@@ -94,13 +94,9 @@ export async function onRequest(context) {
     .on('meta[name="twitter:description"]', new SetAttr('content', description))
     .on('title', new TextRewriter(title))
     .on('.banner-sub', new TextRewriter(
-      `Color a box every practice. Printed for ${clubName} — scan below to join their team online.`
+      `Color in one box for every ${meta.step} shots. Printed for ${clubName}.`
     ))
-    .on('.qrtxt h3', new TextRewriter(`Scan, sign in with Google, and join ${clubName} online`))
     .on('.qrbox', new HtmlRewriterEl(qr))
-    .on('.footbar', new TextRewriter(
-      `HockeyShotChallenge.com — free printable tracker for ${clubName}. Print it, stick it on the fridge, or track it live online.`
-    ))
     .transform(response)
   const out = new Response(rewritten.body, rewritten)
   out.headers.set('X-Robots-Tag', 'noindex, follow')

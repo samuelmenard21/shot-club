@@ -45,7 +45,7 @@ export default function EliteChallengePost() {
     <div className="post-wrap">
       <nav className="post-nav">
         <button className="post-back" onClick={() => nav('/blog')}>← All guides</button>
-        <button className="post-nav-cta" onClick={() => nav('/challenges/5k')}>Try Elite Challenge →</button>
+        <button className="post-nav-cta" onClick={() => nav('/hockey-shot-counter/?challenge=5k&src=blog')}>Try Elite Challenge →</button>
       </nav>
 
       <article className="post-article">
@@ -104,7 +104,7 @@ export default function EliteChallengePost() {
 
           <div className="post-cta-block">
             <p>Think your kid is ready for elite-level training?</p>
-            <button className="post-cta" onClick={() => nav('/challenges/5k')}>Start the Elite Challenge →</button>
+            <button className="post-cta" onClick={() => nav('/hockey-shot-counter/?challenge=5k&src=blog')}>Start the Elite Challenge →</button>
             <p className="post-cta-hint">6-7 months of focused work. Only for kids who are serious about getting better.</p>
           </div>
         </div>

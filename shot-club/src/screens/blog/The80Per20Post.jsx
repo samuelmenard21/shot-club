@@ -48,7 +48,7 @@ export default function The80Percent20Post() {
     <div className="post-wrap">
       <nav className="post-nav">
         <button className="post-back" onClick={() => nav('/blog')}>← All guides</button>
-        <button className="post-nav-cta" onClick={() => nav('/challenges/1k')}>Start the challenge →</button>
+        <button className="post-nav-cta" onClick={() => nav('/hockey-shot-counter/?challenge=1k&src=blog')}>Start the challenge →</button>
       </nav>
 
       <article className="post-article">
@@ -123,7 +123,7 @@ export default function The80Percent20Post() {
 
           <div className="post-cta-block">
             <p>Ready to be in the 20%?</p>
-            <button className="post-cta" onClick={() => nav('/challenges/1k')}>Start a challenge today →</button>
+            <button className="post-cta" onClick={() => nav('/hockey-shot-counter/?challenge=1k&src=blog')}>Start a challenge today →</button>
             <p className="post-cta-hint">Use a tracker. Tell someone. Celebrate milestones. Watch yourself finish.</p>
           </div>
         </div>

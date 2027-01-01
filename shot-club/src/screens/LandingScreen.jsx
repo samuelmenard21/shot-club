@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 import { setSEO, addStructuredData, CANONICAL_URL } from '../lib/seo'
 import ContactSection from '../components/ContactSection'
 import SEOFooter from '../components/SEOFooter'
@@ -7,7 +7,7 @@ import { searchClubs } from '../lib/clubs'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../hooks/useAuth'
 import { usePostHog } from '../hooks/usePostHog'
-import { CHALLENGE_LIST, weeklyPace } from '../lib/challengeSpecs'
+import { CHALLENGE_LIST } from '../lib/challengeSpecs'
 
 export default function LandingScreen() {
   const nav = useNavigate()
@@ -23,9 +23,10 @@ export default function LandingScreen() {
   const challenges = CHALLENGE_LIST.map((s) => ({
     id: s.id,
     shots: s.total,
-    dailyPace: Math.round(weeklyPace(s) / 5),
+    perDay: s.perDay,
+    weeks: s.weeks,
     label: s.label,
-    color: s.id === '10k' ? '#d4af6a' : s.badge,
+    color: { '1k': '#9db07a', '2_5k': '#e08a4f', '5k': '#d9784a', '10k': '#d4af6a' }[s.id],
     landingPath: s.landingPath,
   }))
 
@@ -37,11 +38,11 @@ export default function LandingScreen() {
       return
     }
     setSearchingClubs(true)
-    trackClubSearched(clubQuery)
     searchTimer.current = setTimeout(async () => {
       try {
         const results = await searchClubs(clubQuery, 6)
         setClubResults(results || [])
+        trackClubSearched(results?.length || 0)
       } catch (e) {
         setClubResults([])
       } finally {
@@ -59,8 +60,8 @@ export default function LandingScreen() {
 
   useEffect(() => {
     setSEO({
-      title: 'Free Hockey Shot Tracker & Challenge Goals | HockeyShotChallenge',
-      description: 'Free off-ice hockey shot tracker for players ages 6–18. Pick a challenge (1K, 2.5K, 5K, 10K shots), track daily progress, and build better practice habits. No app download needed.',
+      title: 'Free Hockey Shot Tracker & Printable | Hockey Shot Challenge',
+      description: 'Count your hockey shots online with no sign-up, or print a free tracker sheet. Pick a 1,000, 2,500, 5,000 or 10,000 shot challenge. For players ages 6 to 18.',
       url: CANONICAL_URL,
     })
     addStructuredData({
@@ -85,54 +86,10 @@ export default function LandingScreen() {
             suggestedMinAge: '6',
             suggestedMaxAge: '18',
           },
-          aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: '4.9',
-            ratingCount: '50',
-            bestRating: '5',
-            worstRating: '1',
-          },
           creator: {
             '@type': 'Organization',
             name: 'Hockey Shot Challenge',
           },
-        },
-        {
-          '@type': 'FAQPage',
-          mainEntity: [
-            {
-              '@type': 'Question',
-              name: 'Is Hockey Shot Challenge free for teams and coaches?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Yes, Hockey Shot Challenge is completely free for individual players, parents, coaches, and entire minor hockey clubs with no subscription or app download required.',
-              },
-            },
-            {
-              '@type': 'Question',
-              name: 'How do parents manage multiple hockey players on one account?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Parents can sign in with a single Google account, add multiple player profiles, and switch between kids instantly on one centralized family dashboard.',
-              },
-            },
-            {
-              '@type': 'Question',
-              name: 'What can hockey players track on the app?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Players can track wrist shots, snap shots, slap shots, backhand shots, stickhandling drills, and goalies can track saves. Each session logs in 5 seconds.',
-              },
-            },
-            {
-              '@type': 'Question',
-              name: 'Is player data private and secure?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Completely private. Parents control all privacy settings. Hockey Shot Challenge uses Google SSO for secure authentication, does not sell data, and contains no ads.',
-              },
-            },
-          ],
         },
       ],
     })
@@ -152,18 +109,23 @@ export default function LandingScreen() {
           <button className="land-nav-link" onClick={() => nav('/challenges')} style={{ color: 'var(--text-soft)', fontSize: '14px', background: 'transparent', cursor: 'pointer', border: 'none' }}>Challenges</button>
           <button className="land-nav-link" onClick={() => nav('/province-wide-challenge')} style={{ color: 'var(--text-soft)', fontSize: '14px', background: 'transparent', cursor: 'pointer', border: 'none' }}>For Leagues</button>
           <button className="land-nav-cta" onClick={() => nav(player ? '/home' : '/start?mode=signin')}>
-            My Dashboard →
+            {player ? 'My Dashboard →' : 'Sign in'}
           </button>
         </div>
       </nav>
 
       {/* ── HERO ── */}
       <section className="hero">
-        <div className="hero-eyebrow">FREE · FOR HOCKEY PLAYERS · AGES 6–18</div>
-        <h1 className="hero-title">Get better faster than your teammates.</h1>
+        <h1 className="hero-title">Free hockey shot tracker</h1>
         <p className="hero-sub">
-          Track your shots in 5 seconds. Compete against your team every week. See who's putting in the practice time.
+          Pick a goal, tap your shots and watch the boxes fill in. Count on your phone or print a sheet for the fridge.
         </p>
+
+        <div className="hero-go">
+          <Link className="hero-go-main" to="/hockey-shot-counter/?src=home">Start counting</Link>
+          <Link className="hero-go-print" to="/printable-hockey-shot-tracker/">Print a sheet</Link>
+        </div>
+        <p className="hero-go-note">No sign-up needed. For players ages 6 to 18.</p>
 
         {totalShots > 0 && (
           <div className="hero-stat">
@@ -171,53 +133,29 @@ export default function LandingScreen() {
           </div>
         )}
 
-        {/* CHALLENGE HUB — one picker, not two. Each card goes straight to that
-            challenge's own page, where paper vs. digital gets a real choice with
-            room to sell both — not a cramped sub-picker crammed onto the homepage. */}
-        <div style={{ maxWidth: 900, margin: '60px auto 0', padding: '40px 20px', borderTop: '2px solid rgba(255,255,255,0.1)' }}>
-          <div style={{ textAlign: 'center', marginBottom: 30 }}>
-            <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: 2, color: 'var(--accent)', marginBottom: 12, textTransform: 'uppercase' }}>
-              START HERE
-            </div>
-            <h2 style={{ fontSize: 28, fontWeight: 800, color: 'white', marginBottom: 8 }}>Pick a Challenge</h2>
-            <p style={{ fontSize: 15, color: 'var(--text-soft)' }}>Free on paper or online — every sheet links straight to the app when you're ready.</p>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16, maxWidth: 800, margin: '0 auto' }}>
+        <div className="hero-goals">
+          <h2>Pick a challenge</h2>
+          <div className="hero-goal-grid">
             {challenges.map((c) => (
-              <button
+              <Link
                 key={c.id}
-                onClick={() => { trackChallengePicked(c.id, c.label); nav(c.landingPath) }}
-                style={{
-                  border: '2px solid',
-                  borderColor: c.color,
-                  borderRadius: 12,
-                  background: `linear-gradient(135deg, rgba(${parseInt(c.color.slice(1,3), 16)}, ${parseInt(c.color.slice(3,5), 16)}, ${parseInt(c.color.slice(5,7), 16)}, 0.05) 0%, rgba(${parseInt(c.color.slice(1,3), 16)}, ${parseInt(c.color.slice(3,5), 16)}, ${parseInt(c.color.slice(5,7), 16)}, 0) 100%)`,
-                  padding: 20,
-                  cursor: 'pointer',
-                  textAlign: 'center',
-                  transition: 'all 0.3s',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-4px)'
-                  e.currentTarget.style.boxShadow = `0 12px 24px rgba(${parseInt(c.color.slice(1,3), 16)}, ${parseInt(c.color.slice(3,5), 16)}, ${parseInt(c.color.slice(5,7), 16)}, 0.2)`
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = 'translateY(0)'
-                  e.currentTarget.style.boxShadow = 'none'
-                }}
+                to={c.landingPath}
+                className="hero-goal"
+                style={{ borderColor: c.color }}
+                onClick={() => trackChallengePicked(c.id, c.label)}
               >
-                <div style={{ fontSize: 20, fontWeight: 800, color: c.color, marginBottom: 8 }}>{c.label}</div>
-                <div style={{ fontSize: 24, fontWeight: 900, color: 'white', marginBottom: 4 }}>{c.shots.toLocaleString()}</div>
-                <div style={{ fontSize: 12, color: 'var(--text-soft)' }}>{c.dailyPace} shots/day</div>
-              </button>
+                <span className="hero-goal-shots">{c.shots.toLocaleString()}</span>
+                <span className="hero-goal-name">{c.label}</span>
+                <span className="hero-goal-pace">{c.perDay} a day</span>
+                <span className="hero-goal-pace">{c.weeks} weeks</span>
+              </Link>
             ))}
           </div>
         </div>
 
         {/* Three-path split */}
         <div className="hero-paths hero-paths--three">
-          <button className="hero-path hero-path--player" onClick={() => nav('/start')}>
+          <button className="hero-path hero-path--player" onClick={() => nav('/hockey-shot-counter/?src=home')}>
             <div className="hero-path-eyebrow">FOR PLAYERS</div>
             <div className="hero-path-title">Show your hard work. Compete with your team. Be the hardest worker.</div>
             <div className="hero-path-btn hero-path-btn--player">Start your streak →</div>
@@ -249,7 +187,7 @@ export default function LandingScreen() {
           <div style={{ padding: '24px', background: 'rgba(255,255,255,0.04)', borderRadius: 12, border: '1px solid rgba(255,255,255,0.1)' }}>
             <div style={{ fontSize: 18, marginBottom: 8 }}>🔒 Privacy First</div>
             <p style={{ fontSize: 14, color: 'var(--text-soft)', lineHeight: 1.6 }}>
-              No tracking, no ads, no data selling. Parents control sharing. COPPA-compliant for kids under 13.
+              No ads and no data selling. We count visits and button taps to make the site better, with no names attached.
             </p>
           </div>
           <div style={{ padding: '24px', background: 'rgba(255,255,255,0.04)', borderRadius: 12, border: '1px solid rgba(255,255,255,0.1)' }}>
@@ -276,11 +214,11 @@ export default function LandingScreen() {
         <div className="faq-list">
           <details className="faq-item">
             <summary>Is it really free?</summary>
-            <p>Yes. Players, parents, coaches, and clubs all use it free. No subscription, no app to download.</p>
+            <p>Yes. Counting, printing and saving your shots are all free. There is no app to download.</p>
           </details>
           <details className="faq-item">
             <summary>Do kids need an email or password?</summary>
-            <p>No. Sign in with Google—the player's own account or a parent's. No passwords needed.</p>
+            <p>No. You can count shots without any account. To save them, sign in with Google, using the player's own account or a parent's.</p>
           </details>
           <details className="faq-item">
             <summary>What can players track?</summary>
@@ -292,7 +230,7 @@ export default function LandingScreen() {
           </details>
           <details className="faq-item">
             <summary>Is player data private?</summary>
-            <p>Completely. Parents control sharing settings. No ads, no data selling, no tracking. Just hockey.</p>
+            <p>We never sell data or show ads. We use Google Analytics and PostHog to count visits and button taps, and we don't send them names or emails. See our <Link to="/privacy/">privacy policy</Link>.</p>
           </details>
         </div>
       </section>
@@ -301,8 +239,8 @@ export default function LandingScreen() {
       <section className="final-cta">
         <h2 className="final-cta-title">Ready to shoot?</h2>
         <div className="final-cta-paths">
-          <button className="final-cta-btn final-cta-btn--player" onClick={() => nav('/start')}>
-            Pick a challenge →
+          <button className="final-cta-btn final-cta-btn--player" onClick={() => nav('/hockey-shot-counter/?src=home')}>
+            Start counting →
           </button>
           <button className="final-cta-btn final-cta-btn--coach" onClick={() => nav('/coach')}>
             Set up your team →
@@ -513,6 +451,27 @@ body:has(.landing) { background: var(--bg) !important; }
   font-size: clamp(15px, 2vw, 18px);
   line-height: 1.55; color: var(--text-soft);
   margin: 0 auto 16px; max-width: 560px;
+}
+.hero-go { display: flex; gap: 12px; justify-content: center; margin-top: 24px; }
+.hero-go a { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border-radius: 14px; font-family: var(--font-display); font-weight: 700; font-size: 20px; text-decoration: none; }
+.hero-go-main { background: #1f66e5; color: white; }
+.hero-go-main:hover { background: #2a74f5; }
+.hero-go-print { border: 2px solid var(--border); color: white; }
+.hero-go-print:hover { border-color: var(--ice); }
+.hero-go-note { color: var(--text-soft); font-size: 15px; margin: 12px 0 0; }
+.hero-goals { margin: 40px auto 0; max-width: 860px; }
+.hero-goals h2 { font-family: var(--font-display); font-weight: 800; font-size: 28px; color: white; margin: 0 0 16px; }
+.hero-goals { padding-bottom: 32px; }
+.hero-goal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.hero-goal { display: flex; flex-direction: column; gap: 2px; padding: 18px 10px; border: 2px solid; border-radius: 14px; background: var(--surface); text-align: center; text-decoration: none; transition: background .15s; }
+.hero-goal:hover { background: var(--accent-bg); }
+.hero-goal-shots { font-family: var(--font-display); font-weight: 800; font-size: 32px; line-height: 1; color: white; }
+.hero-goal-name { font-weight: 700; font-size: 16px; color: white; }
+.hero-goal-pace { font-size: 14px; color: var(--text-soft); }
+@media (max-width: 640px) {
+  .hero-goal-grid { grid-template-columns: 1fr 1fr; }
+  .hero-go { gap: 10px; }
+  .hero-go a { flex: 1; padding: 0 10px; }
 }
 .hero-stat {
   font-size: 14px; color: var(--text-soft);

@@ -4,367 +4,151 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hall of Famer — 10,000 Shot Challenge — Printable Tracker</title>
-<meta name="description" content="Free printable 10,000-shot hockey Hall of Famer challenge tracker. Print the sheet, color a box every 200 shots, and scan the QR code to track online.">
+<meta name="description" content="Free printable 10,000-shot hockey Hall of Famer challenge tracker. Print the sheet, color a box every 200 shots, and scan the QR code to keep counting on your phone. Fits one page.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://hockeyshotchallenge.com/printables/10k/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hockey Shot Challenge">
 <meta property="og:title" content="Hall of Famer 10,000 Shot Challenge — Free Printable Hockey Shot Tracker">
-<meta property="og:description" content="Free printable 10,000-shot hockey Hall of Famer challenge tracker. Print the sheet, color a box every 200 shots, and scan the QR code to track online.">
+<meta property="og:description" content="Free printable 10,000-shot hockey Hall of Famer challenge tracker. Print the sheet, color a box every 200 shots, and scan the QR code to keep counting on your phone. Fits one page.">
 <meta property="og:url" content="https://hockeyshotchallenge.com/printables/10k/">
 <meta property="og:image" content="https://hockeyshotchallenge.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hall of Famer 10,000 Shot Challenge — Free Printable Hockey Shot Tracker">
-<meta name="twitter:description" content="Free printable 10,000-shot hockey Hall of Famer challenge tracker. Print the sheet, color a box every 200 shots, and scan the QR code to track online.">
+<meta name="twitter:description" content="Free printable 10,000-shot hockey Hall of Famer challenge tracker. Print the sheet, color a box every 200 shots, and scan the QR code to keep counting on your phone. Fits one page.">
 <meta name="twitter:image" content="https://hockeyshotchallenge.com/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Hall of Famer 10,000 Shot Challenge — Printable Tracker","description":"Free printable 10,000-shot hockey Hall of Famer challenge tracker. Print the sheet, color a box every 200 shots, and scan the QR code to track online.","url":"https://hockeyshotchallenge.com/printables/10k/","isPartOf":{"@type":"WebSite","name":"Hockey Shot Challenge","url":"https://hockeyshotchallenge.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Hall of Famer 10,000 Shot Challenge — Printable Tracker","description":"Free printable 10,000-shot hockey Hall of Famer challenge tracker. Print the sheet, color a box every 200 shots, and scan the QR code to keep counting on your phone. Fits one page.","url":"https://hockeyshotchallenge.com/printables/10k/","isPartOf":{"@type":"WebSite","name":"Hockey Shot Challenge","url":"https://hockeyshotchallenge.com/"}}</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Caprasimo:wght@400&family=Figtree:wght@400;600;700&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Figtree', system-ui, sans-serif; background: #f5f5f5; color: #000000; padding: 16px; }
-  h1 { font-family: 'Caprasimo', Georgia, serif; font-weight: 400; }
-  .sheet { max-width: 780px; margin: 0 auto; background: #ffffff; border-radius: 20px; overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08); padding: 0.42in; }
+  body { font-family: 'Barlow', Arial, sans-serif; background: #e9edf2; color: #111; line-height: 1.3; }
 
-  .banner { background: #ffffff; color: #000000; border: 2px solid #000000; border-radius: 12px; padding: 20px 22px;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
-  .banner-kicker { font-family: 'Caprasimo', Georgia, serif; font-weight: 400; font-size: 14px; letter-spacing: 0.03em; color: #000000; }
-  .banner h1 { font-size: 34px; line-height: 1; margin: 6px 0; }
-  .banner h1 .sub { font-size: 17px; font-weight: 400; font-family: 'Figtree', system-ui, sans-serif; }
-  .banner-sub { font-size: 12.5px; opacity: .85; max-width: 4.4in; }
-  .badge { text-align: center; flex: none; background: #f0f0f0; color: #000000;
-    border: 1.5px solid #000000; border-radius: 8px; padding: 12px 16px; white-space: nowrap; }
-  .badge-name { font-family: 'Caprasimo', Georgia, serif; font-weight: 400; font-size: 14px; }
-  .badge-level { font-size: 10px; opacity: .85; }
+  .actions { position: sticky; top: 0; z-index: 2; background: #0a0e1a; padding: 12px 16px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .btn { font: 700 16px 'Barlow', Arial, sans-serif; min-height: 48px; padding: 0 20px; border-radius: 10px; border: 2px solid #55688c; background: transparent; color: #fff; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+  .btn--print { background: #1f66e5; border-color: #1f66e5; }
+  .btn:focus-visible { outline: 3px solid #a8d4f5; outline-offset: 2px; }
 
-  .who { display: flex; gap: 0.4in; margin-bottom: 14px; }
-  .who .fld { flex: 1; }
-  .who label { display: block; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; opacity: .55; margin-bottom: 6px; }
-  .who .line { border-bottom: 1.5px solid #000000; height: 4px; }
+  /* The sheet is one letter page on screen too, so what you see is what prints. */
+  .sheet { width: 7.7in; max-width: 100%; height: 10.1in; margin: 24px auto; background: #fff; box-sizing: content-box; padding: .4in; display: flex; flex-direction: column; gap: .15in; box-shadow: 0 6px 24px rgba(10,14,26,.16); }
 
-  .how { font-size: 12px; opacity: .75; margin-bottom: 14px; }
+  .banner { display: flex; align-items: flex-end; justify-content: space-between; gap: .2in; }
+  .banner h1 { font-family: 'Barlow Condensed', Impact, sans-serif; font-weight: 800; font-size: 1.28in; line-height: .78; letter-spacing: -.02em; padding-top: .04in; }
+  .banner h1 .sub { display: block; font-size: .38in; line-height: 1; letter-spacing: 0; margin-top: .17in; color: #c8102e; }
+  .banner-sub { font-size: 12.5pt; margin-top: .05in; max-width: 4.9in; }
+  .side { flex: none; text-align: center; }
+  .net { display: block; width: 1.95in; height: auto; }
+  .level { font-family: 'Barlow Condensed', Impact, sans-serif; font-weight: 700; font-size: 14pt; margin-top: .03in; white-space: nowrap; }
 
-  .grid { display: flex; flex-direction: column; gap: 0.14in; margin-bottom: 16px; }
-  .grid-row { display: flex; align-items: center; gap: 0.14in; }
-  .row-target { width: 0.55in; font-size: 11px; text-align: right; opacity: .7; flex: none; }
-  .row-boxes { display: grid; gap: 0.12in; flex: 1; }
-  .box { position: relative; height: 0.7in; min-width: 0; border-radius: 8px; border: 1.5px solid #000000; display: flex; overflow: hidden; }
-  .box--milestone { border-width: 2.5px !important; }
-  .box-val { position: absolute; bottom: 3px; right: 5px; font-size: 10px; font-weight: 600; color: #000000; }
-  .box--dense .box-val { font-size: 8.5px; right: 4px; bottom: 4px; letter-spacing: -0.02em; }
-  .box--dense.box--milestone .box-val { right: 5px; bottom: 5px; }
-  .box-star { position: absolute; top: 2px; left: 3px; font-size: 12px; color: #000000; }
+  .who { display: grid; grid-template-columns: 2.2fr .8fr 1.8fr 1.2fr; gap: .2in; }
+  .who div { border-bottom: 1.5px solid #111; height: .36in; font-size: 9.5pt; font-weight: 600; }
 
-  .types { display: flex; align-items: center; gap: 0.12in; flex-wrap: wrap; font-size: 11.5px; margin-bottom: 20px; }
-  .types .lbl { opacity: .65; }
-  .pill { border: 1.5px solid #000000; border-radius: 999px; padding: 4px 12px; }
+  .grid { flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(5, 1fr); gap: .07in; padding: .13in; border: 3px solid #14499c; border-radius: .34in; }
+  .box { position: relative; min-width: 0; border: 1.5px solid #111; border-radius: .09in; display: flex; align-items: center; justify-content: center; background: #fff; }
+  .grid > :nth-child(1) { border-top-left-radius: .22in; }
+  .grid > :last-child { border-bottom-right-radius: .22in; }
+  .num { font-family: 'Barlow Condensed', Impact, sans-serif; font-weight: 600; font-size: 30pt; color: #767e8a; }
+  .grid--dense .num { font-size: 15pt; }
+  .box--medal { border: 3px solid #c8102e; }
+  .box--medal .num { color: #111; font-weight: 800; }
+  .tag { position: absolute; top: .05in; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 11pt; color: #c8102e; white-space: nowrap; }
+  .grid--dense .tag { font-size: 7.5pt; top: .07in; }
 
-  .signoff { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.3in; margin-bottom: 20px; }
-  .signoff-fld { }
-  .signoff-label { display: block; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; opacity: .55; margin-bottom: 8px; }
-  .signoff-line { border-bottom: 1px solid #000000; height: 0.2in; }
+  .types { font-size: 11pt; }
+  .types b { font-weight: 700; }
+  .weeks { display: flex; gap: .08in; align-items: stretch; }
+  .weeks p { flex: none; width: 1.35in; font-size: 10.5pt; }
+  .weeks p b { display: block; }
+  .weeks div { flex: 1; height: .5in; border: 1.25px solid #111; border-radius: .07in; padding: .03in .06in; font-size: 8.5pt; font-weight: 600; }
 
-  .qrband { display: flex; align-items: center; gap: 20px; background: #ffffff; color: #000000;
-    border: 1.5px solid #000000; border-radius: 12px; padding: 18px 22px; margin-bottom: 12px; }
-  .qrbox { width: 0.95in; height: 0.95in; flex: none; background: #ffffff; border: 1px solid #000000; border-radius: 8px; padding: 6px; }
+  .foot { display: flex; align-items: center; gap: .18in; border-top: 3px solid #14499c; padding-top: .13in; }
+  .qrbox { width: .98in; height: .98in; flex: none; }
   .qrbox svg { width: 100%; height: 100%; display: block; }
-  .qrtxt h3 { font-family: 'Figtree', system-ui, sans-serif; font-weight: 700; font-size: 13px; margin-bottom: 6px; color: #000000; }
-  .benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 0.2in; font-size: 10px; opacity: 1; margin-bottom: 6px; color: #000000; }
-  .qrtxt .brand { font-family: 'Caprasimo', Georgia, serif; font-weight: 600; font-size: 16px; color: #000000; }
-  .qrtxt .path { font-size: 9px; opacity: 0.8; color: #000000; }
+  .qrtxt { flex: 1; min-width: 0; }
+  .qrtxt h3 { font-family: 'Barlow Condensed', Impact, sans-serif; font-weight: 700; font-size: 17pt; line-height: 1.05; }
+  .qrtxt p { font-size: 10pt; margin-top: .03in; }
+  .qrtxt .footbar { font-weight: 700; }
+  .signoff { flex: none; width: 2.75in; }
+  .signoff b { font-family: 'Barlow Condensed', Impact, sans-serif; font-weight: 700; font-size: 17pt; line-height: 1; }
+  .signoff div { border-bottom: 1.5px solid #111; height: .33in; font-size: 9pt; font-weight: 600; display: flex; align-items: flex-end; padding-bottom: 2px; }
 
-  .footbar { text-align: center; background: #f5f5f5; color: #000000; border: 1px solid #cccccc; border-radius: 8px;
-    padding: 12px 0; font-size: 11px; font-weight: 600; }
-
-  .actions { max-width: 780px; margin: 14px auto 30px; display: flex; gap: 10px;
-    justify-content: center; flex-wrap: wrap; }
-  .btn { font-family: 'Figtree', system-ui, sans-serif; font-weight: 600; font-size: 14px; border-radius: 8px;
-    padding: 12px 22px; cursor: pointer; text-decoration: none; display: inline-block; border: 1.5px solid #000000; }
-  .btn--print { background: #000000; color: #ffffff; }
-  .btn--live { background: #ffffff; color: #000000; border: 1.5px solid #000000; }
-  .btn--share { background: #ffffff; color: #000000; border: 1.5px solid #000000; cursor: pointer; }
-
-  /* Phones / narrow windows: tighten everything so 10-column sheets (10k)
-     keep readable, unclipped box numbers instead of tall slivers. */
-  @media (max-width: 640px) {
-    body { padding: 8px; }
-    .sheet { padding: 14px; border-radius: 14px; }
-    .banner { flex-wrap: wrap; padding: 14px; }
-    .banner h1 { font-size: 28px; }
-    .who { gap: 12px; }
-    .grid { gap: 8px; }
-    .grid-row { gap: 6px; }
-    .row-target { width: 30px; font-size: 9px; }
-    .row-boxes { gap: 4px; }
-    .box { height: 0.5in; border-radius: 5px; border-width: 1px; }
-    .box--milestone { border-width: 2px !important; }
-    .box-val { font-size: 7px; right: 2px; bottom: 2px; letter-spacing: -0.02em; }
-    .box-star { font-size: 9px; top: 1px; left: 2px; }
-    .signoff { gap: 12px; }
-    .qrband { flex-wrap: wrap; padding: 14px; }
-    .benefits { grid-template-columns: 1fr; }
+  /* Phones: show the real page, scaled to fit, instead of a squashed copy. */
+  @media screen and (max-width: 850px) {
+    .sheet { zoom: var(--fit, .45); max-width: none; margin: 24px auto; }
+    .btn { flex: 1; padding: 0 12px; font-size: 15px; white-space: nowrap; }
+    .btn--print { flex: 1 0 100%; }
   }
 
-  @page { size: letter portrait; margin: 0.4in; }
+  /* No fixed paper size, so it fits US Letter and A4. */
+  @page { size: portrait; margin: .4in; }
   @media print {
-    html, body { width: auto !important; height: auto !important; }
-    .sheet { padding: 0 !important; break-inside: avoid; page-break-inside: avoid; }
-    .grid-row, .qrband, .signoff, .banner { break-inside: avoid; page-break-inside: avoid; }
-    .actions { display: none !important; }
-    body { background: #ffffff !important; padding: 0 !important; }
-    .sheet { box-shadow: none !important; border-radius: 0 !important; max-width: 100% !important; background: #ffffff !important; }
-    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-    .box { border: 1.5px solid #000000 !important; border-color: #000000 !important; background: #ffffff !important; }
-    .box--milestone { border-width: 2.5px !important; border-color: #000000 !important; }
-    .box-val { color: #000000 !important; font-weight: 700 !important; }
-    .box-star { color: #000000 !important; }
-    .row-target { opacity: 1 !important; color: #000000 !important; font-weight: 600 !important; }
-    .row-boxes { background: #ffffff !important; }
-    .banner { background: #ffffff !important; color: #000000 !important; border: 1.5px solid #000000 !important; }
-    .banner h1 { color: #000000 !important; }
-    .banner-sub { opacity: 1 !important; color: #000000 !important; }
-    .badge { background: #ffffff !important; color: #000000 !important; border: 1.5px solid #000000 !important; }
-    .who { color: #000000 !important; }
-    .who label { opacity: 1 !important; color: #000000 !important; }
-    .who .line { border-color: #000000 !important; }
-    .how { opacity: 1 !important; color: #000000 !important; }
-    .pill { border-color: #000000 !important; color: #000000 !important; }
-    .signoff { color: #000000 !important; }
-    .signoff-label { opacity: 1 !important; color: #000000 !important; }
-    .signoff-line { border-color: #000000 !important; }
-    .types { color: #000000 !important; }
-    .types .lbl { opacity: 1 !important; color: #000000 !important; }
-    .qrband { background: #ffffff !important; border: 1.5px solid #000000 !important; color: #000000 !important; }
-    .qrbox { background: #ffffff !important; border: 1px solid #000000 !important; }
-    .qrtxt h3 { color: #000000 !important; }
-    .benefits { color: #000000 !important; }
-    .qrtxt .brand { color: #000000 !important; }
-    .qrtxt .path { opacity: 1 !important; color: #000000 !important; }
-    .footbar { background: #ffffff !important; color: #000000 !important; border: 1px solid #000000 !important; }
+    body { background: #fff; }
+    .actions { display: none; }
+    .sheet { zoom: 1; width: 100%; max-width: 100%; margin: 0; padding: 0 .04in; box-sizing: border-box; box-shadow: none; break-inside: avoid; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
 </style>
 </head>
 <body>
-  <div class="sheet">
+  <div class="actions">
+    <button class="btn btn--print" type="button" onclick="window.print()">Print this sheet</button>
+    <button class="btn" id="share-sheet" type="button">Share</button>
+    <a class="btn" id="count-online" href="/hockey-shot-counter/?challenge=10k&amp;src=sheet">Count online</a>
+  </div>
+
+  <main class="sheet">
     <div class="banner">
       <div>
-        <div class="banner-kicker">HockeyShotChallenge<span style="opacity:.75">.com</span></div>
-        <h1>10,000 <span class="sub">Shot Challenge</span></h1>
-        <div class="banner-sub">Color a box every 200 shots. Fill the whole sheet to become a Hall of Famer.</div>
+        <h1>10,000 <span class="sub">Shot Hockey Challenge</span></h1>
+        <p class="banner-sub">Color in one box for every 200 shots. Fill them all to finish.</p>
       </div>
-      <div class="badge">
-        <div class="badge-name">Hall of Famer</div>
-        <div class="badge-level">Level 4 of 4</div>
-      </div>
+      <div class="side"><svg class="net" viewBox="0 0 190 120" aria-hidden="true">
+  <defs><pattern id="mesh" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H10M0 0V10" stroke="#8a93a0" stroke-width="1.1" fill="none"/></pattern></defs>
+  <path d="M34 108V18q0-6 6-6h128q6 0 6 6v90z" fill="url(#mesh)"/>
+  <path d="M31 110V18q0-9 9-9h128q9 0 9 9v92" fill="none" stroke="#c8102e" stroke-width="7" stroke-linecap="round"/>
+  <path d="M4 112H188" stroke="#14499c" stroke-width="3" stroke-linecap="round"/>
+  <path d="M6 88L62 62M10 100L66 74" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="14 7"/>
+  <g transform="rotate(-24 92 54)"><path d="M72 50v10c0 5 9 9 20 9s20-4 20-9V50z" fill="#111"/><ellipse cx="92" cy="50" rx="20" ry="9" fill="#fff" stroke="#111" stroke-width="3"/></g>
+</svg><div class="level">Hall of Famer, level 4 of 4</div></div>
     </div>
 
-    <div class="who">
-      <div class="fld"><label>Name</label><div class="line"></div></div>
-      <div class="fld"><label>Number</label><div class="line"></div></div>
-      <div class="fld"><label>Team</label><div class="line"></div></div>
-    </div>
+    <div class="who"><div>Name</div><div>Number</div><div>Team</div><div>Start date</div></div>
 
-    <div class="how">Every practice, count your shots. Each box = 200 shots — watch the 10,000 fill up.</div>
+    <div class="grid grid--dense" style="grid-template-columns:repeat(10,1fr)"><div class="box"><span class="num">200</span></div><div class="box"><span class="num">400</span></div><div class="box"><span class="num">600</span></div><div class="box"><span class="num">800</span></div><div class="box"><span class="num">1,000</span></div><div class="box"><span class="num">1,200</span></div><div class="box"><span class="num">1,400</span></div><div class="box"><span class="num">1,600</span></div><div class="box"><span class="num">1,800</span></div><div class="box"><span class="num">2,000</span></div><div class="box"><span class="num">2,200</span></div><div class="box"><span class="num">2,400</span></div><div class="box box--medal"><span class="tag">★ Bronze</span><span class="num">2,600</span></div><div class="box"><span class="num">2,800</span></div><div class="box"><span class="num">3,000</span></div><div class="box"><span class="num">3,200</span></div><div class="box"><span class="num">3,400</span></div><div class="box"><span class="num">3,600</span></div><div class="box"><span class="num">3,800</span></div><div class="box"><span class="num">4,000</span></div><div class="box"><span class="num">4,200</span></div><div class="box"><span class="num">4,400</span></div><div class="box"><span class="num">4,600</span></div><div class="box"><span class="num">4,800</span></div><div class="box box--medal"><span class="tag">★ Silver</span><span class="num">5,000</span></div><div class="box"><span class="num">5,200</span></div><div class="box"><span class="num">5,400</span></div><div class="box"><span class="num">5,600</span></div><div class="box"><span class="num">5,800</span></div><div class="box"><span class="num">6,000</span></div><div class="box"><span class="num">6,200</span></div><div class="box"><span class="num">6,400</span></div><div class="box"><span class="num">6,600</span></div><div class="box"><span class="num">6,800</span></div><div class="box"><span class="num">7,000</span></div><div class="box"><span class="num">7,200</span></div><div class="box"><span class="num">7,400</span></div><div class="box box--medal"><span class="tag">★ Gold</span><span class="num">7,600</span></div><div class="box"><span class="num">7,800</span></div><div class="box"><span class="num">8,000</span></div><div class="box"><span class="num">8,200</span></div><div class="box"><span class="num">8,400</span></div><div class="box"><span class="num">8,600</span></div><div class="box"><span class="num">8,800</span></div><div class="box"><span class="num">9,000</span></div><div class="box"><span class="num">9,200</span></div><div class="box"><span class="num">9,400</span></div><div class="box"><span class="num">9,600</span></div><div class="box"><span class="num">9,800</span></div><div class="box box--medal"><span class="tag">★ Finish</span><span class="num">10,000</span></div></div>
 
-    <div class="grid"><div class="grid-row"><div class="row-target">2,000</div><div class="row-boxes" style="grid-template-columns:repeat(10,1fr);"><div class="box box--dense">
-        <span class="box-val">200</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">400</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">600</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">800</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">1,000</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">1,200</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">1,400</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">1,600</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">1,800</span>
-        
-      </div><div class="box box--milestone box--dense">
-        <span class="box-val">2,000</span>
-        <span class="box-star">★</span>
-      </div></div></div><div class="grid-row"><div class="row-target">4,000</div><div class="row-boxes" style="grid-template-columns:repeat(10,1fr);"><div class="box box--dense">
-        <span class="box-val">2,200</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">2,400</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">2,600</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">2,800</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">3,000</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">3,200</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">3,400</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">3,600</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">3,800</span>
-        
-      </div><div class="box box--milestone box--dense">
-        <span class="box-val">4,000</span>
-        <span class="box-star">★</span>
-      </div></div></div><div class="grid-row"><div class="row-target">6,000</div><div class="row-boxes" style="grid-template-columns:repeat(10,1fr);"><div class="box box--dense">
-        <span class="box-val">4,200</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">4,400</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">4,600</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">4,800</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">5,000</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">5,200</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">5,400</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">5,600</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">5,800</span>
-        
-      </div><div class="box box--milestone box--dense">
-        <span class="box-val">6,000</span>
-        <span class="box-star">★</span>
-      </div></div></div><div class="grid-row"><div class="row-target">8,000</div><div class="row-boxes" style="grid-template-columns:repeat(10,1fr);"><div class="box box--dense">
-        <span class="box-val">6,200</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">6,400</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">6,600</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">6,800</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">7,000</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">7,200</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">7,400</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">7,600</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">7,800</span>
-        
-      </div><div class="box box--milestone box--dense">
-        <span class="box-val">8,000</span>
-        <span class="box-star">★</span>
-      </div></div></div><div class="grid-row"><div class="row-target">10,000</div><div class="row-boxes" style="grid-template-columns:repeat(10,1fr);"><div class="box box--dense">
-        <span class="box-val">8,200</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">8,400</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">8,600</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">8,800</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">9,000</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">9,200</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">9,400</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">9,600</span>
-        
-      </div><div class="box box--dense">
-        <span class="box-val">9,800</span>
-        
-      </div><div class="box box--milestone box--dense">
-        <span class="box-val">10,000</span>
-        <span class="box-star">★</span>
-      </div></div></div></div>
+    <p class="types"><b>Mix your shots:</b> wrist, snap, slap and backhand. Aim for about 200 shots a day.</p>
 
-    <div class="types">
-      <span class="lbl">Mix in all four shot types:</span>
-      <span class="pill">Wrist</span><span class="pill">Snap</span><span class="pill">Slap</span><span class="pill">Backhand</span>
-    </div>
+    <div class="weeks"><p><b>Shots each week</b>Goal: 1,429</p><div><span>Week 1</span></div><div><span>Week 2</span></div><div><span>Week 3</span></div><div><span>Week 4</span></div><div><span>Week 5</span></div><div><span>Week 6</span></div><div><span>Week 7</span></div></div>
 
-    <div class="signoff">
-      <div class="signoff-fld">
-        <span class="signoff-label">Coach/Parent Signature</span>
-        <div class="signoff-line"></div>
-      </div>
-      <div class="signoff-fld">
-        <span class="signoff-label">Date Completed</span>
-        <div class="signoff-line"></div>
-      </div>
-      <div class="signoff-fld">
-        <span class="signoff-label">Notes</span>
-        <div class="signoff-line"></div>
-      </div>
-    </div>
-
-    <div class="qrband">
-      <div class="qrbox"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 148"  preserveAspectRatio="xMinYMin meet"><rect width="100%" height="100%" fill="white" cx="0" cy="0"/><path d="M0,0l4,0 0,4 -4,0 0,-4z M4,0l4,0 0,4 -4,0 0,-4z M8,0l4,0 0,4 -4,0 0,-4z M12,0l4,0 0,4 -4,0 0,-4z M16,0l4,0 0,4 -4,0 0,-4z M20,0l4,0 0,4 -4,0 0,-4z M24,0l4,0 0,4 -4,0 0,-4z M32,0l4,0 0,4 -4,0 0,-4z M40,0l4,0 0,4 -4,0 0,-4z M48,0l4,0 0,4 -4,0 0,-4z M52,0l4,0 0,4 -4,0 0,-4z M56,0l4,0 0,4 -4,0 0,-4z M60,0l4,0 0,4 -4,0 0,-4z M64,0l4,0 0,4 -4,0 0,-4z M76,0l4,0 0,4 -4,0 0,-4z M80,0l4,0 0,4 -4,0 0,-4z M84,0l4,0 0,4 -4,0 0,-4z M104,0l4,0 0,4 -4,0 0,-4z M108,0l4,0 0,4 -4,0 0,-4z M112,0l4,0 0,4 -4,0 0,-4z M120,0l4,0 0,4 -4,0 0,-4z M124,0l4,0 0,4 -4,0 0,-4z M128,0l4,0 0,4 -4,0 0,-4z M132,0l4,0 0,4 -4,0 0,-4z M136,0l4,0 0,4 -4,0 0,-4z M140,0l4,0 0,4 -4,0 0,-4z M144,0l4,0 0,4 -4,0 0,-4z M0,4l4,0 0,4 -4,0 0,-4z M24,4l4,0 0,4 -4,0 0,-4z M52,4l4,0 0,4 -4,0 0,-4z M56,4l4,0 0,4 -4,0 0,-4z M76,4l4,0 0,4 -4,0 0,-4z M84,4l4,0 0,4 -4,0 0,-4z M88,4l4,0 0,4 -4,0 0,-4z M92,4l4,0 0,4 -4,0 0,-4z M96,4l4,0 0,4 -4,0 0,-4z M100,4l4,0 0,4 -4,0 0,-4z M104,4l4,0 0,4 -4,0 0,-4z M120,4l4,0 0,4 -4,0 0,-4z M144,4l4,0 0,4 -4,0 0,-4z M0,8l4,0 0,4 -4,0 0,-4z M8,8l4,0 0,4 -4,0 0,-4z M12,8l4,0 0,4 -4,0 0,-4z M16,8l4,0 0,4 -4,0 0,-4z M24,8l4,0 0,4 -4,0 0,-4z M40,8l4,0 0,4 -4,0 0,-4z M44,8l4,0 0,4 -4,0 0,-4z M48,8l4,0 0,4 -4,0 0,-4z M60,8l4,0 0,4 -4,0 0,-4z M68,8l4,0 0,4 -4,0 0,-4z M84,8l4,0 0,4 -4,0 0,-4z M88,8l4,0 0,4 -4,0 0,-4z M96,8l4,0 0,4 -4,0 0,-4z M112,8l4,0 0,4 -4,0 0,-4z M120,8l4,0 0,4 -4,0 0,-4z M128,8l4,0 0,4 -4,0 0,-4z M132,8l4,0 0,4 -4,0 0,-4z M136,8l4,0 0,4 -4,0 0,-4z M144,8l4,0 0,4 -4,0 0,-4z M0,12l4,0 0,4 -4,0 0,-4z M8,12l4,0 0,4 -4,0 0,-4z M12,12l4,0 0,4 -4,0 0,-4z M16,12l4,0 0,4 -4,0 0,-4z M24,12l4,0 0,4 -4,0 0,-4z M32,12l4,0 0,4 -4,0 0,-4z M36,12l4,0 0,4 -4,0 0,-4z M44,12l4,0 0,4 -4,0 0,-4z M64,12l4,0 0,4 -4,0 0,-4z M72,12l4,0 0,4 -4,0 0,-4z M80,12l4,0 0,4 -4,0 0,-4z M100,12l4,0 0,4 -4,0 0,-4z M104,12l4,0 0,4 -4,0 0,-4z M108,12l4,0 0,4 -4,0 0,-4z M112,12l4,0 0,4 -4,0 0,-4z M120,12l4,0 0,4 -4,0 0,-4z M128,12l4,0 0,4 -4,0 0,-4z M132,12l4,0 0,4 -4,0 0,-4z M136,12l4,0 0,4 -4,0 0,-4z M144,12l4,0 0,4 -4,0 0,-4z M0,16l4,0 0,4 -4,0 0,-4z M8,16l4,0 0,4 -4,0 0,-4z M12,16l4,0 0,4 -4,0 0,-4z M16,16l4,0 0,4 -4,0 0,-4z M24,16l4,0 0,4 -4,0 0,-4z M32,16l4,0 0,4 -4,0 0,-4z M44,16l4,0 0,4 -4,0 0,-4z M48,16l4,0 0,4 -4,0 0,-4z M60,16l4,0 0,4 -4,0 0,-4z M64,16l4,0 0,4 -4,0 0,-4z M68,16l4,0 0,4 -4,0 0,-4z M72,16l4,0 0,4 -4,0 0,-4z M92,16l4,0 0,4 -4,0 0,-4z M104,16l4,0 0,4 -4,0 0,-4z M108,16l4,0 0,4 -4,0 0,-4z M112,16l4,0 0,4 -4,0 0,-4z M120,16l4,0 0,4 -4,0 0,-4z M128,16l4,0 0,4 -4,0 0,-4z M132,16l4,0 0,4 -4,0 0,-4z M136,16l4,0 0,4 -4,0 0,-4z M144,16l4,0 0,4 -4,0 0,-4z M0,20l4,0 0,4 -4,0 0,-4z M24,20l4,0 0,4 -4,0 0,-4z M32,20l4,0 0,4 -4,0 0,-4z M36,20l4,0 0,4 -4,0 0,-4z M40,20l4,0 0,4 -4,0 0,-4z M44,20l4,0 0,4 -4,0 0,-4z M56,20l4,0 0,4 -4,0 0,-4z M68,20l4,0 0,4 -4,0 0,-4z M76,20l4,0 0,4 -4,0 0,-4z M100,20l4,0 0,4 -4,0 0,-4z M104,20l4,0 0,4 -4,0 0,-4z M112,20l4,0 0,4 -4,0 0,-4z M120,20l4,0 0,4 -4,0 0,-4z M144,20l4,0 0,4 -4,0 0,-4z M0,24l4,0 0,4 -4,0 0,-4z M4,24l4,0 0,4 -4,0 0,-4z M8,24l4,0 0,4 -4,0 0,-4z M12,24l4,0 0,4 -4,0 0,-4z M16,24l4,0 0,4 -4,0 0,-4z M20,24l4,0 0,4 -4,0 0,-4z M24,24l4,0 0,4 -4,0 0,-4z M32,24l4,0 0,4 -4,0 0,-4z M40,24l4,0 0,4 -4,0 0,-4z M48,24l4,0 0,4 -4,0 0,-4z M56,24l4,0 0,4 -4,0 0,-4z M64,24l4,0 0,4 -4,0 0,-4z M72,24l4,0 0,4 -4,0 0,-4z M80,24l4,0 0,4 -4,0 0,-4z M88,24l4,0 0,4 -4,0 0,-4z M96,24l4,0 0,4 -4,0 0,-4z M104,24l4,0 0,4 -4,0 0,-4z M112,24l4,0 0,4 -4,0 0,-4z M120,24l4,0 0,4 -4,0 0,-4z M124,24l4,0 0,4 -4,0 0,-4z M128,24l4,0 0,4 -4,0 0,-4z M132,24l4,0 0,4 -4,0 0,-4z M136,24l4,0 0,4 -4,0 0,-4z M140,24l4,0 0,4 -4,0 0,-4z M144,24l4,0 0,4 -4,0 0,-4z M32,28l4,0 0,4 -4,0 0,-4z M36,28l4,0 0,4 -4,0 0,-4z M40,28l4,0 0,4 -4,0 0,-4z M56,28l4,0 0,4 -4,0 0,-4z M76,28l4,0 0,4 -4,0 0,-4z M84,28l4,0 0,4 -4,0 0,-4z M92,28l4,0 0,4 -4,0 0,-4z M96,28l4,0 0,4 -4,0 0,-4z M104,28l4,0 0,4 -4,0 0,-4z M112,28l4,0 0,4 -4,0 0,-4z M0,32l4,0 0,4 -4,0 0,-4z M16,32l4,0 0,4 -4,0 0,-4z M24,32l4,0 0,4 -4,0 0,-4z M28,32l4,0 0,4 -4,0 0,-4z M32,32l4,0 0,4 -4,0 0,-4z M36,32l4,0 0,4 -4,0 0,-4z M44,32l4,0 0,4 -4,0 0,-4z M48,32l4,0 0,4 -4,0 0,-4z M56,32l4,0 0,4 -4,0 0,-4z M60,32l4,0 0,4 -4,0 0,-4z M64,32l4,0 0,4 -4,0 0,-4z M76,32l4,0 0,4 -4,0 0,-4z M80,32l4,0 0,4 -4,0 0,-4z M112,32l4,0 0,4 -4,0 0,-4z M116,32l4,0 0,4 -4,0 0,-4z M120,32l4,0 0,4 -4,0 0,-4z M124,32l4,0 0,4 -4,0 0,-4z M128,32l4,0 0,4 -4,0 0,-4z M132,32l4,0 0,4 -4,0 0,-4z M144,32l4,0 0,4 -4,0 0,-4z M4,36l4,0 0,4 -4,0 0,-4z M8,36l4,0 0,4 -4,0 0,-4z M20,36l4,0 0,4 -4,0 0,-4z M36,36l4,0 0,4 -4,0 0,-4z M40,36l4,0 0,4 -4,0 0,-4z M44,36l4,0 0,4 -4,0 0,-4z M56,36l4,0 0,4 -4,0 0,-4z M72,36l4,0 0,4 -4,0 0,-4z M76,36l4,0 0,4 -4,0 0,-4z M88,36l4,0 0,4 -4,0 0,-4z M96,36l4,0 0,4 -4,0 0,-4z M104,36l4,0 0,4 -4,0 0,-4z M108,36l4,0 0,4 -4,0 0,-4z M112,36l4,0 0,4 -4,0 0,-4z M124,36l4,0 0,4 -4,0 0,-4z M128,36l4,0 0,4 -4,0 0,-4z M132,36l4,0 0,4 -4,0 0,-4z M136,36l4,0 0,4 -4,0 0,-4z M140,36l4,0 0,4 -4,0 0,-4z M0,40l4,0 0,4 -4,0 0,-4z M4,40l4,0 0,4 -4,0 0,-4z M12,40l4,0 0,4 -4,0 0,-4z M24,40l4,0 0,4 -4,0 0,-4z M28,40l4,0 0,4 -4,0 0,-4z M32,40l4,0 0,4 -4,0 0,-4z M44,40l4,0 0,4 -4,0 0,-4z M52,40l4,0 0,4 -4,0 0,-4z M60,40l4,0 0,4 -4,0 0,-4z M68,40l4,0 0,4 -4,0 0,-4z M76,40l4,0 0,4 -4,0 0,-4z M92,40l4,0 0,4 -4,0 0,-4z M96,40l4,0 0,4 -4,0 0,-4z M100,40l4,0 0,4 -4,0 0,-4z M104,40l4,0 0,4 -4,0 0,-4z M108,40l4,0 0,4 -4,0 0,-4z M112,40l4,0 0,4 -4,0 0,-4z M116,40l4,0 0,4 -4,0 0,-4z M120,40l4,0 0,4 -4,0 0,-4z M124,40l4,0 0,4 -4,0 0,-4z M128,40l4,0 0,4 -4,0 0,-4z M132,40l4,0 0,4 -4,0 0,-4z M8,44l4,0 0,4 -4,0 0,-4z M12,44l4,0 0,4 -4,0 0,-4z M16,44l4,0 0,4 -4,0 0,-4z M32,44l4,0 0,4 -4,0 0,-4z M36,44l4,0 0,4 -4,0 0,-4z M44,44l4,0 0,4 -4,0 0,-4z M48,44l4,0 0,4 -4,0 0,-4z M52,44l4,0 0,4 -4,0 0,-4z M60,44l4,0 0,4 -4,0 0,-4z M64,44l4,0 0,4 -4,0 0,-4z M68,44l4,0 0,4 -4,0 0,-4z M72,44l4,0 0,4 -4,0 0,-4z M76,44l4,0 0,4 -4,0 0,-4z M80,44l4,0 0,4 -4,0 0,-4z M84,44l4,0 0,4 -4,0 0,-4z M92,44l4,0 0,4 -4,0 0,-4z M104,44l4,0 0,4 -4,0 0,-4z M108,44l4,0 0,4 -4,0 0,-4z M112,44l4,0 0,4 -4,0 0,-4z M116,44l4,0 0,4 -4,0 0,-4z M128,44l4,0 0,4 -4,0 0,-4z M136,44l4,0 0,4 -4,0 0,-4z M140,44l4,0 0,4 -4,0 0,-4z M0,48l4,0 0,4 -4,0 0,-4z M4,48l4,0 0,4 -4,0 0,-4z M8,48l4,0 0,4 -4,0 0,-4z M12,48l4,0 0,4 -4,0 0,-4z M20,48l4,0 0,4 -4,0 0,-4z M24,48l4,0 0,4 -4,0 0,-4z M28,48l4,0 0,4 -4,0 0,-4z M36,48l4,0 0,4 -4,0 0,-4z M48,48l4,0 0,4 -4,0 0,-4z M56,48l4,0 0,4 -4,0 0,-4z M68,48l4,0 0,4 -4,0 0,-4z M84,48l4,0 0,4 -4,0 0,-4z M88,48l4,0 0,4 -4,0 0,-4z M96,48l4,0 0,4 -4,0 0,-4z M112,48l4,0 0,4 -4,0 0,-4z M116,48l4,0 0,4 -4,0 0,-4z M120,48l4,0 0,4 -4,0 0,-4z M124,48l4,0 0,4 -4,0 0,-4z M136,48l4,0 0,4 -4,0 0,-4z M140,48l4,0 0,4 -4,0 0,-4z M144,48l4,0 0,4 -4,0 0,-4z M0,52l4,0 0,4 -4,0 0,-4z M4,52l4,0 0,4 -4,0 0,-4z M12,52l4,0 0,4 -4,0 0,-4z M20,52l4,0 0,4 -4,0 0,-4z M44,52l4,0 0,4 -4,0 0,-4z M60,52l4,0 0,4 -4,0 0,-4z M64,52l4,0 0,4 -4,0 0,-4z M84,52l4,0 0,4 -4,0 0,-4z M92,52l4,0 0,4 -4,0 0,-4z M108,52l4,0 0,4 -4,0 0,-4z M112,52l4,0 0,4 -4,0 0,-4z M128,52l4,0 0,4 -4,0 0,-4z M132,52l4,0 0,4 -4,0 0,-4z M0,56l4,0 0,4 -4,0 0,-4z M8,56l4,0 0,4 -4,0 0,-4z M12,56l4,0 0,4 -4,0 0,-4z M24,56l4,0 0,4 -4,0 0,-4z M28,56l4,0 0,4 -4,0 0,-4z M36,56l4,0 0,4 -4,0 0,-4z M44,56l4,0 0,4 -4,0 0,-4z M48,56l4,0 0,4 -4,0 0,-4z M56,56l4,0 0,4 -4,0 0,-4z M60,56l4,0 0,4 -4,0 0,-4z M68,56l4,0 0,4 -4,0 0,-4z M80,56l4,0 0,4 -4,0 0,-4z M92,56l4,0 0,4 -4,0 0,-4z M100,56l4,0 0,4 -4,0 0,-4z M104,56l4,0 0,4 -4,0 0,-4z M108,56l4,0 0,4 -4,0 0,-4z M124,56l4,0 0,4 -4,0 0,-4z M128,56l4,0 0,4 -4,0 0,-4z M132,56l4,0 0,4 -4,0 0,-4z M136,56l4,0 0,4 -4,0 0,-4z M12,60l4,0 0,4 -4,0 0,-4z M32,60l4,0 0,4 -4,0 0,-4z M40,60l4,0 0,4 -4,0 0,-4z M48,60l4,0 0,4 -4,0 0,-4z M52,60l4,0 0,4 -4,0 0,-4z M56,60l4,0 0,4 -4,0 0,-4z M60,60l4,0 0,4 -4,0 0,-4z M64,60l4,0 0,4 -4,0 0,-4z M68,60l4,0 0,4 -4,0 0,-4z M72,60l4,0 0,4 -4,0 0,-4z M76,60l4,0 0,4 -4,0 0,-4z M80,60l4,0 0,4 -4,0 0,-4z M88,60l4,0 0,4 -4,0 0,-4z M92,60l4,0 0,4 -4,0 0,-4z M96,60l4,0 0,4 -4,0 0,-4z M108,60l4,0 0,4 -4,0 0,-4z M112,60l4,0 0,4 -4,0 0,-4z M116,60l4,0 0,4 -4,0 0,-4z M120,60l4,0 0,4 -4,0 0,-4z M124,60l4,0 0,4 -4,0 0,-4z M128,60l4,0 0,4 -4,0 0,-4z M136,60l4,0 0,4 -4,0 0,-4z M0,64l4,0 0,4 -4,0 0,-4z M4,64l4,0 0,4 -4,0 0,-4z M8,64l4,0 0,4 -4,0 0,-4z M12,64l4,0 0,4 -4,0 0,-4z M16,64l4,0 0,4 -4,0 0,-4z M24,64l4,0 0,4 -4,0 0,-4z M28,64l4,0 0,4 -4,0 0,-4z M36,64l4,0 0,4 -4,0 0,-4z M44,64l4,0 0,4 -4,0 0,-4z M48,64l4,0 0,4 -4,0 0,-4z M72,64l4,0 0,4 -4,0 0,-4z M88,64l4,0 0,4 -4,0 0,-4z M92,64l4,0 0,4 -4,0 0,-4z M96,64l4,0 0,4 -4,0 0,-4z M108,64l4,0 0,4 -4,0 0,-4z M112,64l4,0 0,4 -4,0 0,-4z M116,64l4,0 0,4 -4,0 0,-4z M120,64l4,0 0,4 -4,0 0,-4z M124,64l4,0 0,4 -4,0 0,-4z M132,64l4,0 0,4 -4,0 0,-4z M136,64l4,0 0,4 -4,0 0,-4z M140,64l4,0 0,4 -4,0 0,-4z M144,64l4,0 0,4 -4,0 0,-4z M8,68l4,0 0,4 -4,0 0,-4z M12,68l4,0 0,4 -4,0 0,-4z M20,68l4,0 0,4 -4,0 0,-4z M32,68l4,0 0,4 -4,0 0,-4z M36,68l4,0 0,4 -4,0 0,-4z M48,68l4,0 0,4 -4,0 0,-4z M52,68l4,0 0,4 -4,0 0,-4z M56,68l4,0 0,4 -4,0 0,-4z M64,68l4,0 0,4 -4,0 0,-4z M76,68l4,0 0,4 -4,0 0,-4z M80,68l4,0 0,4 -4,0 0,-4z M100,68l4,0 0,4 -4,0 0,-4z M108,68l4,0 0,4 -4,0 0,-4z M112,68l4,0 0,4 -4,0 0,-4z M116,68l4,0 0,4 -4,0 0,-4z M128,68l4,0 0,4 -4,0 0,-4z M132,68l4,0 0,4 -4,0 0,-4z M140,68l4,0 0,4 -4,0 0,-4z M4,72l4,0 0,4 -4,0 0,-4z M24,72l4,0 0,4 -4,0 0,-4z M28,72l4,0 0,4 -4,0 0,-4z M36,72l4,0 0,4 -4,0 0,-4z M40,72l4,0 0,4 -4,0 0,-4z M44,72l4,0 0,4 -4,0 0,-4z M56,72l4,0 0,4 -4,0 0,-4z M64,72l4,0 0,4 -4,0 0,-4z M80,72l4,0 0,4 -4,0 0,-4z M84,72l4,0 0,4 -4,0 0,-4z M104,72l4,0 0,4 -4,0 0,-4z M108,72l4,0 0,4 -4,0 0,-4z M120,72l4,0 0,4 -4,0 0,-4z M0,76l4,0 0,4 -4,0 0,-4z M16,76l4,0 0,4 -4,0 0,-4z M20,76l4,0 0,4 -4,0 0,-4z M28,76l4,0 0,4 -4,0 0,-4z M32,76l4,0 0,4 -4,0 0,-4z M40,76l4,0 0,4 -4,0 0,-4z M52,76l4,0 0,4 -4,0 0,-4z M68,76l4,0 0,4 -4,0 0,-4z M84,76l4,0 0,4 -4,0 0,-4z M96,76l4,0 0,4 -4,0 0,-4z M108,76l4,0 0,4 -4,0 0,-4z M120,76l4,0 0,4 -4,0 0,-4z M136,76l4,0 0,4 -4,0 0,-4z M140,76l4,0 0,4 -4,0 0,-4z M8,80l4,0 0,4 -4,0 0,-4z M16,80l4,0 0,4 -4,0 0,-4z M24,80l4,0 0,4 -4,0 0,-4z M28,80l4,0 0,4 -4,0 0,-4z M32,80l4,0 0,4 -4,0 0,-4z M36,80l4,0 0,4 -4,0 0,-4z M40,80l4,0 0,4 -4,0 0,-4z M56,80l4,0 0,4 -4,0 0,-4z M60,80l4,0 0,4 -4,0 0,-4z M68,80l4,0 0,4 -4,0 0,-4z M76,80l4,0 0,4 -4,0 0,-4z M80,80l4,0 0,4 -4,0 0,-4z M84,80l4,0 0,4 -4,0 0,-4z M92,80l4,0 0,4 -4,0 0,-4z M96,80l4,0 0,4 -4,0 0,-4z M108,80l4,0 0,4 -4,0 0,-4z M112,80l4,0 0,4 -4,0 0,-4z M116,80l4,0 0,4 -4,0 0,-4z M120,80l4,0 0,4 -4,0 0,-4z M124,80l4,0 0,4 -4,0 0,-4z M136,80l4,0 0,4 -4,0 0,-4z M0,84l4,0 0,4 -4,0 0,-4z M12,84l4,0 0,4 -4,0 0,-4z M16,84l4,0 0,4 -4,0 0,-4z M20,84l4,0 0,4 -4,0 0,-4z M32,84l4,0 0,4 -4,0 0,-4z M48,84l4,0 0,4 -4,0 0,-4z M52,84l4,0 0,4 -4,0 0,-4z M56,84l4,0 0,4 -4,0 0,-4z M60,84l4,0 0,4 -4,0 0,-4z M64,84l4,0 0,4 -4,0 0,-4z M68,84l4,0 0,4 -4,0 0,-4z M80,84l4,0 0,4 -4,0 0,-4z M92,84l4,0 0,4 -4,0 0,-4z M100,84l4,0 0,4 -4,0 0,-4z M104,84l4,0 0,4 -4,0 0,-4z M108,84l4,0 0,4 -4,0 0,-4z M112,84l4,0 0,4 -4,0 0,-4z M124,84l4,0 0,4 -4,0 0,-4z M128,84l4,0 0,4 -4,0 0,-4z M0,88l4,0 0,4 -4,0 0,-4z M4,88l4,0 0,4 -4,0 0,-4z M8,88l4,0 0,4 -4,0 0,-4z M12,88l4,0 0,4 -4,0 0,-4z M24,88l4,0 0,4 -4,0 0,-4z M28,88l4,0 0,4 -4,0 0,-4z M32,88l4,0 0,4 -4,0 0,-4z M40,88l4,0 0,4 -4,0 0,-4z M44,88l4,0 0,4 -4,0 0,-4z M56,88l4,0 0,4 -4,0 0,-4z M60,88l4,0 0,4 -4,0 0,-4z M64,88l4,0 0,4 -4,0 0,-4z M72,88l4,0 0,4 -4,0 0,-4z M80,88l4,0 0,4 -4,0 0,-4z M84,88l4,0 0,4 -4,0 0,-4z M88,88l4,0 0,4 -4,0 0,-4z M92,88l4,0 0,4 -4,0 0,-4z M104,88l4,0 0,4 -4,0 0,-4z M108,88l4,0 0,4 -4,0 0,-4z M116,88l4,0 0,4 -4,0 0,-4z M124,88l4,0 0,4 -4,0 0,-4z M128,88l4,0 0,4 -4,0 0,-4z M132,88l4,0 0,4 -4,0 0,-4z M136,88l4,0 0,4 -4,0 0,-4z M8,92l4,0 0,4 -4,0 0,-4z M20,92l4,0 0,4 -4,0 0,-4z M28,92l4,0 0,4 -4,0 0,-4z M48,92l4,0 0,4 -4,0 0,-4z M60,92l4,0 0,4 -4,0 0,-4z M64,92l4,0 0,4 -4,0 0,-4z M80,92l4,0 0,4 -4,0 0,-4z M84,92l4,0 0,4 -4,0 0,-4z M92,92l4,0 0,4 -4,0 0,-4z M96,92l4,0 0,4 -4,0 0,-4z M108,92l4,0 0,4 -4,0 0,-4z M120,92l4,0 0,4 -4,0 0,-4z M124,92l4,0 0,4 -4,0 0,-4z M128,92l4,0 0,4 -4,0 0,-4z M136,92l4,0 0,4 -4,0 0,-4z M140,92l4,0 0,4 -4,0 0,-4z M0,96l4,0 0,4 -4,0 0,-4z M12,96l4,0 0,4 -4,0 0,-4z M24,96l4,0 0,4 -4,0 0,-4z M28,96l4,0 0,4 -4,0 0,-4z M36,96l4,0 0,4 -4,0 0,-4z M40,96l4,0 0,4 -4,0 0,-4z M56,96l4,0 0,4 -4,0 0,-4z M60,96l4,0 0,4 -4,0 0,-4z M64,96l4,0 0,4 -4,0 0,-4z M80,96l4,0 0,4 -4,0 0,-4z M92,96l4,0 0,4 -4,0 0,-4z M96,96l4,0 0,4 -4,0 0,-4z M104,96l4,0 0,4 -4,0 0,-4z M112,96l4,0 0,4 -4,0 0,-4z M116,96l4,0 0,4 -4,0 0,-4z M120,96l4,0 0,4 -4,0 0,-4z M132,96l4,0 0,4 -4,0 0,-4z M136,96l4,0 0,4 -4,0 0,-4z M140,96l4,0 0,4 -4,0 0,-4z M0,100l4,0 0,4 -4,0 0,-4z M8,100l4,0 0,4 -4,0 0,-4z M20,100l4,0 0,4 -4,0 0,-4z M28,100l4,0 0,4 -4,0 0,-4z M32,100l4,0 0,4 -4,0 0,-4z M36,100l4,0 0,4 -4,0 0,-4z M44,100l4,0 0,4 -4,0 0,-4z M52,100l4,0 0,4 -4,0 0,-4z M56,100l4,0 0,4 -4,0 0,-4z M72,100l4,0 0,4 -4,0 0,-4z M76,100l4,0 0,4 -4,0 0,-4z M84,100l4,0 0,4 -4,0 0,-4z M88,100l4,0 0,4 -4,0 0,-4z M96,100l4,0 0,4 -4,0 0,-4z M100,100l4,0 0,4 -4,0 0,-4z M108,100l4,0 0,4 -4,0 0,-4z M116,100l4,0 0,4 -4,0 0,-4z M124,100l4,0 0,4 -4,0 0,-4z M128,100l4,0 0,4 -4,0 0,-4z M132,100l4,0 0,4 -4,0 0,-4z M8,104l4,0 0,4 -4,0 0,-4z M16,104l4,0 0,4 -4,0 0,-4z M20,104l4,0 0,4 -4,0 0,-4z M24,104l4,0 0,4 -4,0 0,-4z M28,104l4,0 0,4 -4,0 0,-4z M40,104l4,0 0,4 -4,0 0,-4z M56,104l4,0 0,4 -4,0 0,-4z M60,104l4,0 0,4 -4,0 0,-4z M68,104l4,0 0,4 -4,0 0,-4z M72,104l4,0 0,4 -4,0 0,-4z M76,104l4,0 0,4 -4,0 0,-4z M92,104l4,0 0,4 -4,0 0,-4z M96,104l4,0 0,4 -4,0 0,-4z M100,104l4,0 0,4 -4,0 0,-4z M108,104l4,0 0,4 -4,0 0,-4z M116,104l4,0 0,4 -4,0 0,-4z M124,104l4,0 0,4 -4,0 0,-4z M136,104l4,0 0,4 -4,0 0,-4z M8,108l4,0 0,4 -4,0 0,-4z M12,108l4,0 0,4 -4,0 0,-4z M16,108l4,0 0,4 -4,0 0,-4z M36,108l4,0 0,4 -4,0 0,-4z M40,108l4,0 0,4 -4,0 0,-4z M44,108l4,0 0,4 -4,0 0,-4z M48,108l4,0 0,4 -4,0 0,-4z M60,108l4,0 0,4 -4,0 0,-4z M64,108l4,0 0,4 -4,0 0,-4z M68,108l4,0 0,4 -4,0 0,-4z M76,108l4,0 0,4 -4,0 0,-4z M80,108l4,0 0,4 -4,0 0,-4z M84,108l4,0 0,4 -4,0 0,-4z M88,108l4,0 0,4 -4,0 0,-4z M104,108l4,0 0,4 -4,0 0,-4z M112,108l4,0 0,4 -4,0 0,-4z M120,108l4,0 0,4 -4,0 0,-4z M132,108l4,0 0,4 -4,0 0,-4z M136,108l4,0 0,4 -4,0 0,-4z M140,108l4,0 0,4 -4,0 0,-4z M0,112l4,0 0,4 -4,0 0,-4z M4,112l4,0 0,4 -4,0 0,-4z M8,112l4,0 0,4 -4,0 0,-4z M12,112l4,0 0,4 -4,0 0,-4z M16,112l4,0 0,4 -4,0 0,-4z M24,112l4,0 0,4 -4,0 0,-4z M32,112l4,0 0,4 -4,0 0,-4z M36,112l4,0 0,4 -4,0 0,-4z M56,112l4,0 0,4 -4,0 0,-4z M68,112l4,0 0,4 -4,0 0,-4z M72,112l4,0 0,4 -4,0 0,-4z M80,112l4,0 0,4 -4,0 0,-4z M84,112l4,0 0,4 -4,0 0,-4z M88,112l4,0 0,4 -4,0 0,-4z M92,112l4,0 0,4 -4,0 0,-4z M96,112l4,0 0,4 -4,0 0,-4z M112,112l4,0 0,4 -4,0 0,-4z M116,112l4,0 0,4 -4,0 0,-4z M120,112l4,0 0,4 -4,0 0,-4z M124,112l4,0 0,4 -4,0 0,-4z M128,112l4,0 0,4 -4,0 0,-4z M132,112l4,0 0,4 -4,0 0,-4z M136,112l4,0 0,4 -4,0 0,-4z M144,112l4,0 0,4 -4,0 0,-4z M32,116l4,0 0,4 -4,0 0,-4z M36,116l4,0 0,4 -4,0 0,-4z M40,116l4,0 0,4 -4,0 0,-4z M48,116l4,0 0,4 -4,0 0,-4z M52,116l4,0 0,4 -4,0 0,-4z M60,116l4,0 0,4 -4,0 0,-4z M64,116l4,0 0,4 -4,0 0,-4z M84,116l4,0 0,4 -4,0 0,-4z M92,116l4,0 0,4 -4,0 0,-4z M100,116l4,0 0,4 -4,0 0,-4z M104,116l4,0 0,4 -4,0 0,-4z M112,116l4,0 0,4 -4,0 0,-4z M128,116l4,0 0,4 -4,0 0,-4z M0,120l4,0 0,4 -4,0 0,-4z M4,120l4,0 0,4 -4,0 0,-4z M8,120l4,0 0,4 -4,0 0,-4z M12,120l4,0 0,4 -4,0 0,-4z M16,120l4,0 0,4 -4,0 0,-4z M20,120l4,0 0,4 -4,0 0,-4z M24,120l4,0 0,4 -4,0 0,-4z M32,120l4,0 0,4 -4,0 0,-4z M40,120l4,0 0,4 -4,0 0,-4z M44,120l4,0 0,4 -4,0 0,-4z M56,120l4,0 0,4 -4,0 0,-4z M60,120l4,0 0,4 -4,0 0,-4z M68,120l4,0 0,4 -4,0 0,-4z M80,120l4,0 0,4 -4,0 0,-4z M92,120l4,0 0,4 -4,0 0,-4z M96,120l4,0 0,4 -4,0 0,-4z M112,120l4,0 0,4 -4,0 0,-4z M120,120l4,0 0,4 -4,0 0,-4z M128,120l4,0 0,4 -4,0 0,-4z M0,124l4,0 0,4 -4,0 0,-4z M24,124l4,0 0,4 -4,0 0,-4z M36,124l4,0 0,4 -4,0 0,-4z M48,124l4,0 0,4 -4,0 0,-4z M52,124l4,0 0,4 -4,0 0,-4z M56,124l4,0 0,4 -4,0 0,-4z M64,124l4,0 0,4 -4,0 0,-4z M68,124l4,0 0,4 -4,0 0,-4z M72,124l4,0 0,4 -4,0 0,-4z M76,124l4,0 0,4 -4,0 0,-4z M80,124l4,0 0,4 -4,0 0,-4z M88,124l4,0 0,4 -4,0 0,-4z M92,124l4,0 0,4 -4,0 0,-4z M104,124l4,0 0,4 -4,0 0,-4z M112,124l4,0 0,4 -4,0 0,-4z M128,124l4,0 0,4 -4,0 0,-4z M132,124l4,0 0,4 -4,0 0,-4z M136,124l4,0 0,4 -4,0 0,-4z M140,124l4,0 0,4 -4,0 0,-4z M0,128l4,0 0,4 -4,0 0,-4z M8,128l4,0 0,4 -4,0 0,-4z M12,128l4,0 0,4 -4,0 0,-4z M16,128l4,0 0,4 -4,0 0,-4z M24,128l4,0 0,4 -4,0 0,-4z M32,128l4,0 0,4 -4,0 0,-4z M36,128l4,0 0,4 -4,0 0,-4z M56,128l4,0 0,4 -4,0 0,-4z M72,128l4,0 0,4 -4,0 0,-4z M88,128l4,0 0,4 -4,0 0,-4z M96,128l4,0 0,4 -4,0 0,-4z M104,128l4,0 0,4 -4,0 0,-4z M112,128l4,0 0,4 -4,0 0,-4z M116,128l4,0 0,4 -4,0 0,-4z M120,128l4,0 0,4 -4,0 0,-4z M124,128l4,0 0,4 -4,0 0,-4z M128,128l4,0 0,4 -4,0 0,-4z M132,128l4,0 0,4 -4,0 0,-4z M136,128l4,0 0,4 -4,0 0,-4z M140,128l4,0 0,4 -4,0 0,-4z M0,132l4,0 0,4 -4,0 0,-4z M8,132l4,0 0,4 -4,0 0,-4z M12,132l4,0 0,4 -4,0 0,-4z M16,132l4,0 0,4 -4,0 0,-4z M24,132l4,0 0,4 -4,0 0,-4z M52,132l4,0 0,4 -4,0 0,-4z M56,132l4,0 0,4 -4,0 0,-4z M64,132l4,0 0,4 -4,0 0,-4z M68,132l4,0 0,4 -4,0 0,-4z M76,132l4,0 0,4 -4,0 0,-4z M80,132l4,0 0,4 -4,0 0,-4z M92,132l4,0 0,4 -4,0 0,-4z M108,132l4,0 0,4 -4,0 0,-4z M112,132l4,0 0,4 -4,0 0,-4z M116,132l4,0 0,4 -4,0 0,-4z M120,132l4,0 0,4 -4,0 0,-4z M124,132l4,0 0,4 -4,0 0,-4z M132,132l4,0 0,4 -4,0 0,-4z M136,132l4,0 0,4 -4,0 0,-4z M144,132l4,0 0,4 -4,0 0,-4z M0,136l4,0 0,4 -4,0 0,-4z M8,136l4,0 0,4 -4,0 0,-4z M12,136l4,0 0,4 -4,0 0,-4z M16,136l4,0 0,4 -4,0 0,-4z M24,136l4,0 0,4 -4,0 0,-4z M36,136l4,0 0,4 -4,0 0,-4z M40,136l4,0 0,4 -4,0 0,-4z M52,136l4,0 0,4 -4,0 0,-4z M56,136l4,0 0,4 -4,0 0,-4z M64,136l4,0 0,4 -4,0 0,-4z M72,136l4,0 0,4 -4,0 0,-4z M80,136l4,0 0,4 -4,0 0,-4z M88,136l4,0 0,4 -4,0 0,-4z M92,136l4,0 0,4 -4,0 0,-4z M108,136l4,0 0,4 -4,0 0,-4z M116,136l4,0 0,4 -4,0 0,-4z M120,136l4,0 0,4 -4,0 0,-4z M136,136l4,0 0,4 -4,0 0,-4z M0,140l4,0 0,4 -4,0 0,-4z M24,140l4,0 0,4 -4,0 0,-4z M40,140l4,0 0,4 -4,0 0,-4z M44,140l4,0 0,4 -4,0 0,-4z M52,140l4,0 0,4 -4,0 0,-4z M68,140l4,0 0,4 -4,0 0,-4z M72,140l4,0 0,4 -4,0 0,-4z M84,140l4,0 0,4 -4,0 0,-4z M92,140l4,0 0,4 -4,0 0,-4z M108,140l4,0 0,4 -4,0 0,-4z M116,140l4,0 0,4 -4,0 0,-4z M128,140l4,0 0,4 -4,0 0,-4z M132,140l4,0 0,4 -4,0 0,-4z M136,140l4,0 0,4 -4,0 0,-4z M140,140l4,0 0,4 -4,0 0,-4z M0,144l4,0 0,4 -4,0 0,-4z M4,144l4,0 0,4 -4,0 0,-4z M8,144l4,0 0,4 -4,0 0,-4z M12,144l4,0 0,4 -4,0 0,-4z M16,144l4,0 0,4 -4,0 0,-4z M20,144l4,0 0,4 -4,0 0,-4z M24,144l4,0 0,4 -4,0 0,-4z M32,144l4,0 0,4 -4,0 0,-4z M36,144l4,0 0,4 -4,0 0,-4z M40,144l4,0 0,4 -4,0 0,-4z M44,144l4,0 0,4 -4,0 0,-4z M60,144l4,0 0,4 -4,0 0,-4z M68,144l4,0 0,4 -4,0 0,-4z M76,144l4,0 0,4 -4,0 0,-4z M80,144l4,0 0,4 -4,0 0,-4z M84,144l4,0 0,4 -4,0 0,-4z M88,144l4,0 0,4 -4,0 0,-4z M96,144l4,0 0,4 -4,0 0,-4z M108,144l4,0 0,4 -4,0 0,-4z M124,144l4,0 0,4 -4,0 0,-4z M132,144l4,0 0,4 -4,0 0,-4z M136,144l4,0 0,4 -4,0 0,-4z M140,144l4,0 0,4 -4,0 0,-4z M144,144l4,0 0,4 -4,0 0,-4z " stroke="transparent" fill="black"/></svg></div>
+    <div class="foot">
+      <div class="qrbox"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 148"  preserveAspectRatio="xMinYMin meet"><rect width="100%" height="100%" fill="white" cx="0" cy="0"/><path d="M0,0l4,0 0,4 -4,0 0,-4z M4,0l4,0 0,4 -4,0 0,-4z M8,0l4,0 0,4 -4,0 0,-4z M12,0l4,0 0,4 -4,0 0,-4z M16,0l4,0 0,4 -4,0 0,-4z M20,0l4,0 0,4 -4,0 0,-4z M24,0l4,0 0,4 -4,0 0,-4z M40,0l4,0 0,4 -4,0 0,-4z M44,0l4,0 0,4 -4,0 0,-4z M48,0l4,0 0,4 -4,0 0,-4z M52,0l4,0 0,4 -4,0 0,-4z M56,0l4,0 0,4 -4,0 0,-4z M64,0l4,0 0,4 -4,0 0,-4z M80,0l4,0 0,4 -4,0 0,-4z M104,0l4,0 0,4 -4,0 0,-4z M120,0l4,0 0,4 -4,0 0,-4z M124,0l4,0 0,4 -4,0 0,-4z M128,0l4,0 0,4 -4,0 0,-4z M132,0l4,0 0,4 -4,0 0,-4z M136,0l4,0 0,4 -4,0 0,-4z M140,0l4,0 0,4 -4,0 0,-4z M144,0l4,0 0,4 -4,0 0,-4z M0,4l4,0 0,4 -4,0 0,-4z M24,4l4,0 0,4 -4,0 0,-4z M32,4l4,0 0,4 -4,0 0,-4z M36,4l4,0 0,4 -4,0 0,-4z M40,4l4,0 0,4 -4,0 0,-4z M52,4l4,0 0,4 -4,0 0,-4z M56,4l4,0 0,4 -4,0 0,-4z M60,4l4,0 0,4 -4,0 0,-4z M68,4l4,0 0,4 -4,0 0,-4z M84,4l4,0 0,4 -4,0 0,-4z M88,4l4,0 0,4 -4,0 0,-4z M96,4l4,0 0,4 -4,0 0,-4z M120,4l4,0 0,4 -4,0 0,-4z M144,4l4,0 0,4 -4,0 0,-4z M0,8l4,0 0,4 -4,0 0,-4z M8,8l4,0 0,4 -4,0 0,-4z M12,8l4,0 0,4 -4,0 0,-4z M16,8l4,0 0,4 -4,0 0,-4z M24,8l4,0 0,4 -4,0 0,-4z M32,8l4,0 0,4 -4,0 0,-4z M36,8l4,0 0,4 -4,0 0,-4z M56,8l4,0 0,4 -4,0 0,-4z M60,8l4,0 0,4 -4,0 0,-4z M64,8l4,0 0,4 -4,0 0,-4z M80,8l4,0 0,4 -4,0 0,-4z M84,8l4,0 0,4 -4,0 0,-4z M92,8l4,0 0,4 -4,0 0,-4z M108,8l4,0 0,4 -4,0 0,-4z M112,8l4,0 0,4 -4,0 0,-4z M120,8l4,0 0,4 -4,0 0,-4z M128,8l4,0 0,4 -4,0 0,-4z M132,8l4,0 0,4 -4,0 0,-4z M136,8l4,0 0,4 -4,0 0,-4z M144,8l4,0 0,4 -4,0 0,-4z M0,12l4,0 0,4 -4,0 0,-4z M8,12l4,0 0,4 -4,0 0,-4z M12,12l4,0 0,4 -4,0 0,-4z M16,12l4,0 0,4 -4,0 0,-4z M24,12l4,0 0,4 -4,0 0,-4z M32,12l4,0 0,4 -4,0 0,-4z M36,12l4,0 0,4 -4,0 0,-4z M48,12l4,0 0,4 -4,0 0,-4z M52,12l4,0 0,4 -4,0 0,-4z M60,12l4,0 0,4 -4,0 0,-4z M68,12l4,0 0,4 -4,0 0,-4z M80,12l4,0 0,4 -4,0 0,-4z M84,12l4,0 0,4 -4,0 0,-4z M96,12l4,0 0,4 -4,0 0,-4z M100,12l4,0 0,4 -4,0 0,-4z M108,12l4,0 0,4 -4,0 0,-4z M112,12l4,0 0,4 -4,0 0,-4z M120,12l4,0 0,4 -4,0 0,-4z M128,12l4,0 0,4 -4,0 0,-4z M132,12l4,0 0,4 -4,0 0,-4z M136,12l4,0 0,4 -4,0 0,-4z M144,12l4,0 0,4 -4,0 0,-4z M0,16l4,0 0,4 -4,0 0,-4z M8,16l4,0 0,4 -4,0 0,-4z M12,16l4,0 0,4 -4,0 0,-4z M16,16l4,0 0,4 -4,0 0,-4z M24,16l4,0 0,4 -4,0 0,-4z M36,16l4,0 0,4 -4,0 0,-4z M44,16l4,0 0,4 -4,0 0,-4z M72,16l4,0 0,4 -4,0 0,-4z M76,16l4,0 0,4 -4,0 0,-4z M80,16l4,0 0,4 -4,0 0,-4z M84,16l4,0 0,4 -4,0 0,-4z M92,16l4,0 0,4 -4,0 0,-4z M112,16l4,0 0,4 -4,0 0,-4z M120,16l4,0 0,4 -4,0 0,-4z M128,16l4,0 0,4 -4,0 0,-4z M132,16l4,0 0,4 -4,0 0,-4z M136,16l4,0 0,4 -4,0 0,-4z M144,16l4,0 0,4 -4,0 0,-4z M0,20l4,0 0,4 -4,0 0,-4z M24,20l4,0 0,4 -4,0 0,-4z M48,20l4,0 0,4 -4,0 0,-4z M52,20l4,0 0,4 -4,0 0,-4z M60,20l4,0 0,4 -4,0 0,-4z M64,20l4,0 0,4 -4,0 0,-4z M72,20l4,0 0,4 -4,0 0,-4z M84,20l4,0 0,4 -4,0 0,-4z M104,20l4,0 0,4 -4,0 0,-4z M112,20l4,0 0,4 -4,0 0,-4z M120,20l4,0 0,4 -4,0 0,-4z M144,20l4,0 0,4 -4,0 0,-4z M0,24l4,0 0,4 -4,0 0,-4z M4,24l4,0 0,4 -4,0 0,-4z M8,24l4,0 0,4 -4,0 0,-4z M12,24l4,0 0,4 -4,0 0,-4z M16,24l4,0 0,4 -4,0 0,-4z M20,24l4,0 0,4 -4,0 0,-4z M24,24l4,0 0,4 -4,0 0,-4z M32,24l4,0 0,4 -4,0 0,-4z M40,24l4,0 0,4 -4,0 0,-4z M48,24l4,0 0,4 -4,0 0,-4z M56,24l4,0 0,4 -4,0 0,-4z M64,24l4,0 0,4 -4,0 0,-4z M72,24l4,0 0,4 -4,0 0,-4z M80,24l4,0 0,4 -4,0 0,-4z M88,24l4,0 0,4 -4,0 0,-4z M96,24l4,0 0,4 -4,0 0,-4z M104,24l4,0 0,4 -4,0 0,-4z M112,24l4,0 0,4 -4,0 0,-4z M120,24l4,0 0,4 -4,0 0,-4z M124,24l4,0 0,4 -4,0 0,-4z M128,24l4,0 0,4 -4,0 0,-4z M132,24l4,0 0,4 -4,0 0,-4z M136,24l4,0 0,4 -4,0 0,-4z M140,24l4,0 0,4 -4,0 0,-4z M144,24l4,0 0,4 -4,0 0,-4z M32,28l4,0 0,4 -4,0 0,-4z M36,28l4,0 0,4 -4,0 0,-4z M40,28l4,0 0,4 -4,0 0,-4z M44,28l4,0 0,4 -4,0 0,-4z M56,28l4,0 0,4 -4,0 0,-4z M60,28l4,0 0,4 -4,0 0,-4z M88,28l4,0 0,4 -4,0 0,-4z M104,28l4,0 0,4 -4,0 0,-4z M108,28l4,0 0,4 -4,0 0,-4z M0,32l4,0 0,4 -4,0 0,-4z M24,32l4,0 0,4 -4,0 0,-4z M32,32l4,0 0,4 -4,0 0,-4z M36,32l4,0 0,4 -4,0 0,-4z M40,32l4,0 0,4 -4,0 0,-4z M68,32l4,0 0,4 -4,0 0,-4z M72,32l4,0 0,4 -4,0 0,-4z M76,32l4,0 0,4 -4,0 0,-4z M80,32l4,0 0,4 -4,0 0,-4z M88,32l4,0 0,4 -4,0 0,-4z M96,32l4,0 0,4 -4,0 0,-4z M100,32l4,0 0,4 -4,0 0,-4z M104,32l4,0 0,4 -4,0 0,-4z M108,32l4,0 0,4 -4,0 0,-4z M116,32l4,0 0,4 -4,0 0,-4z M120,32l4,0 0,4 -4,0 0,-4z M132,32l4,0 0,4 -4,0 0,-4z M136,32l4,0 0,4 -4,0 0,-4z M140,32l4,0 0,4 -4,0 0,-4z M8,36l4,0 0,4 -4,0 0,-4z M20,36l4,0 0,4 -4,0 0,-4z M40,36l4,0 0,4 -4,0 0,-4z M44,36l4,0 0,4 -4,0 0,-4z M56,36l4,0 0,4 -4,0 0,-4z M76,36l4,0 0,4 -4,0 0,-4z M92,36l4,0 0,4 -4,0 0,-4z M96,36l4,0 0,4 -4,0 0,-4z M100,36l4,0 0,4 -4,0 0,-4z M104,36l4,0 0,4 -4,0 0,-4z M108,36l4,0 0,4 -4,0 0,-4z M128,36l4,0 0,4 -4,0 0,-4z M136,36l4,0 0,4 -4,0 0,-4z M140,36l4,0 0,4 -4,0 0,-4z M4,40l4,0 0,4 -4,0 0,-4z M16,40l4,0 0,4 -4,0 0,-4z M24,40l4,0 0,4 -4,0 0,-4z M28,40l4,0 0,4 -4,0 0,-4z M36,40l4,0 0,4 -4,0 0,-4z M44,40l4,0 0,4 -4,0 0,-4z M52,40l4,0 0,4 -4,0 0,-4z M68,40l4,0 0,4 -4,0 0,-4z M72,40l4,0 0,4 -4,0 0,-4z M88,40l4,0 0,4 -4,0 0,-4z M100,40l4,0 0,4 -4,0 0,-4z M104,40l4,0 0,4 -4,0 0,-4z M108,40l4,0 0,4 -4,0 0,-4z M128,40l4,0 0,4 -4,0 0,-4z M136,40l4,0 0,4 -4,0 0,-4z M140,40l4,0 0,4 -4,0 0,-4z M144,40l4,0 0,4 -4,0 0,-4z M36,44l4,0 0,4 -4,0 0,-4z M48,44l4,0 0,4 -4,0 0,-4z M60,44l4,0 0,4 -4,0 0,-4z M64,44l4,0 0,4 -4,0 0,-4z M76,44l4,0 0,4 -4,0 0,-4z M80,44l4,0 0,4 -4,0 0,-4z M88,44l4,0 0,4 -4,0 0,-4z M92,44l4,0 0,4 -4,0 0,-4z M96,44l4,0 0,4 -4,0 0,-4z M104,44l4,0 0,4 -4,0 0,-4z M112,44l4,0 0,4 -4,0 0,-4z M120,44l4,0 0,4 -4,0 0,-4z M132,44l4,0 0,4 -4,0 0,-4z M144,44l4,0 0,4 -4,0 0,-4z M0,48l4,0 0,4 -4,0 0,-4z M8,48l4,0 0,4 -4,0 0,-4z M12,48l4,0 0,4 -4,0 0,-4z M16,48l4,0 0,4 -4,0 0,-4z M20,48l4,0 0,4 -4,0 0,-4z M24,48l4,0 0,4 -4,0 0,-4z M28,48l4,0 0,4 -4,0 0,-4z M32,48l4,0 0,4 -4,0 0,-4z M36,48l4,0 0,4 -4,0 0,-4z M40,48l4,0 0,4 -4,0 0,-4z M48,48l4,0 0,4 -4,0 0,-4z M56,48l4,0 0,4 -4,0 0,-4z M64,48l4,0 0,4 -4,0 0,-4z M80,48l4,0 0,4 -4,0 0,-4z M96,48l4,0 0,4 -4,0 0,-4z M120,48l4,0 0,4 -4,0 0,-4z M124,48l4,0 0,4 -4,0 0,-4z M132,48l4,0 0,4 -4,0 0,-4z M144,48l4,0 0,4 -4,0 0,-4z M12,52l4,0 0,4 -4,0 0,-4z M20,52l4,0 0,4 -4,0 0,-4z M28,52l4,0 0,4 -4,0 0,-4z M36,52l4,0 0,4 -4,0 0,-4z M48,52l4,0 0,4 -4,0 0,-4z M60,52l4,0 0,4 -4,0 0,-4z M64,52l4,0 0,4 -4,0 0,-4z M72,52l4,0 0,4 -4,0 0,-4z M76,52l4,0 0,4 -4,0 0,-4z M80,52l4,0 0,4 -4,0 0,-4z M92,52l4,0 0,4 -4,0 0,-4z M100,52l4,0 0,4 -4,0 0,-4z M104,52l4,0 0,4 -4,0 0,-4z M108,52l4,0 0,4 -4,0 0,-4z M112,52l4,0 0,4 -4,0 0,-4z M124,52l4,0 0,4 -4,0 0,-4z M132,52l4,0 0,4 -4,0 0,-4z M0,56l4,0 0,4 -4,0 0,-4z M8,56l4,0 0,4 -4,0 0,-4z M12,56l4,0 0,4 -4,0 0,-4z M24,56l4,0 0,4 -4,0 0,-4z M32,56l4,0 0,4 -4,0 0,-4z M56,56l4,0 0,4 -4,0 0,-4z M60,56l4,0 0,4 -4,0 0,-4z M72,56l4,0 0,4 -4,0 0,-4z M80,56l4,0 0,4 -4,0 0,-4z M96,56l4,0 0,4 -4,0 0,-4z M100,56l4,0 0,4 -4,0 0,-4z M104,56l4,0 0,4 -4,0 0,-4z M108,56l4,0 0,4 -4,0 0,-4z M112,56l4,0 0,4 -4,0 0,-4z M116,56l4,0 0,4 -4,0 0,-4z M124,56l4,0 0,4 -4,0 0,-4z M128,56l4,0 0,4 -4,0 0,-4z M132,56l4,0 0,4 -4,0 0,-4z M140,56l4,0 0,4 -4,0 0,-4z M144,56l4,0 0,4 -4,0 0,-4z M0,60l4,0 0,4 -4,0 0,-4z M4,60l4,0 0,4 -4,0 0,-4z M8,60l4,0 0,4 -4,0 0,-4z M12,60l4,0 0,4 -4,0 0,-4z M16,60l4,0 0,4 -4,0 0,-4z M20,60l4,0 0,4 -4,0 0,-4z M40,60l4,0 0,4 -4,0 0,-4z M48,60l4,0 0,4 -4,0 0,-4z M52,60l4,0 0,4 -4,0 0,-4z M56,60l4,0 0,4 -4,0 0,-4z M64,60l4,0 0,4 -4,0 0,-4z M72,60l4,0 0,4 -4,0 0,-4z M76,60l4,0 0,4 -4,0 0,-4z M88,60l4,0 0,4 -4,0 0,-4z M104,60l4,0 0,4 -4,0 0,-4z M112,60l4,0 0,4 -4,0 0,-4z M116,60l4,0 0,4 -4,0 0,-4z M124,60l4,0 0,4 -4,0 0,-4z M132,60l4,0 0,4 -4,0 0,-4z M136,60l4,0 0,4 -4,0 0,-4z M140,60l4,0 0,4 -4,0 0,-4z M144,60l4,0 0,4 -4,0 0,-4z M12,64l4,0 0,4 -4,0 0,-4z M16,64l4,0 0,4 -4,0 0,-4z M24,64l4,0 0,4 -4,0 0,-4z M32,64l4,0 0,4 -4,0 0,-4z M40,64l4,0 0,4 -4,0 0,-4z M48,64l4,0 0,4 -4,0 0,-4z M52,64l4,0 0,4 -4,0 0,-4z M56,64l4,0 0,4 -4,0 0,-4z M64,64l4,0 0,4 -4,0 0,-4z M68,64l4,0 0,4 -4,0 0,-4z M76,64l4,0 0,4 -4,0 0,-4z M88,64l4,0 0,4 -4,0 0,-4z M92,64l4,0 0,4 -4,0 0,-4z M96,64l4,0 0,4 -4,0 0,-4z M100,64l4,0 0,4 -4,0 0,-4z M104,64l4,0 0,4 -4,0 0,-4z M120,64l4,0 0,4 -4,0 0,-4z M124,64l4,0 0,4 -4,0 0,-4z M128,64l4,0 0,4 -4,0 0,-4z M136,64l4,0 0,4 -4,0 0,-4z M140,64l4,0 0,4 -4,0 0,-4z M0,68l4,0 0,4 -4,0 0,-4z M8,68l4,0 0,4 -4,0 0,-4z M12,68l4,0 0,4 -4,0 0,-4z M16,68l4,0 0,4 -4,0 0,-4z M28,68l4,0 0,4 -4,0 0,-4z M32,68l4,0 0,4 -4,0 0,-4z M36,68l4,0 0,4 -4,0 0,-4z M40,68l4,0 0,4 -4,0 0,-4z M44,68l4,0 0,4 -4,0 0,-4z M56,68l4,0 0,4 -4,0 0,-4z M68,68l4,0 0,4 -4,0 0,-4z M72,68l4,0 0,4 -4,0 0,-4z M76,68l4,0 0,4 -4,0 0,-4z M80,68l4,0 0,4 -4,0 0,-4z M92,68l4,0 0,4 -4,0 0,-4z M108,68l4,0 0,4 -4,0 0,-4z M112,68l4,0 0,4 -4,0 0,-4z M116,68l4,0 0,4 -4,0 0,-4z M124,68l4,0 0,4 -4,0 0,-4z M132,68l4,0 0,4 -4,0 0,-4z M136,68l4,0 0,4 -4,0 0,-4z M140,68l4,0 0,4 -4,0 0,-4z M0,72l4,0 0,4 -4,0 0,-4z M24,72l4,0 0,4 -4,0 0,-4z M32,72l4,0 0,4 -4,0 0,-4z M48,72l4,0 0,4 -4,0 0,-4z M60,72l4,0 0,4 -4,0 0,-4z M72,72l4,0 0,4 -4,0 0,-4z M76,72l4,0 0,4 -4,0 0,-4z M84,72l4,0 0,4 -4,0 0,-4z M92,72l4,0 0,4 -4,0 0,-4z M96,72l4,0 0,4 -4,0 0,-4z M100,72l4,0 0,4 -4,0 0,-4z M108,72l4,0 0,4 -4,0 0,-4z M128,72l4,0 0,4 -4,0 0,-4z M144,72l4,0 0,4 -4,0 0,-4z M0,76l4,0 0,4 -4,0 0,-4z M8,76l4,0 0,4 -4,0 0,-4z M16,76l4,0 0,4 -4,0 0,-4z M20,76l4,0 0,4 -4,0 0,-4z M32,76l4,0 0,4 -4,0 0,-4z M40,76l4,0 0,4 -4,0 0,-4z M48,76l4,0 0,4 -4,0 0,-4z M52,76l4,0 0,4 -4,0 0,-4z M56,76l4,0 0,4 -4,0 0,-4z M88,76l4,0 0,4 -4,0 0,-4z M96,76l4,0 0,4 -4,0 0,-4z M116,76l4,0 0,4 -4,0 0,-4z M124,76l4,0 0,4 -4,0 0,-4z M132,76l4,0 0,4 -4,0 0,-4z M144,76l4,0 0,4 -4,0 0,-4z M0,80l4,0 0,4 -4,0 0,-4z M12,80l4,0 0,4 -4,0 0,-4z M24,80l4,0 0,4 -4,0 0,-4z M28,80l4,0 0,4 -4,0 0,-4z M32,80l4,0 0,4 -4,0 0,-4z M60,80l4,0 0,4 -4,0 0,-4z M68,80l4,0 0,4 -4,0 0,-4z M76,80l4,0 0,4 -4,0 0,-4z M96,80l4,0 0,4 -4,0 0,-4z M100,80l4,0 0,4 -4,0 0,-4z M104,80l4,0 0,4 -4,0 0,-4z M108,80l4,0 0,4 -4,0 0,-4z M112,80l4,0 0,4 -4,0 0,-4z M116,80l4,0 0,4 -4,0 0,-4z M120,80l4,0 0,4 -4,0 0,-4z M128,80l4,0 0,4 -4,0 0,-4z M136,80l4,0 0,4 -4,0 0,-4z M0,84l4,0 0,4 -4,0 0,-4z M4,84l4,0 0,4 -4,0 0,-4z M12,84l4,0 0,4 -4,0 0,-4z M20,84l4,0 0,4 -4,0 0,-4z M32,84l4,0 0,4 -4,0 0,-4z M36,84l4,0 0,4 -4,0 0,-4z M40,84l4,0 0,4 -4,0 0,-4z M52,84l4,0 0,4 -4,0 0,-4z M60,84l4,0 0,4 -4,0 0,-4z M68,84l4,0 0,4 -4,0 0,-4z M72,84l4,0 0,4 -4,0 0,-4z M76,84l4,0 0,4 -4,0 0,-4z M80,84l4,0 0,4 -4,0 0,-4z M88,84l4,0 0,4 -4,0 0,-4z M92,84l4,0 0,4 -4,0 0,-4z M104,84l4,0 0,4 -4,0 0,-4z M108,84l4,0 0,4 -4,0 0,-4z M128,84l4,0 0,4 -4,0 0,-4z M136,84l4,0 0,4 -4,0 0,-4z M24,88l4,0 0,4 -4,0 0,-4z M36,88l4,0 0,4 -4,0 0,-4z M44,88l4,0 0,4 -4,0 0,-4z M52,88l4,0 0,4 -4,0 0,-4z M56,88l4,0 0,4 -4,0 0,-4z M60,88l4,0 0,4 -4,0 0,-4z M64,88l4,0 0,4 -4,0 0,-4z M68,88l4,0 0,4 -4,0 0,-4z M72,88l4,0 0,4 -4,0 0,-4z M80,88l4,0 0,4 -4,0 0,-4z M96,88l4,0 0,4 -4,0 0,-4z M100,88l4,0 0,4 -4,0 0,-4z M104,88l4,0 0,4 -4,0 0,-4z M108,88l4,0 0,4 -4,0 0,-4z M112,88l4,0 0,4 -4,0 0,-4z M116,88l4,0 0,4 -4,0 0,-4z M124,88l4,0 0,4 -4,0 0,-4z M128,88l4,0 0,4 -4,0 0,-4z M132,88l4,0 0,4 -4,0 0,-4z M144,88l4,0 0,4 -4,0 0,-4z M28,92l4,0 0,4 -4,0 0,-4z M32,92l4,0 0,4 -4,0 0,-4z M44,92l4,0 0,4 -4,0 0,-4z M56,92l4,0 0,4 -4,0 0,-4z M60,92l4,0 0,4 -4,0 0,-4z M80,92l4,0 0,4 -4,0 0,-4z M88,92l4,0 0,4 -4,0 0,-4z M104,92l4,0 0,4 -4,0 0,-4z M112,92l4,0 0,4 -4,0 0,-4z M116,92l4,0 0,4 -4,0 0,-4z M124,92l4,0 0,4 -4,0 0,-4z M128,92l4,0 0,4 -4,0 0,-4z M132,92l4,0 0,4 -4,0 0,-4z M144,92l4,0 0,4 -4,0 0,-4z M0,96l4,0 0,4 -4,0 0,-4z M4,96l4,0 0,4 -4,0 0,-4z M12,96l4,0 0,4 -4,0 0,-4z M16,96l4,0 0,4 -4,0 0,-4z M24,96l4,0 0,4 -4,0 0,-4z M28,96l4,0 0,4 -4,0 0,-4z M32,96l4,0 0,4 -4,0 0,-4z M36,96l4,0 0,4 -4,0 0,-4z M40,96l4,0 0,4 -4,0 0,-4z M44,96l4,0 0,4 -4,0 0,-4z M48,96l4,0 0,4 -4,0 0,-4z M56,96l4,0 0,4 -4,0 0,-4z M60,96l4,0 0,4 -4,0 0,-4z M64,96l4,0 0,4 -4,0 0,-4z M68,96l4,0 0,4 -4,0 0,-4z M72,96l4,0 0,4 -4,0 0,-4z M80,96l4,0 0,4 -4,0 0,-4z M88,96l4,0 0,4 -4,0 0,-4z M108,96l4,0 0,4 -4,0 0,-4z M112,96l4,0 0,4 -4,0 0,-4z M120,96l4,0 0,4 -4,0 0,-4z M124,96l4,0 0,4 -4,0 0,-4z M144,96l4,0 0,4 -4,0 0,-4z M0,100l4,0 0,4 -4,0 0,-4z M8,100l4,0 0,4 -4,0 0,-4z M12,100l4,0 0,4 -4,0 0,-4z M16,100l4,0 0,4 -4,0 0,-4z M28,100l4,0 0,4 -4,0 0,-4z M32,100l4,0 0,4 -4,0 0,-4z M36,100l4,0 0,4 -4,0 0,-4z M40,100l4,0 0,4 -4,0 0,-4z M56,100l4,0 0,4 -4,0 0,-4z M64,100l4,0 0,4 -4,0 0,-4z M72,100l4,0 0,4 -4,0 0,-4z M76,100l4,0 0,4 -4,0 0,-4z M80,100l4,0 0,4 -4,0 0,-4z M84,100l4,0 0,4 -4,0 0,-4z M88,100l4,0 0,4 -4,0 0,-4z M92,100l4,0 0,4 -4,0 0,-4z M96,100l4,0 0,4 -4,0 0,-4z M108,100l4,0 0,4 -4,0 0,-4z M112,100l4,0 0,4 -4,0 0,-4z M124,100l4,0 0,4 -4,0 0,-4z M132,100l4,0 0,4 -4,0 0,-4z M0,104l4,0 0,4 -4,0 0,-4z M8,104l4,0 0,4 -4,0 0,-4z M12,104l4,0 0,4 -4,0 0,-4z M24,104l4,0 0,4 -4,0 0,-4z M28,104l4,0 0,4 -4,0 0,-4z M32,104l4,0 0,4 -4,0 0,-4z M36,104l4,0 0,4 -4,0 0,-4z M40,104l4,0 0,4 -4,0 0,-4z M44,104l4,0 0,4 -4,0 0,-4z M52,104l4,0 0,4 -4,0 0,-4z M56,104l4,0 0,4 -4,0 0,-4z M88,104l4,0 0,4 -4,0 0,-4z M100,104l4,0 0,4 -4,0 0,-4z M108,104l4,0 0,4 -4,0 0,-4z M120,104l4,0 0,4 -4,0 0,-4z M140,104l4,0 0,4 -4,0 0,-4z M144,104l4,0 0,4 -4,0 0,-4z M0,108l4,0 0,4 -4,0 0,-4z M8,108l4,0 0,4 -4,0 0,-4z M16,108l4,0 0,4 -4,0 0,-4z M32,108l4,0 0,4 -4,0 0,-4z M40,108l4,0 0,4 -4,0 0,-4z M44,108l4,0 0,4 -4,0 0,-4z M52,108l4,0 0,4 -4,0 0,-4z M60,108l4,0 0,4 -4,0 0,-4z M76,108l4,0 0,4 -4,0 0,-4z M80,108l4,0 0,4 -4,0 0,-4z M88,108l4,0 0,4 -4,0 0,-4z M96,108l4,0 0,4 -4,0 0,-4z M112,108l4,0 0,4 -4,0 0,-4z M116,108l4,0 0,4 -4,0 0,-4z M124,108l4,0 0,4 -4,0 0,-4z M128,108l4,0 0,4 -4,0 0,-4z M132,108l4,0 0,4 -4,0 0,-4z M136,108l4,0 0,4 -4,0 0,-4z M140,108l4,0 0,4 -4,0 0,-4z M0,112l4,0 0,4 -4,0 0,-4z M12,112l4,0 0,4 -4,0 0,-4z M24,112l4,0 0,4 -4,0 0,-4z M28,112l4,0 0,4 -4,0 0,-4z M32,112l4,0 0,4 -4,0 0,-4z M40,112l4,0 0,4 -4,0 0,-4z M48,112l4,0 0,4 -4,0 0,-4z M64,112l4,0 0,4 -4,0 0,-4z M68,112l4,0 0,4 -4,0 0,-4z M88,112l4,0 0,4 -4,0 0,-4z M96,112l4,0 0,4 -4,0 0,-4z M100,112l4,0 0,4 -4,0 0,-4z M104,112l4,0 0,4 -4,0 0,-4z M112,112l4,0 0,4 -4,0 0,-4z M116,112l4,0 0,4 -4,0 0,-4z M120,112l4,0 0,4 -4,0 0,-4z M124,112l4,0 0,4 -4,0 0,-4z M128,112l4,0 0,4 -4,0 0,-4z M132,112l4,0 0,4 -4,0 0,-4z M136,112l4,0 0,4 -4,0 0,-4z M140,112l4,0 0,4 -4,0 0,-4z M32,116l4,0 0,4 -4,0 0,-4z M48,116l4,0 0,4 -4,0 0,-4z M52,116l4,0 0,4 -4,0 0,-4z M60,116l4,0 0,4 -4,0 0,-4z M64,116l4,0 0,4 -4,0 0,-4z M68,116l4,0 0,4 -4,0 0,-4z M76,116l4,0 0,4 -4,0 0,-4z M80,116l4,0 0,4 -4,0 0,-4z M84,116l4,0 0,4 -4,0 0,-4z M92,116l4,0 0,4 -4,0 0,-4z M112,116l4,0 0,4 -4,0 0,-4z M128,116l4,0 0,4 -4,0 0,-4z M140,116l4,0 0,4 -4,0 0,-4z M0,120l4,0 0,4 -4,0 0,-4z M4,120l4,0 0,4 -4,0 0,-4z M8,120l4,0 0,4 -4,0 0,-4z M12,120l4,0 0,4 -4,0 0,-4z M16,120l4,0 0,4 -4,0 0,-4z M20,120l4,0 0,4 -4,0 0,-4z M24,120l4,0 0,4 -4,0 0,-4z M36,120l4,0 0,4 -4,0 0,-4z M40,120l4,0 0,4 -4,0 0,-4z M44,120l4,0 0,4 -4,0 0,-4z M48,120l4,0 0,4 -4,0 0,-4z M60,120l4,0 0,4 -4,0 0,-4z M76,120l4,0 0,4 -4,0 0,-4z M84,120l4,0 0,4 -4,0 0,-4z M92,120l4,0 0,4 -4,0 0,-4z M100,120l4,0 0,4 -4,0 0,-4z M112,120l4,0 0,4 -4,0 0,-4z M120,120l4,0 0,4 -4,0 0,-4z M128,120l4,0 0,4 -4,0 0,-4z M144,120l4,0 0,4 -4,0 0,-4z M0,124l4,0 0,4 -4,0 0,-4z M24,124l4,0 0,4 -4,0 0,-4z M52,124l4,0 0,4 -4,0 0,-4z M64,124l4,0 0,4 -4,0 0,-4z M68,124l4,0 0,4 -4,0 0,-4z M72,124l4,0 0,4 -4,0 0,-4z M76,124l4,0 0,4 -4,0 0,-4z M80,124l4,0 0,4 -4,0 0,-4z M88,124l4,0 0,4 -4,0 0,-4z M96,124l4,0 0,4 -4,0 0,-4z M104,124l4,0 0,4 -4,0 0,-4z M108,124l4,0 0,4 -4,0 0,-4z M112,124l4,0 0,4 -4,0 0,-4z M128,124l4,0 0,4 -4,0 0,-4z M140,124l4,0 0,4 -4,0 0,-4z M0,128l4,0 0,4 -4,0 0,-4z M8,128l4,0 0,4 -4,0 0,-4z M12,128l4,0 0,4 -4,0 0,-4z M16,128l4,0 0,4 -4,0 0,-4z M24,128l4,0 0,4 -4,0 0,-4z M44,128l4,0 0,4 -4,0 0,-4z M52,128l4,0 0,4 -4,0 0,-4z M64,128l4,0 0,4 -4,0 0,-4z M76,128l4,0 0,4 -4,0 0,-4z M80,128l4,0 0,4 -4,0 0,-4z M88,128l4,0 0,4 -4,0 0,-4z M100,128l4,0 0,4 -4,0 0,-4z M108,128l4,0 0,4 -4,0 0,-4z M112,128l4,0 0,4 -4,0 0,-4z M116,128l4,0 0,4 -4,0 0,-4z M120,128l4,0 0,4 -4,0 0,-4z M124,128l4,0 0,4 -4,0 0,-4z M128,128l4,0 0,4 -4,0 0,-4z M136,128l4,0 0,4 -4,0 0,-4z M140,128l4,0 0,4 -4,0 0,-4z M0,132l4,0 0,4 -4,0 0,-4z M8,132l4,0 0,4 -4,0 0,-4z M12,132l4,0 0,4 -4,0 0,-4z M16,132l4,0 0,4 -4,0 0,-4z M24,132l4,0 0,4 -4,0 0,-4z M44,132l4,0 0,4 -4,0 0,-4z M48,132l4,0 0,4 -4,0 0,-4z M52,132l4,0 0,4 -4,0 0,-4z M64,132l4,0 0,4 -4,0 0,-4z M68,132l4,0 0,4 -4,0 0,-4z M72,132l4,0 0,4 -4,0 0,-4z M76,132l4,0 0,4 -4,0 0,-4z M92,132l4,0 0,4 -4,0 0,-4z M96,132l4,0 0,4 -4,0 0,-4z M100,132l4,0 0,4 -4,0 0,-4z M108,132l4,0 0,4 -4,0 0,-4z M116,132l4,0 0,4 -4,0 0,-4z M120,132l4,0 0,4 -4,0 0,-4z M132,132l4,0 0,4 -4,0 0,-4z M144,132l4,0 0,4 -4,0 0,-4z M0,136l4,0 0,4 -4,0 0,-4z M8,136l4,0 0,4 -4,0 0,-4z M12,136l4,0 0,4 -4,0 0,-4z M16,136l4,0 0,4 -4,0 0,-4z M24,136l4,0 0,4 -4,0 0,-4z M36,136l4,0 0,4 -4,0 0,-4z M60,136l4,0 0,4 -4,0 0,-4z M64,136l4,0 0,4 -4,0 0,-4z M72,136l4,0 0,4 -4,0 0,-4z M108,136l4,0 0,4 -4,0 0,-4z M112,136l4,0 0,4 -4,0 0,-4z M132,136l4,0 0,4 -4,0 0,-4z M136,136l4,0 0,4 -4,0 0,-4z M140,136l4,0 0,4 -4,0 0,-4z M144,136l4,0 0,4 -4,0 0,-4z M0,140l4,0 0,4 -4,0 0,-4z M24,140l4,0 0,4 -4,0 0,-4z M40,140l4,0 0,4 -4,0 0,-4z M88,140l4,0 0,4 -4,0 0,-4z M112,140l4,0 0,4 -4,0 0,-4z M120,140l4,0 0,4 -4,0 0,-4z M128,140l4,0 0,4 -4,0 0,-4z M132,140l4,0 0,4 -4,0 0,-4z M144,140l4,0 0,4 -4,0 0,-4z M0,144l4,0 0,4 -4,0 0,-4z M4,144l4,0 0,4 -4,0 0,-4z M8,144l4,0 0,4 -4,0 0,-4z M12,144l4,0 0,4 -4,0 0,-4z M16,144l4,0 0,4 -4,0 0,-4z M20,144l4,0 0,4 -4,0 0,-4z M24,144l4,0 0,4 -4,0 0,-4z M32,144l4,0 0,4 -4,0 0,-4z M40,144l4,0 0,4 -4,0 0,-4z M48,144l4,0 0,4 -4,0 0,-4z M52,144l4,0 0,4 -4,0 0,-4z M60,144l4,0 0,4 -4,0 0,-4z M64,144l4,0 0,4 -4,0 0,-4z M72,144l4,0 0,4 -4,0 0,-4z M76,144l4,0 0,4 -4,0 0,-4z M80,144l4,0 0,4 -4,0 0,-4z M96,144l4,0 0,4 -4,0 0,-4z M112,144l4,0 0,4 -4,0 0,-4z M124,144l4,0 0,4 -4,0 0,-4z M144,144l4,0 0,4 -4,0 0,-4z " stroke="transparent" fill="black"/></svg></div>
       <div class="qrtxt">
-        <h3>Scan, sign in with Google, and keep going online — free, no app to install</h3>
-        <div class="benefits">
-          <div>✓ Track every shot type</div><div>✓ Run multiple challenges</div>
-          <div>✓ Keep your streak alive</div><div>✓ Team &amp; association leaderboards</div>
-          <div>✓ Challenge other players</div><div>✓ Share your progress instantly</div>
-        </div>
-        <div class="brand">HockeyShotChallenge.com</div>
+        <h3>Scan to count on your phone</h3>
+        <p>Free. No app and no sign-up to start.</p>
+        <p class="footbar">HockeyShotChallenge.com</p>
       </div>
+      <div class="signoff"><b>I finished!</b><div>Date</div><div>Coach or parent</div></div>
     </div>
-
-    <div class="footbar">HockeyShotChallenge.com — free printable shot tracker. Print it, stick it on the fridge, or track it live online.</div>
-  </div>
-
-  <div class="actions">
-    <button class="btn btn--print" onclick="window.print()">Print this sheet</button>
-    <button class="btn btn--share" id="share-sheet" type="button">Share this sheet</button>
-    <a class="btn btn--live" href="https://hockeyshotchallenge.com/start?challenge=10k&src=print10k">Track it live instead →</a>
-  </div>
+  </main>
+  <script>
+    // Fit the page to narrow screens.
+    (function () {
+      function fit() { document.documentElement.style.setProperty('--fit', Math.min(1, (document.documentElement.clientWidth - 20) / 816).toFixed(4)); }
+      fit(); window.addEventListener('resize', fit);
+    })();
+  </script>
   <script>
     // Auto-print only when explicitly asked (?print=1), which is what the app's
     // own "get the printable" links pass. These pages are in the sitemap, so a
     // visitor arriving from search must get a readable page — not an immediate
     // print dialog.
-    if (new URLSearchParams(location.search).get('print') === '1') window.print();
+    // Wait for the fonts first (3 seconds at most), or the sheet prints in a fallback font.
+    if (new URLSearchParams(location.search).get('print') === '1') window.addEventListener('load', function () {
+      var ready = document.fonts ? document.fonts.ready : Promise.resolve();
+      Promise.race([ready, new Promise(function (r) { setTimeout(r, 3000); })]).then(function () { window.print(); });
+    });
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-6NMNS8TQFK"></script>
   <script>
@@ -376,7 +160,7 @@
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
       gtag('js', new Date());
-      gtag('config', 'G-6NMNS8TQFK', { anonymize_ip: true });
+      gtag('config', 'G-6NMNS8TQFK', { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
       var q = new URLSearchParams(location.search);
       var m = location.pathname.match(/^\/clubs\/([^/]+)\//);
       var props = { challenge_id: '10k', club: m ? m[1] : null, src: q.get('src') || 'direct' };
@@ -385,12 +169,14 @@
       function track(name) {
         try { gtag('event', name, props); } catch (e) {}
         try {
-          var body = JSON.stringify({ api_key: 'phc_0s8eEfCPEjJEIHZkRGNwXzNNZGI1OWUzYjUzZjE0MzgzMzJhMWQ1YzJjYmU4YWZhOQ', event: name, distinct_id: did, properties: Object.assign({ $process_person_profile: false }, props) });
+          var body = JSON.stringify({ api_key: 'phc_zSRXrRyFXThYjywd3zTY4V9mHYvfH5SVG7FnrZvW3FqP', event: name, distinct_id: did, properties: Object.assign({ $process_person_profile: false }, props) });
           navigator.sendBeacon('https://us.i.posthog.com/capture/', new Blob([body], { type: 'text/plain' }));
         } catch (e) {}
       }
       track('tracker_sheet_viewed');
       window.addEventListener('beforeprint', function () { track('tracker_printed'); });
+      var online = document.getElementById('count-online');
+      if (online) online.addEventListener('click', function () { track('track_live_clicked'); });
       // Share: native share sheet on phones, copy-link elsewhere. The link is
       // this exact page (so a club-branded sheet keeps its club name), with
       // src=share so we can see how much traffic sharing brings back.

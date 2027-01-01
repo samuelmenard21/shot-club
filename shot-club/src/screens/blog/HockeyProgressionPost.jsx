@@ -48,7 +48,7 @@ export default function HockeyProgressionPost() {
     <div className="post-wrap">
       <nav className="post-nav">
         <button className="post-back" onClick={() => nav('/blog')}>← All guides</button>
-        <button className="post-nav-cta" onClick={() => nav('/challenges/2_5k')}>Try Pro Challenge →</button>
+        <button className="post-nav-cta" onClick={() => nav('/hockey-shot-counter/?challenge=2_5k&src=blog')}>Try Pro Challenge →</button>
       </nav>
 
       <article className="post-article">
@@ -127,7 +127,7 @@ export default function HockeyProgressionPost() {
 
           <div className="post-cta-block">
             <p>Ready to start your 5-week progression?</p>
-            <button className="post-cta" onClick={() => nav('/challenges/1k')}>Start the Rookie Challenge →</button>
+            <button className="post-cta" onClick={() => nav('/hockey-shot-counter/?challenge=1k&src=blog')}>Start the Rookie Challenge →</button>
             <p className="post-cta-hint">Track your progress week by week. Watch your accuracy climb.</p>
           </div>
         </div>

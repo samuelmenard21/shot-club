@@ -2,7 +2,9 @@ import { useState, useEffect, useRef } from 'react'
 import { logShots, getStats, setLifetimeShots, logStickhandlingSession, getStickhandlingCount } from '../lib/shots'
 import { setPlayerChallenge } from '../lib/challenges'
 import { useNotifications } from '../hooks/useNotifications'
-import { CHALLENGE_LIST, getSpec, milestonesFor, boxCount } from '../lib/challengeSpecs'
+import { CHALLENGE_LIST, getSpec, milestonesFor } from '../lib/challengeSpecs'
+import { track } from '../lib/analytics'
+import ShotGrid from './ShotGrid'
 import ConnectClubPrompt from './ConnectClubPrompt'
 
 // The digital version of the printed sheet.
@@ -11,7 +13,7 @@ import ConnectClubPrompt from './ConnectClubPrompt'
 // boxes here just like it would with a marker on paper. Box geometry always
 // comes from lib/challengeSpecs, so this can never drift from the printable.
 //
-// Logging is session-based, matching the paper mental model: +1/+5 per shot
+// Logging is session-based, matching the paper mental model: +1/+5/+10 per shot
 // type accumulate locally, "Log session" commits them all at once — nothing
 // touches the real total until that tap, same as nothing's true on paper
 // until you actually color the box in.
@@ -23,7 +25,6 @@ const SHOT_TYPES = [
   { name: 'Backhand', emoji: '🔄' },
 ]
 const EMPTY_SESSION = { Wrist: 0, Snap: 0, Slap: 0, Backhand: 0 }
-const GRID_ROWS = 5 // fixed row count — matches the printable, whatever the tier
 
 export default function TrackerGrid({ player, playerChallenge, playerChallengeProgress, onShotLogged, onClubConnected }) {
   const { toast } = useNotifications()
@@ -65,16 +66,10 @@ export default function TrackerGrid({ player, playerChallenge, playerChallengePr
   const currentShots = playerChallengeProgress.current_shots || 0
   const total = spec.total
   const step = spec.step
-  const boxes = boxCount(spec)
-  const cols = boxes / GRID_ROWS
   const milestones = milestonesFor(spec)
-  const filledBoxes = Math.min(boxes, Math.floor(currentShots / step))
   const progressPct = Math.min(100, (currentShots / total) * 100)
-  const shotsIntoNextBox = currentShots % step
   const sessionTotal = SHOT_TYPES.reduce((s, t) => s + session[t.name], 0)
   const stickDots = stickCount > 0 && stickCount % 10 === 0 ? 10 : stickCount % 10
-
-  const medalAtBox = (boxNum) => milestones.find((m) => m.box === boxNum)
 
   const bump = (name, amt) =>
     setSession((s) => ({ ...s, [name]: Math.max(0, s[name] + amt) }))
@@ -86,6 +81,7 @@ export default function TrackerGrid({ player, playerChallenge, playerChallengePr
       // Switching tiers changes the goal, not the player's progress — a kid
       // previewing a bigger challenge doesn't lose what they've already shot.
       await setPlayerChallenge(player.id, newId, getSpec(newId).total)
+      track('challenge_picked', { challenge_id: newId, location: 'dashboard' })
       onShotLogged?.()
     } catch (e) {
       console.error('Failed to switch challenge:', e)
@@ -101,6 +97,7 @@ export default function TrackerGrid({ player, playerChallenge, playerChallengePr
     setSettingPaper(true)
     try {
       await setLifetimeShots(player.id, n)
+      track('paper_shots_added', { shot_count: n, challenge_id: spec.id, src: 'dashboard' })
       setPaperInput('')
       onShotLogged?.()
       toast(`Set your total to ${n.toLocaleString()} shots`)
@@ -117,6 +114,7 @@ export default function TrackerGrid({ player, playerChallenge, playerChallengePr
     setLoggingStick(true)
     try {
       await logStickhandlingSession(player.id)
+      track('stickhandling_logged')
       setStickCount((n) => n + 1)
       toast('Stickhandling session logged 🏒')
       if (navigator.vibrate) navigator.vibrate(12)
@@ -140,10 +138,18 @@ export default function TrackerGrid({ player, playerChallenge, playerChallengePr
       for (const t of SHOT_TYPES) {
         if (session[t.name] > 0) {
           await logShots({ playerId: player.id, shotType: t.name, count: session[t.name] })
+          // Take each saved type out of the session, so a retry after a dropped
+          // connection can't log it a second time.
+          setSession((s) => ({ ...s, [t.name]: 0 }))
+          track('shots_logged', { shot_count: session[t.name], shot_type: t.name, challenge_id: spec.id, mode: 'account' })
         }
       }
 
+      if (before === 0) track('count_started', { challenge_id: spec.id, mode: 'account' })
       if (crossed) {
+        track(crossed.at >= total ? 'challenge_completed' : 'checkpoint_reached', {
+          challenge_id: spec.id, checkpoint: crossed.name, mode: 'account',
+        })
         setCelebrating(crossed)
         if (navigator.vibrate) navigator.vibrate([100, 50, 100, 50, 200])
       } else {
@@ -225,11 +231,14 @@ export default function TrackerGrid({ player, playerChallenge, playerChallengePr
       <div className="tg-rows">
         {SHOT_TYPES.map((t) => (
           <div key={t.name} className="tg-row">
-            <span className="tg-row-label">{t.emoji} {t.name}</span>
+            <span className="tg-row-label">
+              {t.emoji} {t.name}
+              <span className="tg-row-today">{(todayByType[t.name] || 0).toLocaleString()} today</span>
+            </span>
             <span className="tg-row-count">{session[t.name]}</span>
-            <button className="tg-row-btn" onClick={() => bump(t.name, 1)}>+1</button>
-            <button className="tg-row-btn" onClick={() => bump(t.name, 5)}>+5</button>
-            <span className="tg-row-today">{(todayByType[t.name] || 0).toLocaleString()} today</span>
+            {[1, 5, 10].map((n) => (
+              <button key={n} className="tg-row-btn" aria-label={`Add ${n} ${t.name}`} onClick={() => bump(t.name, n)}>+{n}</button>
+            ))}
           </div>
         ))}
       </div>
@@ -261,42 +270,7 @@ export default function TrackerGrid({ player, playerChallenge, playerChallengePr
 
       {/* THE GRID — same box count and checkpoint column as the printable */}
       <div className="tg-fill-note">Every {step} shots logged fills in a box below.</div>
-      <div className="tg-grid-wrap">
-        {Array.from({ length: GRID_ROWS }, (_, r) => {
-          const rowTarget = Math.round((total * (r + 1)) / GRID_ROWS)
-          return (
-            <div key={r} className="tg-grid-row">
-              <div className="tg-row-target">{rowTarget.toLocaleString()}</div>
-              <div className="tg-grid-boxes" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)` }}>
-                {Array.from({ length: cols }, (_, c) => {
-                  const boxNum = r * cols + c + 1
-                  const isCheckpoint = c === cols - 1
-                  const isFilled = boxNum <= filledBoxes
-                  const medal = medalAtBox(boxNum)
-                  const isNext = boxNum === filledBoxes + 1
-                  return (
-                    <div
-                      key={boxNum}
-                      className="tg-box"
-                      style={{
-                        borderColor: isFilled ? spec.badge : isCheckpoint ? 'var(--tg-accent2-400)' : 'var(--tg-divider)',
-                        background: isFilled ? spec.badge : isCheckpoint ? 'var(--tg-accent2-100)' : 'var(--bg)',
-                      }}
-                      title={`${(boxNum * step).toLocaleString()} shots`}
-                    >
-                      {isFilled && <span className="tg-check">✓</span>}
-                      {medal && !isFilled && <span className="tg-medal">{medal.emoji}</span>}
-                      {isNext && shotsIntoNextBox > 0 && (
-                        <span className="tg-partial" style={{ height: `${(shotsIntoNextBox / step) * 100}%`, background: spec.badge }} />
-                      )}
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-          )
-        })}
-      </div>
+      <ShotGrid spec={spec} shots={currentShots} />
 
       {/* MILESTONE CELEBRATION */}
       {celebrating && (
@@ -365,14 +339,13 @@ const gridStyles = `
 .tg-stick-btn { width: 100%; font-family: inherit; font-weight: 700; font-size: 13px; border-radius: 999px;
   padding: 10px; cursor: pointer; background: var(--accent); color: white; border: none; min-height: 40px; }
 .tg-stick-btn:disabled { opacity: .5; cursor: default; }
-.tg-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.tg-row-label { width: 100px; flex: none; font-weight: 700; font-size: 13.5px; }
-.tg-row-count { font-family: var(--font-display); font-weight: 700; font-size: 20px; width: 30px; }
-.tg-row-btn { font-family: inherit; font-weight: 700; font-size: 13px; border-radius: 999px; padding: 8px 16px;
+.tg-row { display: flex; align-items: center; gap: 8px; }
+.tg-row-label { width: 104px; flex: none; font-weight: 700; font-size: 13.5px; }
+.tg-row-count { font-family: var(--font-display); font-weight: 700; font-size: 20px; width: 34px; flex: none; }
+.tg-row-btn { font-family: inherit; font-weight: 700; font-size: 15px; border-radius: 999px; padding: 8px 4px; flex: 1; max-width: 96px;
   cursor: pointer; background: transparent; border: 1px solid var(--tg-divider); color: var(--text); min-height: 44px; }
-@media (max-width: 430px) { .tg-row-btn { padding: 12px 20px; font-size: 14px; } }
 .tg-row-btn:hover { background: rgba(255,255,255,0.06); }
-.tg-row-today { font-size: 11.5px; color: var(--text-mute); margin-left: auto; }
+.tg-row-today { display: block; font-size: 11.5px; font-weight: 500; color: var(--text-soft); }
 
 .tg-session-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
   padding: 12px 0; border-top: 1px solid var(--tg-divider); border-bottom: 1px solid var(--tg-divider); margin-bottom: 16px; font-size: 13.5px; }
@@ -381,16 +354,6 @@ const gridStyles = `
 .tg-log:disabled { opacity: .45; cursor: default; }
 
 .tg-fill-note { font-size: 13px; color: var(--text-soft); margin-bottom: 10px; }
-.tg-grid-wrap { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
-.tg-grid-row { display: flex; align-items: center; gap: 10px; }
-.tg-row-target { width: 52px; font-size: 11px; color: var(--text-mute); text-align: right; flex: none; }
-.tg-grid-boxes { display: grid; gap: 6px; flex: 1; }
-.tg-box { position: relative; aspect-ratio: 1; border-radius: 8px; border: 2px solid; overflow: hidden;
-  display: flex; align-items: center; justify-content: center; transition: background .2s ease, border-color .2s ease; }
-.tg-check { color: white; font-weight: 800; font-size: 15px; z-index: 2; position: relative; }
-.tg-medal { font-size: 13px; line-height: 1; z-index: 2; position: relative; }
-.tg-partial { position: absolute; left: 0; right: 0; bottom: 0; opacity: .4; }
-
 .tg-cel { position: fixed; inset: 0; background: rgba(0,0,0,.72); display: flex;
   align-items: center; justify-content: center; z-index: 70; padding: 20px; }
 .tg-cel-card { background: var(--surface); color: var(--text); border: 0.5px solid var(--border-dim); border-radius: 20px; padding: 34px 28px;

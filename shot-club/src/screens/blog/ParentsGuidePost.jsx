@@ -31,7 +31,7 @@ export default function ParentsGuidePost() {
     <div className="post-wrap">
       <nav className="post-nav">
         <button className="post-back" onClick={() => nav('/blog')}>← All guides</button>
-        <button className="post-nav-cta" onClick={() => nav('/start')}>Start free →</button>
+        <button className="post-nav-cta" onClick={() => nav('/hockey-shot-counter/?src=blog')}>Start free →</button>
       </nav>
 
       <article className="post-article">
@@ -117,7 +117,7 @@ export default function ParentsGuidePost() {
           <h3>What age should kids start off-ice hockey training?</h3>
           <p>There is no fixed age. Many families start when a child begins organized hockey (around U7) with short, playful sessions, then move to a structured challenge like the Rookie Challenge once the child enjoys it.</p>
           <h3>How many shots a day is the right amount?</h3>
-          <p>It depends on the player. The challenges here range from about 50 shots a day (Rookie) to about 200 a day (Hall of Famer), assuming around six practice days a week. Start lower than you think you need to, and stop if a player feels pain.</p>
+          <p>It depends on the player. The challenges here range from about 50 shots a day (Rookie) to about 200 a day (Hall of Famer), if they shoot most days. Start lower than you think you need to, and stop if a player feels pain.</p>
           <h3>Should young players focus on shot power or accuracy?</h3>
           <p>Accuracy and a quick release. Coaches notice whether a player can hit a target from the slot far more than how hard they can shoot.</p>
 
@@ -134,7 +134,7 @@ export default function ParentsGuidePost() {
 
         <div className="post-footer">
           <button className="post-foot-link" onClick={() => nav('/blog')}>← All guides</button>
-          <button className="post-foot-cta" onClick={() => nav('/start')}>Help your kid track progress →</button>
+          <button className="post-foot-cta" onClick={() => nav('/hockey-shot-counter/?src=blog')}>Help your kid track progress →</button>
         </div>
       </article>
 

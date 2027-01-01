@@ -11,7 +11,9 @@ import {
   getTeamChallenge, getTeamWeeklyShots, getMyBattle, getPlayerChallenge, getPlayerChallengeProgress,
   applyPendingChallenge, setPlayerChallenge as savePlayerChallenge, // aliased — this file's own state setter is named setPlayerChallenge
 } from '../lib/challenges'
-import { CHALLENGE_LIST, weeklyPace } from '../lib/challengeSpecs'
+import { applyGuestCount } from '../lib/guestCount'
+import { track } from '../lib/analytics'
+import { CHALLENGE_LIST } from '../lib/challengeSpecs'
 import { checkMilestone, getMilestoneMessage, getGoalCompletionMessage } from '../lib/milestones'
 import DailyGoalRing from '../components/DailyGoalRing'
 import StreakRiskBanner from '../components/StreakRiskBanner'
@@ -67,6 +69,15 @@ export default function HomeScreen() {
 
     // Load the challenge first — this is the critical path.
     applyPendingChallenge(player.id)
+      // Shots counted before signing in. If this fails they stay in the browser and
+      // are tried again on the next load.
+      .then(() => applyGuestCount(player.id).catch((e) => { console.error('Could not save guest shots:', e); return 0 }))
+      .then((saved) => {
+        if (!saved) return
+        track('guest_count_saved', { shot_count: saved })
+        toast(`${saved.toLocaleString()} shots saved to your account`, 'success', 4000)
+        refresh()
+      })
       .then(() => getPlayerChallenge(player.id))
       .then((ch) => {
         setPlayerChallenge(ch)
@@ -92,6 +103,15 @@ export default function HomeScreen() {
       }
     }, 100)
   }, [player])
+
+  // Without this the boxes didn't fill until the 15-second refresh came around.
+  const refreshChallenge = async () => {
+    try {
+      const [ch, progress] = await Promise.all([getPlayerChallenge(player.id), getPlayerChallengeProgress(player.id)])
+      setPlayerChallenge(ch)
+      setPlayerChallengeProgress(progress)
+    } catch { /* the 15-second refresh will catch up */ }
+  }
 
   const refreshStats = async () => {
     if (!player) return
@@ -146,6 +166,7 @@ export default function HomeScreen() {
 
     try {
       await logShots({ playerId: player.id, shotType: type, count })
+      track('shots_logged', { shot_count: count, shot_type: type, mode: 'account' })
       setTimeout(refreshStats, 400)
       setGoalRefreshKey((k) => k + 1)
 
@@ -354,6 +375,7 @@ export default function HomeScreen() {
             playerChallengeProgress={playerChallengeProgress}
             onShotLogged={() => {
               refreshStats()
+              refreshChallenge()
               setGoalRefreshKey(k => k + 1)
             }}
             onClubConnected={refresh}
@@ -460,6 +482,7 @@ function ChallengePickerGate({ playerId, onPicked }) {
     setError('')
     try {
       const ch = await savePlayerChallenge(playerId, spec.id, spec.total)
+      track('challenge_picked', { challenge_id: spec.id, location: 'first_sign_in' })
       onPicked(ch)
     } catch (e) {
       console.error('Failed to set challenge:', e)
@@ -479,7 +502,6 @@ function ChallengePickerGate({ playerId, onPicked }) {
           // s.badge is tuned for light cream cards elsewhere — '10k' badge is
           // near-black and unreadable on this dark card background.
           const accent = s.id === '10k' ? '#d4af6a' : s.badge
-          const dailyPace = Math.round(weeklyPace(s) / 5)
           return (
             <button
               key={s.id}
@@ -490,7 +512,7 @@ function ChallengePickerGate({ playerId, onPicked }) {
             >
               <div className="cpg-card-label" style={{ color: accent }}>{s.label}</div>
               <div className="cpg-card-shots">{s.total.toLocaleString()}</div>
-              <div style={{ fontSize: 11, color: 'var(--text-mute)', marginTop: 2 }}>{dailyPace} shots/day</div>
+              <div style={{ fontSize: 11, color: 'var(--text-mute)', marginTop: 2 }}>About {s.perDay} a day</div>
               <div className="cpg-card-arrow" style={{ color: accent }}>
                 {savingId === s.id ? '…' : '→'}
               </div>

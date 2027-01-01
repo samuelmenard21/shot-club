@@ -10,7 +10,7 @@ export default function RookieChallengePost() {
   useEffect(() => {
     setSEO({
       title: 'Rookie Challenge (1,000 Shots): Build Hockey Habits',
-      description: `Learn how 1,000 shots in 5-6 weeks builds real practice habits. What kids actually learn from the Rookie Challenge and when transformation happens.`,
+      description: `Learn how 1,000 shots in about 3 weeks builds real practice habits. What kids actually learn from the Rookie Challenge and when transformation happens.`,
       url: `${CANONICAL_URL}/blog/rookie-challenge`,
       type: 'article',
     })
@@ -19,7 +19,7 @@ export default function RookieChallengePost() {
         '@context': 'https://schema.org',
         '@type': 'Article',
         headline: 'The Rookie Challenge (1,000 Shots): Building Unstoppable Hockey Habits',
-        description: 'Learn how 1,000 shots in 5-6 weeks builds real practice habits. What kids actually learn from the Rookie Challenge and when transformation happens.',
+        description: 'Learn how 1,000 shots in about 3 weeks builds real practice habits. What kids actually learn from the Rookie Challenge and when transformation happens.',
         datePublished: '2026-08-02',
         dateModified: '2026-08-02',
         author: { '@type': 'Organization', name: 'Hockey Shot Challenge' },
@@ -45,7 +45,7 @@ export default function RookieChallengePost() {
     <div className="post-wrap">
       <nav className="post-nav">
         <button className="post-back" onClick={() => nav('/blog')}>← All guides</button>
-        <button className="post-nav-cta" onClick={() => nav('/challenges/1k')}>Try Rookie Challenge →</button>
+        <button className="post-nav-cta" onClick={() => nav('/hockey-shot-counter/?challenge=1k&src=blog')}>Try Rookie Challenge →</button>
       </nav>
 
       <article className="post-article">
@@ -58,8 +58,8 @@ export default function RookieChallengePost() {
 
         <div className="post-body">
           <p>Here's the thing about building habits that nobody talks about: it takes longer than 21 days. I don't know where that number came from, but if you've ever tried to stick with something, you know it's BS.</p>
-          <p>The real number? About two months. That's how long it takes before something stops feeling like a chore and starts feeling like... just what you do.</p>
-          <p>The Rookie Challenge is basically that timeline built in. Your kid shoots about 200 times a week, which gets them through the whole 1,000 in about 5-6 weeks. And here's what's wild—if they stick with it, by the end they're not asking "can I go shoot?" anymore. They're just going.</p>
+          <p>The real number is different for everyone, and it's often a couple of months.</p>
+          <p>The Rookie Challenge gets that habit started. Your kid shoots about 50 times a day, which gets them through the whole 1,000 in about three weeks. Shoot less often and it takes longer, which is fine. And here's what's wild—if they stick with it, by the end they're not asking "can I go shoot?" anymore. They're just going.</p>
 
           <h2>Why This Actually Works</h2>
           <p>Look, the tracker isn't magic. It's just boxes. But here's what I've noticed: kids respond to seeing progress. Not like trophies or praise—I mean literally <em>seeing</em> that they've completed 300 shots. Then 600. Then 800. Their brain lights up a little each time.</p>
@@ -99,7 +99,7 @@ export default function RookieChallengePost() {
 
           <div className="post-cta-block">
             <p>Ready to get your kid started?</p>
-            <button className="post-cta" onClick={() => nav('/challenges/1k')}>Start the Rookie Challenge →</button>
+            <button className="post-cta" onClick={() => nav('/hockey-shot-counter/?challenge=1k&src=blog')}>Start the Rookie Challenge →</button>
             <p className="post-cta-hint">It's free, and they can start today. Takes less than 5 minutes to set up.</p>
           </div>
         </div>

@@ -21,7 +21,23 @@ export async function setLifetimeShots(playerId, total) {
   return next
 }
 
+async function readLifetime(playerId) {
+  const { data, error } = await supabase
+    .from('players')
+    .select('lifetime_shots')
+    .eq('id', playerId)
+    .single()
+  if (error) throw error
+  return data?.lifetime_shots || 0
+}
+
+// The database has a trigger (on_shot_log_insert) that adds each log to
+// players.lifetime_shots. This function used to add it again, which counted every
+// shot twice. It now only adds the shots when the total did not move by itself.
 export async function logShots({ playerId, shotType, count = 1 }) {
+  // Read first: if this fails nothing has been saved yet, so a retry is safe.
+  const before = await readLifetime(playerId)
+
   const { error } = await supabase.from('shot_logs').insert({
     player_id: playerId,
     shot_type: shotType,
@@ -29,17 +45,16 @@ export async function logShots({ playerId, shotType, count = 1 }) {
   })
   if (error) throw error
 
-  // Update lifetime_shots on the player record
-  const { data: player, error: playerError } = await supabase
-    .from('players')
-    .select('lifetime_shots')
-    .eq('id', playerId)
-    .single()
-  if (!playerError && player) {
-    await supabase
-      .from('players')
-      .update({ lifetime_shots: (player.lifetime_shots || 0) + count })
-      .eq('id', playerId)
+  // The log is saved from here on, so a problem below must not look like a failed save.
+  try {
+    if ((await readLifetime(playerId)) === before) {
+      await supabase
+        .from('players')
+        .update({ lifetime_shots: before + count })
+        .eq('id', playerId)
+    }
+  } catch (e) {
+    console.warn('Shots saved, but the total could not be checked:', e)
   }
 }
 

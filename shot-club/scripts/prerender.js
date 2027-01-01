@@ -20,49 +20,37 @@ const SITE = 'https://hockeyshotchallenge.com'
 // Titles are kept to ~50-60 chars. `crumb` is the breadcrumb label; `article:true`
 // marks blog posts (get Article schema). `section` groups breadcrumb parents.
 const PAGES = [
-  { route: '/', crumb: 'Home', title: 'Hockey Shot Challenge — Track Every Shot, Climb Ranks',
-    description: 'Off-ice hockey practice tracking for kids ages 6-18. Log your shots, climb team and global leaderboards, earn ranks, and get better every day.' },
+  { route: '/', crumb: 'Home', title: 'Free Hockey Shot Tracker & Printable | Hockey Shot Challenge',
+    description: 'Count your hockey shots online with no sign-up, or print a free tracker sheet. Pick a 1,000, 2,500, 5,000 or 10,000 shot challenge. For players ages 6 to 18.' },
   { route: '/for-clubs', crumb: 'For Clubs', title: 'Free Shot Challenge Platform for Hockey Clubs & Leagues',
     description: 'Run your club or association shot challenge on Hockey Shot Challenge. Free branded leaderboards, real-time tracking, zero setup hassle.' },
   { route: '/player', crumb: 'For Players', title: 'For Hockey Players — Track Shots, Climb Leaderboards',
     description: 'Free for players ages 6-18. Track your shots and stickhandling, build streaks, earn ranks, and compete with teammates.' },
   { route: '/coach', crumb: 'For Coaches', title: 'For Coaches — See Who Is Putting In the Work Off-Ice',
     description: 'Set up your team in 2 minutes. See who logged shots this week, shot counts by type, and 1v1 battle results. Free for coaches.' },
-  { route: '/challenges', crumb: 'Challenges', title: 'Choose Your Hockey Shot Challenge — 1K to 10K',
+  { route: '/hockey-shot-counter', crumb: 'Hockey Shot Counter',
+    title: 'Hockey Shot Counter: Free, Online, No Sign-Up',
+    description: 'Count hockey shots on your phone for free. Tap to add shots, watch the boxes fill in, and work toward 1,000 to 10,000 shots. No sign-up and no app needed.',
+    faq: [
+      { q: 'Is the hockey shot counter free?', a: 'Yes. Counting, saving your shots and printing the sheets are all free. There is no app to install.' },
+      { q: 'Do I need an account to count shots?', a: 'No. You can start counting right away and your shots stay in that browser. Sign in with Google when you want to save them to an account and open them on another device.' },
+      { q: 'Can I add shots I already counted on paper?', a: 'Yes. Open "Add shots from a paper sheet", type the number you have so far, and the boxes fill in to match your sheet.' },
+      { q: 'How do I count hockey shots at home?', a: 'Shoot in small sets, like 10 or 25 pucks. Count each set as you pick the pucks up, then tap that number. It is easier than counting every shot one by one.' },
+    ] },
+  { route: '/challenges', crumb: 'Challenges', title: 'Hockey Shot Challenges: 1,000 to 10,000 Shots',
     description: 'Pick your challenge: 1,000 Rookie, 2,500 Pro, 5,000 Elite, or 10,000 Hall of Famer. Free tracking with live leaderboards.' },
   { route: '/1000-shot-rookie-challenge', crumb: '1,000 Shot Rookie Challenge', article: true,
-    title: '1,000 Shot Rookie Challenge — Free Printable & Online Tracker',
-    description: 'Free 1,000 shot Rookie Challenge tracker for young hockey players. Print the sheet or track it live. The perfect first off-ice challenge.',
-    faq: [
-      { q: 'How long does the 1,000 shot challenge take?', a: 'Most players finish in about 2 weeks at roughly 500 shots a week (~90 a day). It’s designed to be finishable fast.' },
-      { q: 'What age is the 1,000 shot challenge for?', a: "Built for U7-U11, or any first-timer taking their first real run at off-ice training." },
-      { q: 'Can we run this for free?', a: 'Yes. Hockey Shot Challenge is free for players, teams, and associations — printable tracker and online app both free.' },
-    ] },
+    title: '1,000 Shot Hockey Challenge: Free Tracker & Printable',
+    description: 'Take 1,000 hockey shots in 3 weeks, about 50 a day. Count online with no sign-up or print the free tracker sheet.', },
   { route: '/2500-shot-pro-challenge', crumb: '2,500 Shot Pro Challenge', article: true,
-    title: '2,500 Shot Pro Challenge — Free Printable & Online Tracker',
-    description: 'Free 2,500 shot Pro Challenge tracker. A 4-week step up from the Rookie challenge. Print the sheet or track it live with leaderboards.',
-    faq: [
-      { q: 'How long does the 2,500 shot challenge take?', a: 'Most players finish over 4 weeks at about 625 shots a week (~90 a day).' },
-      { q: 'What age is the 2,500 shot challenge for?', a: 'A good fit for U9-U13, or any player ready to build on the Rookie habit.' },
-      { q: 'Can we run this for free?', a: 'Yes. Hockey Shot Challenge is free for players, teams, and associations — printable tracker and online app both free.' },
-    ] },
+    title: '2,500 Shot Hockey Challenge: Free Tracker & Printable',
+    description: 'Take 2,500 hockey shots in 4 weeks, about 90 a day. Count online with no sign-up or print the free tracker sheet.', },
   { route: '/5000-shot-elite-challenge', crumb: '5,000 Shot Elite Challenge', article: true,
-    title: '5,000 Shot Elite Challenge — Free Printable & Online Tracker',
-    description: 'Free 5,000 shot Elite Challenge tracker. Log your shots, track progress, compete with teammates. Perfect for a summer of hockey training.',
-    faq: [
-      { q: 'How long does the 5,000 shot challenge take?', a: 'Most players finish over an 8-week summer at about 625 shots a week (~90 a day).' },
-      { q: 'What age is the 5,000 shot challenge for?', a: "Popular with U11-U15. Younger players often start with the 1,000 or 2,500 Shot Challenge first." },
-      { q: 'Can we run this for free?', a: 'Yes. Hockey Shot Challenge is free for players, teams, and associations — printable tracker and online app both free.' },
-    ] },
+    title: '5,000 Shot Hockey Challenge: Free Tracker & Printable',
+    description: 'Take 5,000 hockey shots in 7 weeks, about 100 a day. Count online with no sign-up or print the free tracker sheet.', },
   { route: '/10000-shot-hall-of-famer-challenge', crumb: '10,000 Shot Hall of Famer Challenge', article: true,
-    title: '10,000 Shot Hall of Famer Challenge — Free Printable & Online',
-    description: 'Free printable 10,000 shot Hall of Famer Challenge tracker + online app. Log your shots, track progress, compete with teammates. The classic summer challenge.',
-    faq: [
-      { q: 'How long does the 10,000 shot challenge take?', a: 'Most players finish over an 8-week summer at about 1,250 shots a week (~180 a day). Shoot more days and you finish sooner.' },
-      { q: 'Is 10,000 shots realistic for a kid?', a: 'For dedicated U13 and up, yes — 1,250 a week is very doable off-ice. Younger players usually start with the 5,000 Shot Elite Challenge.' },
-      { q: 'What age is the 10,000 shot challenge for?', a: "It's popular with U13-U18 players. For U9-U11, the 5,000 Shot Elite Challenge is a better first target. Clean mechanics matter more than volume." },
-      { q: 'Can we run this for free?', a: 'Yes. Hockey Shot Challenge is free for players, teams, and associations — printable tracker and online app both free.' },
-    ] },
+    title: '10,000 Shot Hockey Challenge: Free Tracker & Printable',
+    description: 'Take 10,000 hockey shots in 7 weeks, about 200 a day. Count online with no sign-up or print the free tracker sheet.', },
   { route: '/association-partnership', crumb: 'Associations', title: 'Free Shot Challenge Tracking for Hockey Associations',
     description: "Run your association's 10,000 shot challenge on Hockey Shot Challenge. Free branded leaderboards, zero setup hassle. We handle the tech." },
   { route: '/province-wide-challenge', crumb: 'Province-Wide', title: 'Province-Wide Hockey Challenge Platform for Leagues',
@@ -91,8 +79,13 @@ const PAGES = [
     title: 'How Squad Battles Work — Weekly 1v1 Hockey Battles',
     description: 'Every Monday players are matched against a rival. Whoever logs the most shots by Sunday wins. Here is how squad battles keep kids motivated.' },
   { route: '/blog/off-ice-drills', crumb: 'Off-Ice Drills', section: 'Blog', article: true,
-    title: 'Top 5 Off-Ice Hockey Drills to Practice at Home',
-    description: 'The best off-ice hockey drills: wrist shot accuracy, stickhandling, agility, footwork. No ice required.' },
+    title: 'Off-Ice Hockey Drills: 10 You Can Do at Home',
+    description: 'Ten off-ice hockey drills for a driveway, garage or basement. Shooting, stickhandling, passing and footwork, with times, gear and a simple weekly plan.',
+    faq: [
+      { q: 'Can you practice hockey without ice?', a: 'Yes. Shooting, stickhandling, passing and footwork can all be practiced at home. Skating is the main thing you still need ice for.' },
+      { q: 'How long should an off-ice hockey session be?', a: '20 to 30 minutes is plenty for most kids. Three or four short sessions a week are easier to keep up than one long one.' },
+      { q: 'What do you need for off-ice hockey drills?', a: 'A stick, a ball or a few pucks, and something safe to shoot at. A smooth board or shooting pad helps pucks slide, but it is not required. A ball works on rough ground.' },
+    ] },
   { route: '/blog/building-practice-routine', crumb: 'Practice Routine', section: 'Blog', article: true,
     title: 'Build a Consistent Hockey Practice Routine (No Burnout)',
     description: 'Age-based hockey practice schedules, the consistency formula, and burnout prevention for youth hockey players.' },
@@ -101,12 +94,12 @@ const PAGES = [
     description: 'What coaches look for in youth hockey players, and what age-appropriate off-ice training looks like from U7 to U18. A parent\'s guide to helping your kid improve.',
     faq: [
       { q: 'What age should kids start off-ice hockey training?', a: 'There is no fixed age. Many families start when a child begins organized hockey (around U7) with short, playful sessions, then move to a structured challenge like the Rookie Challenge once the child enjoys it.' },
-      { q: 'How many shots a day is the right amount?', a: 'It depends on the player. The challenges here range from about 50 shots a day (Rookie) to about 200 a day (Hall of Famer), assuming around six practice days a week. Start lower than you think you need to, and stop if a player feels pain.' },
+      { q: 'How many shots a day is the right amount?', a: 'It depends on the player. The challenges here range from about 50 shots a day (Rookie) to about 200 a day (Hall of Famer), if they shoot most days. Start lower than you think you need to, and stop if a player feels pain.' },
       { q: 'Should young players focus on shot power or accuracy?', a: 'Accuracy and a quick release. Coaches notice whether a player can hit a target from the slot far more than how hard they can shoot.' },
     ] },
   { route: '/blog/rookie-challenge', crumb: 'Rookie Challenge', section: 'Blog', article: true,
     title: 'Rookie Challenge (1,000 Shots): Build Hockey Habits',
-    description: 'Learn how 1,000 shots in 5-6 weeks builds real practice habits. What kids actually learn from the Rookie Challenge and when transformation happens.' },
+    description: 'Learn how 1,000 shots in about 3 weeks builds real practice habits. What kids actually learn from the Rookie Challenge and when transformation happens.' },
   { route: '/blog/pro-challenge', crumb: 'Pro Challenge', section: 'Blog', article: true,
     title: 'The Pro Challenge (2,500 Shots): From Practice to Real Training',
     description: 'What happens when a player commits to 2,500 shots. How training transforms from casual to intentional, and what coaches notice.' },
@@ -121,9 +114,9 @@ const PAGES = [
     description: 'Free printable hockey shot trackers for the 1,000, 2,500, 5,000 and 10,000 shot challenges. Print a sheet, color a box every practice, or scan the QR code to track online.',
     faq: [
       { q: 'Is the printable hockey shot tracker free?', a: 'Yes. All four sheets are free to print, and the online tracker they link to is free too.' },
-      { q: 'How do I print the tracker?', a: 'Open the sheet for your level and press Print this sheet. It is laid out for one US Letter page, and it prints cleanly in black and white.' },
+      { q: 'How do I print the tracker?', a: 'Open the sheet for your level and press Print this sheet. It fits on one page, US Letter or A4, and prints clearly in color or black and white.' },
       { q: 'Which printable tracker should my player start with?', a: 'Most first-timers start with the 1,000 shot Rookie sheet (built for U7-U11). Older or more experienced players can start higher: Pro for U9-U13, Elite for U11-U15, Hall of Famer for U13-U18.' },
-      { q: 'Can I track online instead of on paper?', a: 'Yes. Every sheet has a QR code that opens that exact challenge online, where you can keep a streak, log shot types and join team leaderboards.' },
+      { q: 'Can I track online instead of on paper?', a: 'Yes. Every sheet has a QR code that opens that exact challenge online, where you can count by shot type without signing up. Sign in with Google to save your shots and keep a streak.' },
     ] },
   // These routes were missing here, so they shipped the app shell with the HOME
   // canonical (Google read them as duplicates of the homepage). Keep title/description
@@ -187,7 +180,7 @@ function canonicalFor(route) {
 function buildSchema(page) {
   const url = canonicalFor(page.route)
   const schemas = []
-  // Home already ships WebApplication + FAQPage schema in index.html; don't dupe.
+  // Home already ships WebApplication schema in index.html; don't dupe.
   if (page.route !== '/') schemas.push(breadcrumbSchema(page))
   if (page.article) {
     schemas.push({
@@ -223,9 +216,8 @@ function schemaTags(page) {
     .join('\n    ')
 }
 
-// The homepage's WebApplication + FAQPage schema lives in index.html (our
-// template). Those describe the app/homepage, so strip them from every OTHER
-// page — a blog post shouldn't carry FAQPage schema for FAQs it doesn't show.
+// The homepage's WebApplication schema lives in index.html (our
+// template). It describes the app, so strip it from every OTHER page.
 function stripHomeSchema(html) {
   return html.replace(
     /\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g,
@@ -254,6 +246,14 @@ function applyHead(html, page) {
   return out
 }
 
+// Home and challenge pages: read the questions straight from the rendered page, so
+// what Google is told always matches what people see.
+function faqFromHtml(appHtml) {
+  const text = (h) => h.replace(/<[^>]+>/g, '').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim()
+  return [...appHtml.matchAll(/<details class="(?:tenk-)?faq-item"><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p>/g)]
+    .map((m) => ({ q: text(m[1]), a: text(m[2]) }))
+}
+
 async function main() {
   console.log('🖥️  Prerendering public routes…')
 
@@ -269,7 +269,7 @@ async function main() {
         throw new Error(`rendered body suspiciously short (${appHtml?.length || 0} chars)`)
       }
       let html = template.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`)
-      html = applyHead(html, page)
+      html = applyHead(html, { ...page, faq: page.faq || faqFromHtml(appHtml) })
 
       const outPath = page.route === '/'
         ? path.join(DIST, 'index.html')

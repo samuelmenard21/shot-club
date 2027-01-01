@@ -1,29 +1,40 @@
 import { useEffect, useState, lazy, Suspense } from 'react'
 import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import posthog from 'posthog-js'
-import ReactGA from 'react-ga4'
+import { installClickTracking } from './lib/analytics'
 import { AuthProvider, useAuth } from './hooks/useAuth'
 import { NotificationProvider } from './hooks/useNotifications'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import Toast from './components/Toast'
 
-// Initialize PostHog
+// PostHog (public write-only key, project 419864). Kids use this site, so it only
+// gets page views and the events we name: no click text, no screen recordings.
+// Google sends people back to /start with a sign-in token after the #, so
+// everything after a # is cut from every address before it is sent.
+const cutHash = (v) => {
+  if (typeof v === 'string') return /^https?:\/\//.test(v) ? v.split('#')[0] : v
+  if (v && typeof v === 'object' && !Array.isArray(v)) return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, cutHash(x)]))
+  return v
+}
 if (typeof window !== 'undefined' && !posthog.has_opted_out_capturing()) {
-  posthog.init('phc_0s8eEfCPEjJEIHZkRGNwXzNNZGI1OWUzYjUzZjE0MzgzMzJhMWQ1YzJjYmU4YWZhOQ', {
-    api_host: 'https://us.posthog.com',
+  posthog.init('phc_zSRXrRyFXThYjywd3zTY4V9mHYvfH5SVG7FnrZvW3FqP', {
+    api_host: 'https://us.i.posthog.com',
+    ui_host: 'https://us.posthog.com',
     person_profiles: 'identified_only',
-    capture_pageview: true,
+    capture_pageview: 'history_change',
+    autocapture: false,
+    capture_heatmaps: false,
+    capture_dead_clicks: false,
+    capture_exceptions: false,
+    disable_session_recording: true,
+    disable_surveys: true,
+    // Flags are unused, and their request skips before_send (it sent the sign-in address).
+    advanced_disable_flags: true,
+    before_send: (event) => event && { ...event, properties: cutHash(event.properties), $set: cutHash(event.$set), $set_once: cutHash(event.$set_once) },
   })
 }
 
-// Initialize GA4
-if (typeof window !== 'undefined') {
-  ReactGA.initialize('G-6NMNS8TQFK', {
-    gaOptions: {
-      anonymizeIp: true,
-    }
-  })
-}
+// GA4 is set up in index.html; events go through lib/analytics.js.
 
 // ── EAGER: public content screens that are PRERENDERED at build time.
 // These MUST be statically imported — renderToString can't wait on React.lazy,
@@ -54,6 +65,7 @@ import The80Per20Post from './screens/blog/The80Per20Post'
 import ChallengeLandingScreen from './screens/ChallengeLandingScreen'
 import AssociationPartnershipScreen from './screens/AssociationPartnershipScreen'
 import ChallengeSelector from './screens/ChallengeSelector'
+import CounterScreen from './screens/CounterScreen'
 import ProvinceWideChallengeScreen from './screens/ProvinceWideChallengeScreen'
 
 // ── LAZY: authenticated app + dynamic screens that are never prerendered.
@@ -242,6 +254,7 @@ function ShellWrapper() {
         <Route path="/blog/building-practice-routine" element={<PracticeRoutinePost />} />
         <Route path="/blog/parents-guide-youth-hockey" element={<ParentsGuidePost />} />
         <Route path="/printable-hockey-shot-tracker" element={<PrintableTrackersScreen />} />
+        <Route path="/hockey-shot-counter" element={<CounterScreen />} />
         <Route path="/challenges" element={<ChallengeSelector />} />
         <Route path="/challenges/custom" element={<Protected><CustomChallengeScreen /></Protected>} />
         {/* One template, four tiers — old /5000-shot-challenge and
@@ -264,6 +277,8 @@ function ShellWrapper() {
 }
 
 export default function App() {
+  useEffect(() => installClickTracking(), [])
+
   return (
     <ErrorBoundary>
       <NotificationProvider>

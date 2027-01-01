@@ -45,7 +45,7 @@ export default function ProChallengePost() {
     <div className="post-wrap">
       <nav className="post-nav">
         <button className="post-back" onClick={() => nav('/blog')}>← All guides</button>
-        <button className="post-nav-cta" onClick={() => nav('/challenges/2_5k')}>Try Pro Challenge →</button>
+        <button className="post-nav-cta" onClick={() => nav('/hockey-shot-counter/?challenge=2_5k&src=blog')}>Try Pro Challenge →</button>
       </nav>
 
       <article className="post-article">
@@ -103,7 +103,7 @@ export default function ProChallengePost() {
 
           <div className="post-cta-block">
             <p>Ready for the next level?</p>
-            <button className="post-cta" onClick={() => nav('/challenges/2_5k')}>Start the Pro Challenge →</button>
+            <button className="post-cta" onClick={() => nav('/hockey-shot-counter/?challenge=2_5k&src=blog')}>Start the Pro Challenge →</button>
             <p className="post-cta-hint">12-14 weeks of real training. Free to start and track.</p>
           </div>
         </div>

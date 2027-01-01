@@ -37,7 +37,7 @@ const POSTS = [
   {
     slug: 'rookie-challenge',
     title: 'The Rookie Challenge (1,000 Shots): Building Unstoppable Hockey Habits',
-    description: 'How 1,000 shots in 5-6 weeks builds real practice habits. What kids actually learn from the Rookie Challenge and when transformation happens.',
+    description: 'How 1,000 shots in about 3 weeks builds real practice habits. What kids actually learn from the Rookie Challenge and when transformation happens.',
     date: 'August 2026',
   },
   {
@@ -72,9 +72,9 @@ const POSTS = [
   },
   {
     slug: 'off-ice-drills',
-    title: 'Top 5 Off-Ice Hockey Drills Your Kid Can Practice at Home',
-    description: 'Hockey training doesn\'t need ice. These five drills build shooting accuracy, stickhandling, and strength—and take 30 minutes.',
-    date: 'August 2026',
+    title: 'Off-Ice Hockey Drills: 10 You Can Do at Home',
+    description: 'Ten drills for a driveway, garage or basement, with times, gear and a simple weekly plan.',
+    date: 'January 2027',
   },
   {
     slug: 'building-practice-routine',
@@ -105,7 +105,7 @@ export default function BlogIndex() {
     <div className="blog-wrap">
       <nav className="blog-nav">
         <button className="blog-back" onClick={() => nav('/')}>← Home</button>
-        <button className="blog-nav-cta" onClick={() => nav('/start')}>Start free →</button>
+        <button className="blog-nav-cta" onClick={() => nav('/hockey-shot-counter/?src=blog')}>Start free →</button>
       </nav>
 
       <header className="blog-header">
@@ -163,7 +163,7 @@ export default function BlogIndex() {
 
       <footer className="blog-footer">
         <button className="blog-foot-link" onClick={() => nav('/')}>← Home</button>
-        <button className="blog-foot-cta" onClick={() => nav('/start')}>Start free — it's 2 minutes →</button>
+        <button className="blog-foot-cta" onClick={() => nav('/hockey-shot-counter/?src=blog')}>Start free — it's 2 minutes →</button>
       </footer>
 
       <SEOFooter />
