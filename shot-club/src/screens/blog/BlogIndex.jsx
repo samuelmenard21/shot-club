@@ -54,8 +54,8 @@ const POSTS = [
   },
   {
     slug: 'hall-of-famer-challenge',
-    title: 'The Hall of Famer Challenge (10,000 Shots): Why Elite Athletes Never Stop Training',
-    description: 'At 10,000 shots, mastery begins. Players become mentors. Habits become identity. Here\'s what happens when someone actually commits to elite-level training.',
+    title: 'After 10,000 Hockey Shots: What to Work On Next',
+    description: 'Finished 10,000 shots? How to rest, test your shot, find your weak spots and pick a next goal that is more than a bigger number.',
     date: 'August 2026',
   },
   {

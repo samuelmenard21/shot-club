@@ -2,7 +2,8 @@ import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { setSEO, CANONICAL_URL } from '../lib/seo'
 import SEOFooter from '../components/SEOFooter'
-import { CHALLENGE_LIST, boxCount, weeklyPace } from '../lib/challengeSpecs'
+import { usePostHog } from '../hooks/usePostHog'
+import { CHALLENGE_LIST, boxCount, weeklyPace, pdfHref, previewHref } from '../lib/challengeSpecs'
 
 // Ages mirror the per-challenge FAQs (scripts/prerender.js) so the site never
 // gives two different answers to "what age is this for".
@@ -10,18 +11,19 @@ const AGES = { '1k': 'U7-U11', '2_5k': 'U9-U13', '5k': 'U11-U15', '10k': 'U13-U1
 
 export const PRINTABLE_FAQ = [
   { q: 'Is the printable hockey shot tracker free?', a: 'Yes. All four sheets are free to print, and the online tracker they link to is free too.' },
-  { q: 'How do I print the tracker?', a: 'Open the sheet for your level and press Print this sheet. It fits on one page, US Letter or A4, and prints clearly in color or black and white.' },
+  { q: 'How do I print the tracker?', a: 'Open the sheet for your level and press Print this sheet, or open the PDF to save it or email it to your team. It fits on one page, US Letter or A4, and prints clearly in color or black and white.' },
   { q: 'Which printable tracker should my player start with?', a: 'Most first-timers start with the 1,000 shot Rookie sheet (built for U7-U11). Older or more experienced players can start higher: Pro for U9-U13, Elite for U11-U15, Hall of Famer for U13-U18.' },
   { q: 'Can I track online instead of on paper?', a: 'Yes. Every sheet has a QR code that opens that exact challenge online, where you can count by shot type without signing up. Sign in with Google to save your shots and keep a streak.' },
 ]
 
 export default function PrintableTrackersScreen() {
   const nav = useNavigate()
+  const { trackEvent } = usePostHog()
 
   useEffect(() => {
     setSEO({
-      title: 'Free Printable Hockey Shot Tracker (4 Levels)',
-      description: 'Free printable hockey shot trackers for the 1,000, 2,500, 5,000 and 10,000 shot challenges. Print a sheet, color a box every practice, or scan the QR code to track online.',
+      title: 'Free Printable Hockey Shot Tracker (4 PDF Sheets)',
+      description: 'Free printable hockey shot trackers for the 1,000, 2,500, 5,000 and 10,000 shot challenges. Print a one-page sheet or save the PDF, or scan the QR code to track online.',
       url: `${CANONICAL_URL}/printable-hockey-shot-tracker`,
       type: 'article',
     })
@@ -42,20 +44,24 @@ export default function PrintableTrackersScreen() {
         </header>
 
         <div className="post-body">
-          <p><strong>A printable hockey shot tracker is a one-page sheet where a player colors in a box every time they finish a set number of shots.</strong> Ours come in four levels, from 1,000 to 10,000 shots. Pick a level, print it, and stick it on the fridge. Each sheet also has a QR code, so you can switch to the free online tracker at any point.</p>
+          <p><strong>A printable hockey shot tracker is a one-page sheet where a player colors in a box every time they finish a set number of shots.</strong> Ours come in four levels, from 1,000 to 10,000 shots. They work for a puck challenge too: one puck is one shot. Pick a level, print it or save the PDF, and stick it on the fridge. Each sheet also has a QR code, so you can switch to the free online tracker at any point.</p>
 
           <h2>Pick your level</h2>
           <div className="pt-grid">
             {CHALLENGE_LIST.map((c) => (
               <div key={c.id} className="pt-card">
+                <a className="pt-pic" href={`/printables/${c.id}/`}>
+                  <img src={previewHref(c.id)} width="816" height="1047" loading="lazy" alt={`${c.total.toLocaleString()} shot hockey tracker sheet, one page to print`} />
+                </a>
                 <div className="pt-label">{c.label}</div>
                 <div className="pt-total">{c.total.toLocaleString()} shots</div>
                 <ul className="pt-facts">
                   <li>{boxCount(c)} boxes, one every {c.step} shots</li>
-                  <li>About {weeklyPace(c).toLocaleString()} shots a week over {c.weeks} weeks</li>
+                  <li>{weeklyPace(c)} shots a week over {c.weeks} weeks</li>
                   <li>Built for {AGES[c.id]}</li>
                 </ul>
                 <a className="pt-btn" href={`/printables/${c.id}/`}>Open the {c.label} sheet</a>
+                <a className="pt-btn pt-btn--pdf" href={pdfHref(c.id)} target="_blank" rel="noopener" onClick={() => trackEvent('sheet_pdf_opened', { challenge_id: c.id, src: 'printables' })}>{c.total.toLocaleString()} shot PDF</a>
                 <a className="pt-link" href={c.landingPath}>About the {c.label} challenge</a>
               </div>
             ))}
@@ -65,7 +71,7 @@ export default function PrintableTrackersScreen() {
           <ul>
             <li>Lines for name, number, team and start date.</li>
             <li>A grid of boxes to color in. Stars mark the bronze, silver, gold and finish boxes.</li>
-            <li>A space to write how many shots you took each week.</li>
+            <li>A goal for each week, with space to write how many shots you took.</li>
             <li>The four shot types to mix in: wrist, snap, slap and backhand.</li>
             <li>A finish line with the date and a coach or parent signature.</li>
             <li>A QR code that opens the same challenge online.</li>
@@ -129,6 +135,9 @@ body:has(.post-wrap) { background: var(--bg) !important; }
 .pt-facts { list-style: none; margin: 0 0 14px !important; padding: 0; font-size: 14px; color: #a8b8d0; }
 .pt-facts li { margin-bottom: 4px; }
 .pt-btn { display: block; text-align: center; background: var(--accent); color: white !important; padding: 11px 14px; border-radius: 10px; font-weight: 700; font-size: 14px; text-decoration: none; margin-bottom: 10px; }
+.pt-btn--pdf { background: transparent; box-shadow: inset 0 0 0 2px var(--accent); }
+.pt-pic { display: block; margin-bottom: 14px; border-radius: 6px; overflow: hidden; background: white; }
+.pt-pic img { display: block; width: 100%; height: auto; }
 .pt-link { display: block; text-align: center; font-size: 13px; }
 .post-footer { border-top: 1px solid #1a2035; padding: 24px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
 .post-foot-link { color: #4a6080; font-size: 14px; background: transparent; cursor: pointer; }

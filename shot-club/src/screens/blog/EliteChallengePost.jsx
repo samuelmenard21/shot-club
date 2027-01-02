@@ -84,7 +84,7 @@ export default function EliteChallengePost() {
           </div>
 
           <h2>After Elite</h2>
-          <p>A small percentage of kids keep going after 5,000 shots. They pursue the <button className="post-inline-link" onClick={() => nav('/blog/hall-of-famer-challenge')}>Hall of Famer Challenge (10,000 shots)</button>. That's the one where mastery actually starts. But whether they stop here or go further, they've built something that's hard to build: genuine resilience and a growth mindset that carries into everything else they do.</p>
+          <p>A small percentage of kids keep going after 5,000 shots. They pursue the <a className="post-inline-link" href="/10000-shot-hall-of-famer-challenge/">10,000 shot Hall of Famer Challenge</a>. That's the one where mastery actually starts. But whether they stop here or go further, they've built something that's hard to build: genuine resilience and a growth mindset that carries into everything else they do.</p>
 
           <h2>Learn More</h2>
           <p style={{ fontSize: 15, color: 'var(--text-soft)', marginBottom: 20 }}>

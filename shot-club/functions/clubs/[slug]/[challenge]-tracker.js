@@ -97,6 +97,9 @@ export async function onRequest(context) {
       `Color in one box for every ${meta.step} shots. Printed for ${clubName}.`
     ))
     .on('.qrbox', new HtmlRewriterEl(qr))
+    .on('.footbar a', new SetAttr('href', `https://${trackerUrl}`))
+    // The PDF has no club name on it, so don't offer it on a club's sheet.
+    .on('#sheet-pdf', { element(el) { el.remove() } })
     .transform(response)
   const out = new Response(rewritten.body, rewritten)
   out.headers.set('X-Robots-Tag', 'noindex, follow')
