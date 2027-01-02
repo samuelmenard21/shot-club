@@ -6,6 +6,7 @@
 - [Hockey shot counter](https://hockeyshotchallenge.com/hockey-shot-counter/): free online counter. Tap to add wrist, snap, slap or backhand shots. No sign-up or app needed; sign in with Google only to save shots across devices.
 
 ## Challenges
+Also called puck challenges (for example, the 10,000 puck challenge). One puck shot is one shot.
 Each level has one pace: Rookie 1,000 shots, about 50 a day for 3 weeks. Pro 2,500 shots, about 90 a day for 4 weeks. Elite 5,000 shots, about 100 a day for 7 weeks. Hall of Famer 10,000 shots, about 200 a day for 7 weeks.
 - [Rookie challenge: 1,000 shots](https://hockeyshotchallenge.com/1000-shot-rookie-challenge/): the first level; free printable tracker or online tracking.
 - [Pro challenge: 2,500 shots](https://hockeyshotchallenge.com/2500-shot-pro-challenge/): level 2.
@@ -15,10 +16,10 @@ Each level has one pace: Rookie 1,000 shots, about 50 a day for 3 weeks. Pro 2,5
 
 ## Free printable shot trackers
 - [All printable hockey shot trackers](https://hockeyshotchallenge.com/printable-hockey-shot-tracker/): compare the four sheets, how to print and use them.
-- [Rookie 1,000 shot tracker](https://hockeyshotchallenge.com/printables/1k/)
-- [Pro 2,500 shot tracker](https://hockeyshotchallenge.com/printables/2_5k/)
-- [Elite 5,000 shot tracker](https://hockeyshotchallenge.com/printables/5k/)
-- [Hall of Famer 10,000 shot tracker](https://hockeyshotchallenge.com/printables/10k/)
+- [Rookie 1,000 shot tracker](https://hockeyshotchallenge.com/printables/1k/): web page to print, or [PDF](https://hockeyshotchallenge.com/printables/1000-shot-hockey-challenge-tracker.pdf)
+- [Pro 2,500 shot tracker](https://hockeyshotchallenge.com/printables/2_5k/): web page to print, or [PDF](https://hockeyshotchallenge.com/printables/2500-shot-hockey-challenge-tracker.pdf)
+- [Elite 5,000 shot tracker](https://hockeyshotchallenge.com/printables/5k/): web page to print, or [PDF](https://hockeyshotchallenge.com/printables/5000-shot-hockey-challenge-tracker.pdf)
+- [Hall of Famer 10,000 shot tracker](https://hockeyshotchallenge.com/printables/10k/): web page to print, or [PDF](https://hockeyshotchallenge.com/printables/10000-shot-hockey-challenge-tracker.pdf)
 
 ## Guides
 - [How many shots a hockey player should take per day, by age](https://hockeyshotchallenge.com/how-many-shots-per-day/)

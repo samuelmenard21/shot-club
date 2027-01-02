@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { setSEO, CANONICAL_URL } from '../lib/seo'
-import { getSpec, weeklyPace, printableHref, counterHref, CHALLENGE_ORDER, CHALLENGE_SPECS } from '../lib/challengeSpecs'
+import { getSpec, weeklyPace, printableHref, pdfHref, previewHref, boxCount, counterHref, CHALLENGE_ORDER, CHALLENGE_SPECS } from '../lib/challengeSpecs'
 import { usePostHog } from '../hooks/usePostHog'
 import { useAuth } from '../hooks/useAuth'
 import SEOFooter from '../components/SEOFooter'
@@ -37,21 +37,21 @@ const CONTENT = {
   '2_5k': {
     sub: 'A 4-week challenge for a player who finished the 1,000 and wants a real next target — or anyone who wants a solid month of work without a full summer commitment.',
     about: `The 2,500 Shot Challenge sits between a quick starter goal and the full 10,000-shot summer
-      grind. Most players spread it across 4 weeks at about 625 shots a week. It's popular with players
+      grind. Most players spread it across 4 weeks at 600 to 650 shots a week. It's popular with players
       who've already built the daily habit on the 1,000 Shot Challenge and are ready for something
       that actually challenges their consistency.`,
     ageNote: "A good fit for U9–U13, or any player ready to build on the Rookie habit. Ready for more? The 5,000 Shot Elite Challenge is next.",
     tips: [
-      ['Set a weekly, not just a total, target.', '625 a week keeps you from cramming it all into one weekend.'],
+      ['Set a weekly, not just a total, target.', '600 to 650 a week keeps you from cramming it all into one weekend.'],
       ['Track by shot type.', 'A month is long enough to notice which shot you’re avoiding — fix it now.'],
-      ['Use the checkpoint boxes as mini-goals.', 'Four quarters of 625 feels a lot more doable than one 2,500.'],
+      ['Use the checkpoint boxes as mini-goals.', 'Four quarters feels a lot more doable than one 2,500.'],
       ['Pair it with a teammate.', 'A shared challenge is a lot easier to actually finish.'],
       ['Don’t skip a day two days in a row.', 'One missed day is fine. Two in a row is where challenges die.'],
     ],
   },
   '5k': {
     sub: 'The classic off-season goal for a player serious about their shot — free printable tracker plus a live app if you want the leaderboard.',
-    about: `The 5,000 Shot Challenge is a full-summer commitment: 7 weeks at about 714 shots a week,
+    about: `The 5,000 Shot Challenge is a full-summer commitment: 7 weeks at 700 to 800 shots a week,
       or about 100 a day. It's the challenge most youth players mean when they
       say they're "doing a shot challenge" this summer — enough volume to genuinely change your shot,
       not just fill a page.`,
@@ -69,7 +69,7 @@ const CONTENT = {
     about: `The 10,000 Shot Challenge is a simple off-season goal: take 10,000 shots away from the rink
       — driveway, garage, or basement — over a summer. It became a staple of youth hockey development
       because it turns "practice more" into one concrete, countable target. Most players spread it
-      across 7 weeks, about 1,429 shots a week, or about 200 a day.`,
+      across 7 weeks, 1,400 to 1,600 shots a week, or about 200 a day.`,
     ageNote: "It's popular with U13–U18 players. For U9–U11, the 5,000 Shot Elite Challenge is a better first target — clean mechanics matter more than volume.",
     tips: [
       ['Shoot every day, even 50.', 'Consistency beats one giant weekend session.'],
@@ -89,11 +89,18 @@ const WEEK_FOCUS = {
     'Backhands', 'Shots while moving', 'Game-speed shots'],
 }
 const AGES = { '1k': 'U7 to U11', '2_5k': 'U9 to U13', '5k': 'U11 to U15', '10k': 'U13 to U18' }
+// Many clubs say "puck challenge" for the same thing, so each page says so once.
+const PUCK = {
+  '1k': 'Some clubs call it the 1,000 puck challenge. One puck shot at a net or a target is one shot, so the sheet works for both.',
+  '2_5k': 'If your club runs a 2,500 puck challenge, you can track it here too. Every puck you shoot counts as one shot.',
+  '5k': 'Your club or association might call it the 5,000 puck challenge. The goal is the same: shoot 5,000 pucks and keep an honest count.',
+  '10k': 'You may also hear it called the 10,000 puck challenge or 10K pucks. It is the same goal, so use this sheet or the counter for either one.',
+}
 const TITLES = {
-  '1k': '1,000 Shot Hockey Challenge: Free Tracker & Printable',
-  '2_5k': '2,500 Shot Hockey Challenge: Free Tracker & Printable',
-  '5k': '5,000 Shot Hockey Challenge: Free Tracker & Printable',
-  '10k': '10,000 Shot Hockey Challenge: Free Tracker & Printable',
+  '1k': '1,000 Shot Hockey Challenge: Free Tracker & Printable PDF',
+  '2_5k': '2,500 Shot Hockey Challenge: Free Tracker & Printable PDF',
+  '5k': '5,000 Shot Hockey Challenge: Free Tracker & Printable PDF',
+  '10k': '10,000 Shot Hockey Challenge: Free Tracker & Printable PDF',
 }
 
 export default function ChallengeLandingScreen({ challengeId }) {
@@ -108,6 +115,7 @@ export default function ChallengeLandingScreen({ challengeId }) {
   const spec = getSpec(challengeId)
   const copy = CONTENT[challengeId]
   const pace = weeklyPace(spec)
+  const total = spec.total.toLocaleString()
   const weekFocus = WEEK_FOCUS[spec.weeks]
   const idx = CHALLENGE_ORDER.indexOf(challengeId)
   const nextTier = idx < CHALLENGE_ORDER.length - 1 ? CHALLENGE_SPECS[CHALLENGE_ORDER[idx + 1]] : null
@@ -117,7 +125,7 @@ export default function ChallengeLandingScreen({ challengeId }) {
     trackEvent('challenge_viewed', { challenge_id: challengeId })
     setSEO({
       title: TITLES[challengeId],
-      description: `Take ${spec.total.toLocaleString()} hockey shots in ${spec.weeks} weeks, about ${spec.perDay} a day. Count online with no sign-up or print the free tracker sheet.`,
+      description: `The ${spec.total.toLocaleString()} shot or puck challenge: ${spec.weeks} weeks, about ${spec.perDay} a day. Print the free PDF tracker sheet, or count online with no sign-up.`,
       url: `${CANONICAL_URL}${spec.landingPath}`,
     })
   }, [challengeId])
@@ -125,6 +133,7 @@ export default function ChallengeLandingScreen({ challengeId }) {
   const printUrl = printableHref(challengeId, { autoPrint: true })
   const countUrl = counterHref(challengeId, 'challenge')
   const onPrint = () => trackTrackerDownloaded(challengeId)
+  const onPdf = () => trackEvent('sheet_pdf_opened', { challenge_id: challengeId, src: 'landing' })
   const onCount = () => trackTrackLiveClicked(challengeId)
 
   return (
@@ -160,10 +169,31 @@ export default function ChallengeLandingScreen({ challengeId }) {
         </dl>
       </section>
 
+      {/* THE SHEET: picture, print button and PDF */}
+      <section className="tenk-section cl-sheet">
+        <a className="cl-sheet-pic" href={printableHref(challengeId)}>
+          <img src={previewHref(challengeId)} width="816" height="1047" loading="lazy"
+            alt={`Free printable ${total} shot hockey challenge tracker sheet with ${boxCount(spec)} boxes to color in, one for every ${spec.step} shots`} />
+        </a>
+        <div>
+          <h2>Free Printable {total} Shot Tracker (PDF)</h2>
+          <p>
+            One page with {boxCount(spec)} boxes. Color in one for every {spec.step} shots. It prints clearly in color or black and white, on US Letter or A4.
+          </p>
+          <p>Scan the QR code any time to keep counting on your phone.</p>
+          <div className="cl-sheet-btns">
+            <a className="tenk-btn tenk-btn--primary" href={printUrl} target="_blank" rel="noopener" onClick={onPrint}>Print the sheet</a>
+            <a className="tenk-btn tenk-btn--secondary" href={pdfHref(challengeId)} target="_blank" rel="noopener" onClick={onPdf}>Open the PDF</a>
+          </div>
+          <p className="cl-sheet-note">Free, no sign-up. Coaches can email the PDF or hand it out to the team. <a href="/printable-hockey-shot-tracker/">See all four sheets</a></p>
+        </div>
+      </section>
+
       {/* GUIDE / ARTICLE */}
       <section className="tenk-section">
         <h2>What Is the {spec.total.toLocaleString()} Shot Challenge?</h2>
         <p style={{ color: 'var(--text-soft)', fontSize: 16, lineHeight: 1.6, maxWidth: 720, margin: '0 auto 14px' }}>{copy.about}</p>
+        <p style={{ color: 'var(--text-soft)', fontSize: 16, lineHeight: 1.6, maxWidth: 720, margin: '0 auto 14px' }}>{PUCK[challengeId]}</p>
         <p style={{ color: 'var(--text-soft)', fontSize: 15, lineHeight: 1.6, maxWidth: 720, margin: '0 auto', textAlign: 'center', fontStyle: 'italic' }}>{copy.ageNote}</p>
 
         <h3 style={{ textAlign: 'center', marginTop: 32 }}>The {spec.weeks}-Week {spec.label} Schedule</h3>
@@ -181,8 +211,8 @@ export default function ChallengeLandingScreen({ challengeId }) {
               {weekFocus.map((focus, i) => (
                 <tr key={i} style={{ borderTop: '1px solid var(--border-dim)' }}>
                   <td style={{ padding: '10px 14px', fontWeight: 700, color: '#fff' }}>Week {i + 1}</td>
-                  <td style={{ padding: '10px 14px', color: 'var(--text-soft)' }}>{pace.toLocaleString()}</td>
-                  <td style={{ padding: '10px 14px', fontWeight: 800, color: 'var(--ice)' }}>{Math.min(spec.total, (i + 1) * pace).toLocaleString()}</td>
+                  <td style={{ padding: '10px 14px', color: 'var(--text-soft)' }}>{spec.weekPlan[i].toLocaleString()}</td>
+                  <td style={{ padding: '10px 14px', fontWeight: 800, color: 'var(--ice)' }}>{spec.weekPlan.slice(0, i + 1).reduce((a, b) => a + b, 0).toLocaleString()}</td>
                   <td style={{ padding: '10px 14px', color: 'var(--text-soft)' }}>{focus}</td>
                 </tr>
               ))}
@@ -192,7 +222,7 @@ export default function ChallengeLandingScreen({ challengeId }) {
 
         <h3 style={{ textAlign: 'center', marginTop: 32 }}>How Many Shots a Day?</h3>
         <p style={{ color: 'var(--text-soft)', fontSize: 16, lineHeight: 1.6, maxWidth: 720, margin: '0 auto 14px', textAlign: 'center' }}>
-          About {spec.perDay} a day, or {pace.toLocaleString()} a week, however you split it.
+          About {spec.perDay} a day, or {pace} a week, however you split it.
           {nextTier && <> Finished this one? Step up to the <a href={nextTier.landingPath} style={{ color: 'var(--ice)', fontWeight: 700 }}>{nextTier.total.toLocaleString()} Shot {nextTier.label} Challenge</a>.</>}
           {prevTier && <> New to this? The <a href={prevTier.landingPath} style={{ color: 'var(--ice)', fontWeight: 700 }}>{prevTier.total.toLocaleString()} Shot {prevTier.label} Challenge</a> is a gentler first goal.</>}
         </p>
@@ -203,27 +233,6 @@ export default function ChallengeLandingScreen({ challengeId }) {
             <li key={i}><strong style={{ color: '#fff' }}>{bold}</strong> {rest}</li>
           ))}
         </ul>
-      </section>
-
-      {/* DOWNLOADABLE PDF */}
-      <section className="tenk-section" style={{ background: 'rgba(255,255,255,0.02)', borderTop: '1px solid rgba(255,255,255,0.05)', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-        <h2>Free Printable {spec.label} Tracker</h2>
-        <p style={{ color: 'var(--text-soft)', fontSize: 16, lineHeight: 1.6, maxWidth: 720, margin: '0 auto 24px', textAlign: 'center' }}>
-          One page with a box for every {spec.step} shots. It prints clearly in color or black and white. Scan the QR code any time to keep counting on your phone.
-        </p>
-        <div style={{ maxWidth: 720, margin: '0 auto', display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))' }}>
-          <a className="tenk-btn tenk-btn--primary" href={printUrl} target="_blank" rel="noopener" onClick={onPrint} style={{ gridColumn: '1 / -1', textAlign: 'center' }}>
-            Print the {spec.total.toLocaleString()} shot sheet
-          </a>
-          <div style={{ gridColumn: '1 / -1', fontSize: 13, color: 'var(--text-soft)', textAlign: 'center' }}>
-            Free, fits one page, no sign-up
-          </div>
-          <div style={{ gridColumn: '1 / -1', fontSize: 14, textAlign: 'center' }}>
-            <a href={`/printables/${challengeId}/`} style={{ color: 'var(--accent)' }}>Open the {spec.label} printable sheet</a>
-            {' · '}
-            <a href="/printable-hockey-shot-tracker/" style={{ color: 'var(--accent)' }}>All printable trackers</a>
-          </div>
-        </div>
       </section>
 
       {/* CHALLENGE COMPARISON */}
@@ -258,7 +267,7 @@ export default function ChallengeLandingScreen({ challengeId }) {
                         </a>
                       </td>
                       <td style={{ padding: '12px 16px', textAlign: 'center', color: 'var(--text-soft)' }}>{s.total.toLocaleString()}</td>
-                      <td style={{ padding: '12px 16px', textAlign: 'center', color: 'var(--text-soft)' }}>{wp.toLocaleString()}</td>
+                      <td style={{ padding: '12px 16px', textAlign: 'center', color: 'var(--text-soft)' }}>{wp}</td>
                       <td style={{ padding: '12px 16px', textAlign: 'center', color: 'var(--text-soft)' }}>{s.weeks}</td>
                       <td style={{ padding: '12px 16px', textAlign: 'center', color: 'var(--text-soft)' }}>{ageGuide}</td>
                     </tr>
@@ -315,11 +324,15 @@ export default function ChallengeLandingScreen({ challengeId }) {
         <div className="tenk-faq">
           <details className="tenk-faq-item">
             <summary>How long does the {spec.total.toLocaleString()} shot challenge take?</summary>
-            <p>About {spec.weeks} weeks at {spec.perDay} shots a day, or {pace.toLocaleString()} a week. Shoot more each day and you finish sooner. Going slower is fine too.</p>
+            <p>About {spec.weeks} weeks at {spec.perDay} shots a day, or {pace} a week. Shoot more each day and you finish sooner. Going slower is fine too.</p>
           </details>
           <details className="tenk-faq-item">
             <summary>What age group is the {spec.total.toLocaleString()} shot challenge designed for?</summary>
             <p>{copy.ageNote} Each tier builds on the previous challenge — younger players typically start with the Rookie 1,000 Shot Challenge or Pro 2,500 Shot Challenge and progress upward as they build their off-ice training habit and capacity.</p>
+          </details>
+          <details className="tenk-faq-item">
+            <summary>Is this the same as the {total} puck challenge?</summary>
+            <p>Yes, it is the same idea. One puck shot counts as one shot. Some clubs add their own rules, like weekly targets or where to aim, so check with your club if you are in theirs.</p>
           </details>
           <details className="tenk-faq-item">
             <summary>Is Hockey Shot Challenge really free?</summary>
@@ -327,7 +340,7 @@ export default function ChallengeLandingScreen({ challengeId }) {
           </details>
           <details className="tenk-faq-item">
             <summary>Can I print the {spec.label} tracker sheet for free?</summary>
-            <p>Yes. It fits on one page and prints clearly in color or black and white. The QR code on the sheet opens a counter where you can add the shots you already have.</p>
+            <p>Yes. Print it from your browser or open the PDF. It fits on one page and prints clearly in color or black and white. The QR code on the sheet opens a counter where you can add the shots you already have.</p>
           </details>
           <details className="tenk-faq-item">
             <summary>What shot types count toward the challenge?</summary>
@@ -379,7 +392,7 @@ export default function ChallengeLandingScreen({ challengeId }) {
               onMouseEnter={(e) => { e.target.style.background = 'rgba(96,165,250,0.1)'; e.target.style.color = '#fff'; }}
               onMouseLeave={(e) => { e.target.style.background = 'transparent'; e.target.style.color = 'var(--accent)'; }}
             >
-              {"📖 What Happens During the " + spec.label + " Challenge →"}
+              {challengeId === '10k' ? '📖 What to Do After 10,000 Shots →' : `📖 What Happens During the ${spec.label} Challenge →`}
             </button>
 
             <button
@@ -542,6 +555,20 @@ body:has(.tenk-wrap) { background: var(--bg) !important; }
   .cl-go { gap: 10px; }
   .cl-go a { flex: 1; padding: 0 8px; }
   .cl-facts { grid-template-columns: 1fr 1fr; }
+}
+
+.tenk-section.cl-sheet { display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: center; max-width: 860px; }
+.tenk-section.cl-sheet h2 { text-align: left; margin-bottom: 16px; font-size: clamp(26px, 5vw, 34px); line-height: 1.1; }
+.cl-sheet p { color: var(--text-soft); font-size: 16px; line-height: 1.6; margin: 0 0 12px; }
+.cl-sheet-pic { display: block; border-radius: 6px; overflow: hidden; background: white; }
+.cl-sheet-pic img { display: block; width: 100%; height: auto; }
+.cl-sheet-btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 16px; }
+.cl-sheet-btns a { flex: 1 0 auto; text-align: center; }
+.cl-sheet .cl-sheet-note { font-size: 14px; margin: 0; }
+.cl-sheet-note a { color: var(--accent); white-space: nowrap; }
+@media (max-width: 700px) {
+  .tenk-section.cl-sheet { grid-template-columns: 1fr; gap: 24px; padding-top: 32px; }
+  .cl-sheet-pic { max-width: 260px; margin: 0 auto; }
 }
 
 .tenk-section { max-width: 1000px; margin: 0 auto; padding: 60px 20px; }

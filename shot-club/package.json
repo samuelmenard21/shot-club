@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/gen-trackers.mjs && node scripts/generate-sitemap.js && node scripts/check-routes.mjs && vite build && vite build --ssr src/entry-server.jsx --outDir dist-server && node scripts/prerender.js",
+    "sheets": "node scripts/gen-trackers.mjs && node scripts/gen-sheet-files.mjs",
+    "build": "node scripts/gen-trackers.mjs && node scripts/gen-sheet-files.mjs --check && node scripts/generate-sitemap.js && node scripts/check-routes.mjs && vite build && vite build --ssr src/entry-server.jsx --outDir dist-server && node scripts/prerender.js",
     "preview": "vite preview",
     "indexnow": "node scripts/indexnow.mjs",
     "tiktok:produce": "node agents/tiktok-producer.mjs",

@@ -57,7 +57,7 @@ export default function SEOFooter() {
           <Link to="/blog/rookie-challenge/">Rookie Challenge</Link>
           <Link to="/blog/pro-challenge/">Pro Challenge</Link>
           <Link to="/blog/elite-challenge/">Elite Challenge</Link>
-          <Link to="/blog/hall-of-famer-challenge/">Hall of Famer</Link>
+          <Link to="/blog/hall-of-famer-challenge/">After 10,000 Shots</Link>
         </div>
 
         <div className="seo-footer-section">

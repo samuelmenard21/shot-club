@@ -9,8 +9,8 @@ export default function HallOfFamerChallengePost() {
 
   useEffect(() => {
     setSEO({
-      title: 'The Hall of Famer Challenge (10,000 Shots)',
-      description: `At 10,000 shots, mastery begins. Players become mentors. Habits become identity. Here's what happens when someone actually commits to elite-level training.`,
+      title: 'After 10,000 Hockey Shots: What to Work On Next',
+      description: 'Finished 10,000 shots? How to rest, test your shot, find your weak spots and pick a next goal that is more than a bigger number.',
       url: `${CANONICAL_URL}/blog/hall-of-famer-challenge`,
       type: 'article',
     })
@@ -18,16 +18,16 @@ export default function HallOfFamerChallengePost() {
       {
         '@context': 'https://schema.org',
         '@type': 'Article',
-        headline: 'The Hall of Famer Challenge (10,000 Shots): Why Elite Athletes Never Stop Training',
-        description: `At 10,000 shots, mastery begins. Players become mentors. Habits become identity. Here's what happens when someone actually commits to elite-level training.`,
+        headline: 'After 10,000 Hockey Shots: What to Work On Next',
+        description: 'Finished 10,000 shots? How to rest, test your shot, find your weak spots and pick a next goal that is more than a bigger number.',
         datePublished: '2026-08-02',
-        dateModified: '2026-08-02',
+        dateModified: '2027-01-01',
         author: { '@type': 'Organization', name: 'Hockey Shot Challenge' },
         publisher: { '@type': 'Organization', name: 'Hockey Shot Challenge', url: 'https://hockeyshotchallenge.com' },
         url: `${CANONICAL_URL}/blog/hall-of-famer-challenge`,
         mainEntityOfPage: `${CANONICAL_URL}/blog/hall-of-famer-challenge`,
         articleSection: 'Training Challenges',
-        keywords: '10000 shot challenge, mastery, elite hockey training, deliberate practice',
+        keywords: 'after 10000 shots, hockey shooting practice plan, shot accuracy test',
       },
       {
         '@context': 'https://schema.org',
@@ -35,7 +35,7 @@ export default function HallOfFamerChallengePost() {
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hockeyshotchallenge.com' },
           { '@type': 'ListItem', position: 2, name: 'Blog', item: `${CANONICAL_URL}/blog` },
-          { '@type': 'ListItem', position: 3, name: 'Hall of Famer Challenge', item: `${CANONICAL_URL}/blog/hall-of-famer-challenge` },
+          { '@type': 'ListItem', position: 3, name: 'After 10,000 Shots', item: `${CANONICAL_URL}/blog/hall-of-famer-challenge` },
         ],
       },
     ])
@@ -45,71 +45,64 @@ export default function HallOfFamerChallengePost() {
     <div className="post-wrap">
       <nav className="post-nav">
         <button className="post-back" onClick={() => nav('/blog')}>← All guides</button>
-        <button className="post-nav-cta" onClick={() => nav('/hockey-shot-counter/?challenge=10k&src=blog')}>Try Hall of Famer →</button>
+        <button className="post-nav-cta" onClick={() => nav('/hockey-shot-counter/?challenge=10k&src=blog')}>Count shots →</button>
       </nav>
 
       <article className="post-article">
         <header className="post-header">
           <div className="post-eyebrow">CHALLENGES · FOR PLAYERS</div>
-          <h1 className="post-title">The 10,000-Shot Journey: Why Your Kid Will Never Stop Training After This</h1>
-          <p className="post-subtitle">What mastery actually looks like</p>
-          <p className="post-date">August 2026</p>
+          <h1 className="post-title">After 10,000 Hockey Shots: What to Work On Next</h1>
+          <p className="post-subtitle">You filled in every box. Here is how to keep getting better without just doubling the number.</p>
+          <p className="post-date">Updated January 2027</p>
         </header>
 
         <div className="post-body">
-          <p>I'm going to tell you something that might sound crazy: the kids who finish 10,000 shots aren't done. They're not even close to done.</p>
-          <p>Because by the time they hit 10,000, they've figured something out: there's no finish line. There's just getting better, always.</p>
+          <p><strong>After 10,000 shots, take a few easy days, test your shot, then pick one weak spot and work on that.</strong> A smaller goal you aim at is more useful than another 10,000 shots taken the same way.</p>
+          <p>Still working toward it? The <a href="/10000-shot-hall-of-famer-challenge/">10,000 shot challenge page</a> has the weekly plan, the printable PDF sheet and the counter.</p>
 
-          <h2>What 10,000 Actually Means</h2>
-          <p>10,000 shots is a lot. Like, think about it—that's about 200 shots a day for 7 weeks. At 50 a day, it's closer to 7 months. And by the end, your kid isn't doing it because it's a challenge anymore. They're doing it because it's who they are.</p>
-          <p>I know that sounds dramatic, but I've watched it happen. A kid will talk about themselves differently. "I'm the kind of person who shoots every day" or "I actually take my training serious." It's not arrogance—it's just how they see themselves now.</p>
-          <p>And that's the thing: mastery isn't an achievement. It's an identity.</p>
+          <h2>Take a few easy days first</h2>
+          <p>Shooting about 200 pucks a day for 7 weeks is a lot of the same motion. Put the stick down for a few days, or just stickhandle for fun. If a wrist, shoulder or back hurts, stop and get it checked before you start again.</p>
 
-          <h2>The Actual Skill They've Built</h2>
-          <p>Here's what's wild about 10,000 shots: your kid's intuition is sharp now. They don't have to think before they shoot anymore. Their body just <em>knows</em>. They can read a defenseman moving and release in one smooth motion without their brain doing calculations.</p>
-          <p>That's pattern recognition at work. Their nervous system has seen every variation enough times that decision-making is automatic.</p>
-          <p>On the ice, it looks effortless. But it's the opposite of effortless—it's the result of thousands of moments of effort that have now become automatic.</p>
-          <p>They're also mentally tougher in a way that's hard to explain. Pressure doesn't rattle them. They miss a shot and they're already thinking about the next one. They're composed because they've learned that emotions are just part of the process, not the point.</p>
+          <h2>Test your shot with 40 pucks</h2>
+          <p>You know how many shots you took. Now find out how many go where you want. Pick one corner of the net, stand in the same spot, and take 10 of each:</p>
+          <ul>
+            <li>10 wrist shots</li>
+            <li>10 snap shots</li>
+            <li>10 backhands</li>
+            <li>10 slap shots, or 10 more snap shots if slap shots aren't used at your age</li>
+          </ul>
+          <p>Write down how many out of 10 hit the corner. The lowest score is what you work on next. Keep the paper, because you will do the same test again in four weeks.</p>
 
-          <h2>The Culture Shift</h2>
-          <p>Here's the thing nobody talks about: when one kid on a team hits 10,000 shots, it changes the whole team.</p>
-          <p>Younger players see it and think "oh, that's possible." The standard for what commitment looks like rises. Suddenly, showing up to practice is different because there's a kid on the team who actually trains.</p>
-          <p>And the kid who hit 10,000? They naturally become a leader. Not because anyone put them in charge, but because they've figured out how to do hard things consistently. And other kids want to learn from that.</p>
-
-          <div className="post-callout">
-            <div className="post-callout-title">The Hall of Famer Challenge isn't really about 10,000 shots.</div>
-            <p>It's about deciding to become the kind of person who doesn't quit when it gets hard.</p>
+          <h2>Pick your next goal</h2>
+          <div style={{ overflowX: 'auto', marginBottom: 20 }}>
+            <table className="post-table">
+              <thead><tr><th>What the test showed</th><th>What to do for four weeks</th></tr></thead>
+              <tbody>
+                <tr><td>Backhand is the lowest</td><td>Start every session with 20 backhands, before your arms are tired.</td></tr>
+                <tr><td>You miss the corner a lot</td><td>Move closer until you hit 6 out of 10, then take one step back.</td></tr>
+                <tr><td>Good standing still, not when moving</td><td>Take two steps or a quick stickhandle before every shot.</td></tr>
+                <tr><td>Accurate but slow to shoot</td><td>Have someone pass to you, and shoot without stopping the puck.</td></tr>
+              </tbody>
+            </table>
           </div>
 
-          <h2>What Actually Happens</h2>
-          <p>Your kid will hit days when they don't feel like shooting. When they're tired. When it feels pointless. And they'll do it anyway. That's the actual challenge.</p>
-          <p>By the end, they won't remember individual shots. They'll remember that they proved something to themselves: they can set a big goal and actually see it through.</p>
-          <p>And honestly? That skill matters way more than hockey.</p>
+          <h2>Use a smaller number</h2>
+          <p>Try the <a href="/2500-shot-pro-challenge/">2,500 shot challenge</a>, and only color in a box when the shots were aimed at a target. It takes about four weeks, which is just right for your second test. Count only the shots that hit if you want it harder.</p>
 
-          <h2>The Real Thing</h2>
-          <p>The kids who finish this don't just become better hockey players. They become the kind of people who finish things they start.</p>
-          <p>That's a quality that carries into school, work, relationships, everything. When you've stuck with something hard, other things stop seeming impossible.</p>
+          <h2>For parents</h2>
+          <p>Mark the finish. Sign the sheet, take a photo and put it on the fridge. Then let your player choose what comes next, even if that is a break or another sport. Nobody has to roll straight into the next challenge.</p>
 
-          <h2>Learn More</h2>
-          <p style={{ fontSize: 15, color: 'var(--text-soft)', marginBottom: 20 }}>
-            <button className="post-inline-link" onClick={() => nav('/blog/7-off-ice-drills')}>The drills that build champions →</button>
-            {' '} Master the fundamentals first.
-          </p>
-          <p style={{ fontSize: 15, color: 'var(--text-soft)', marginBottom: 20 }}>
-            <button className="post-inline-link" onClick={() => nav('/blog/burnout-prevention')}>Sustainable elite training →</button>
-            {' '} Recovery is part of mastery.
-          </p>
-          <p style={{ fontSize: 15, color: 'var(--text-soft)' }}>
-            <button className="post-inline-link" onClick={() => nav('/blog/80-20-finishers')}>The habits of finishers →</button>
-            {' '} This is where you learn to build identity through consistency.
-          </p>
-
-          <p>Prefer paper? <a href="/printables/10k/">Print the free Hall of Famer tracker sheet →</a></p>
+          <h2>Keep reading</h2>
+          <ul>
+            <li><a href="/blog/7-off-ice-drills/">7 off-ice drills for shot accuracy</a></li>
+            <li><a href="/blog/burnout-prevention/">Signs your kid is doing too much</a></li>
+            <li><a href="/how-many-shots-per-day/">How many shots to take per day, by age</a></li>
+          </ul>
 
           <div className="post-cta-block">
-            <p>Ready to start the biggest challenge?</p>
-            <button className="post-cta" onClick={() => nav('/hockey-shot-counter/?challenge=10k&src=blog')}>Start the Hall of Famer Challenge →</button>
-            <p className="post-cta-hint">About 7 weeks at 200 shots a day, or go at your own pace.</p>
+            <p>Ready for the next one?</p>
+            <button className="post-cta" onClick={() => nav('/hockey-shot-counter/?challenge=2_5k&src=blog')}>Start a 2,500 shot count →</button>
+            <p className="post-cta-hint">Free, with no sign-up. Or <a href="/printable-hockey-shot-tracker/">print a sheet</a>.</p>
           </div>
         </div>
       </article>
@@ -189,6 +182,11 @@ body:has(.post-wrap) { background: var(--bg) !important; }
   margin-bottom: 10px;
 }
 .post-body strong { color: white; font-weight: 600; }
+
+.post-body a { color: #60a5fa; }
+.post-table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; color: #c8d8f0; }
+.post-table th, .post-table td { text-align: left; vertical-align: top; padding: 12px 14px; border: 1px solid #1e3a6a; }
+.post-table th { color: white; background: #0f1624; }
 
 .post-callout {
   background: #0f1624;

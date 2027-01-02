@@ -7,7 +7,7 @@
 // in-app TrackerGrid — so the two can never drift apart.
 import fs from 'node:fs'
 import qrcode from 'qrcode-generator'
-import { CHALLENGE_SPECS, CHALLENGE_ORDER, milestonesFor, boxCount, weeklyPace } from '../src/lib/challengeSpecs.js'
+import { CHALLENGE_SPECS, CHALLENGE_ORDER, milestonesFor, boxCount, pdfHref, previewHref } from '../src/lib/challengeSpecs.js'
 
 const RED = '#c8102e'
 const BLUE = '#14499c'
@@ -35,7 +35,13 @@ function gridHtml(spec) {
   return `<div class="grid${cols > 5 ? ' grid--dense' : ''}" style="grid-template-columns:repeat(${cols},1fr)">${out}</div>`
 }
 
-const weeksHtml = (spec) => Array.from({ length: spec.weeks }, (_, i) => `<div><span>Week ${i + 1}</span></div>`).join('')
+for (const spec of Object.values(CHALLENGE_SPECS)) {
+  const sum = spec.weekPlan.reduce((a, b) => a + b, 0)
+  if (sum !== spec.total || spec.weekPlan.length !== spec.weeks || spec.weekPlan.some((w) => w % spec.step)) {
+    throw new Error(`${spec.id}: weekPlan must have ${spec.weeks} weeks of whole boxes adding up to ${spec.total}`)
+  }
+}
+const weeksHtml = (spec) => spec.weekPlan.map((goal, i) => `<div><span>Week ${i + 1}</span><span class="of">of ${goal.toLocaleString()}</span></div>`).join('')
 
 // A net with a puck on the way in. Line art, so it costs almost no ink.
 const NET = `<svg class="net" viewBox="0 0 190 120" aria-hidden="true">
@@ -64,7 +70,7 @@ function page(spec) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${spec.label} — ${totalStr} Shot Challenge — Printable Tracker</title>
+<title>${totalStr} Shot Hockey Challenge: Free Printable Tracker Sheet</title>
 <meta name="description" content="${description}">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="${canonicalUrl}">
@@ -73,11 +79,11 @@ function page(spec) {
 <meta property="og:title" content="${spec.label} ${totalStr} Shot Challenge — Free Printable Hockey Shot Tracker">
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${canonicalUrl}">
-<meta property="og:image" content="https://hockeyshotchallenge.com/og-image.png">
+<meta property="og:image" content="https://hockeyshotchallenge.com${previewHref(spec.id)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${spec.label} ${totalStr} Shot Challenge — Free Printable Hockey Shot Tracker">
 <meta name="twitter:description" content="${description}">
-<meta name="twitter:image" content="https://hockeyshotchallenge.com/og-image.png">
+<meta name="twitter:image" content="https://hockeyshotchallenge.com${previewHref(spec.id)}">
 <script type="application/ld+json">${JSON.stringify({
   '@context': 'https://schema.org', '@type': 'WebPage', name: `${spec.label} ${totalStr} Shot Challenge — Printable Tracker`,
   description, url: canonicalUrl, isPartOf: { '@type': 'WebSite', name: 'Hockey Shot Challenge', url: 'https://hockeyshotchallenge.com/' },
@@ -125,7 +131,9 @@ function page(spec) {
   .weeks { display: flex; gap: .08in; align-items: stretch; }
   .weeks p { flex: none; width: 1.35in; font-size: 10.5pt; }
   .weeks p b { display: block; }
-  .weeks div { flex: 1; height: .5in; border: 1.25px solid #111; border-radius: .07in; padding: .03in .06in; font-size: 8.5pt; font-weight: 600; }
+  .weeks div { display: flex; flex-direction: column; justify-content: space-between; flex: 1; height: .58in; border: 1.25px solid #111; border-radius: .07in; padding: .03in .06in; font-size: 8.5pt; font-weight: 600; }
+
+  .weeks .of { text-align: right; font-weight: 500; }
 
   .foot { display: flex; align-items: center; gap: .18in; border-top: 3px solid ${BLUE}; padding-top: .13in; }
   .qrbox { width: .98in; height: .98in; flex: none; }
@@ -134,6 +142,7 @@ function page(spec) {
   .qrtxt h3 { font-family: 'Barlow Condensed', Impact, sans-serif; font-weight: 700; font-size: 17pt; line-height: 1.05; }
   .qrtxt p { font-size: 10pt; margin-top: .03in; }
   .qrtxt .footbar { font-weight: 700; }
+  .qrtxt a { color: inherit; text-decoration: none; }
   .signoff { flex: none; width: 2.75in; }
   .signoff b { font-family: 'Barlow Condensed', Impact, sans-serif; font-weight: 700; font-size: 17pt; line-height: 1; }
   .signoff div { border-bottom: 1.5px solid #111; height: .33in; font-size: 9pt; font-weight: 600; display: flex; align-items: flex-end; padding-bottom: 2px; }
@@ -158,6 +167,7 @@ function page(spec) {
 <body>
   <div class="actions">
     <button class="btn btn--print" type="button" onclick="window.print()">Print this sheet</button>
+    <a class="btn" id="sheet-pdf" href="${pdfHref(spec.id)}" target="_blank" rel="noopener">Open PDF</a>
     <button class="btn" id="share-sheet" type="button">Share</button>
     <a class="btn" id="count-online" href="/hockey-shot-counter/?challenge=${spec.id}&amp;src=sheet">Count online</a>
   </div>
@@ -177,14 +187,14 @@ function page(spec) {
 
     <p class="types"><b>Mix your shots:</b> wrist, snap, slap and backhand. Aim for about ${spec.perDay} shots a day.</p>
 
-    <div class="weeks"><p><b>Shots each week</b>Goal: ${weeklyPace(spec).toLocaleString()}</p>${weeksHtml(spec)}</div>
+    <div class="weeks"><p><b>Shots each week</b>Write your total</p>${weeksHtml(spec)}</div>
 
     <div class="foot">
       <div class="qrbox">${qr}</div>
       <div class="qrtxt">
         <h3>Scan to count on your phone</h3>
         <p>Free. No app and no sign-up to start.</p>
-        <p class="footbar">HockeyShotChallenge.com</p>
+        <p class="footbar"><a href="https://${trackerUrl.replace(/&/g, '&amp;')}">HockeyShotChallenge.com</a></p>
       </div>
       <div class="signoff"><b>I finished!</b><div>Date</div><div>Coach or parent</div></div>
     </div>
@@ -234,6 +244,8 @@ function page(spec) {
       window.addEventListener('beforeprint', function () { track('tracker_printed'); });
       var online = document.getElementById('count-online');
       if (online) online.addEventListener('click', function () { track('track_live_clicked'); });
+      var pdf = document.getElementById('sheet-pdf');
+      if (pdf) pdf.addEventListener('click', function () { track('sheet_pdf_opened'); });
       // Share: native share sheet on phones, copy-link elsewhere. The link is
       // this exact page (so a club-branded sheet keeps its club name), with
       // src=share so we can see how much traffic sharing brings back.
